@@ -1,0 +1,36 @@
+/* Publications — newsletter, magazine & prospectus.
+   Same language as Faculty: solid navy + gold only, no gradients,
+   no extra decoration. Cards are clean; a publication without a
+   cover yet gets a navy document block in the same shape. */
+.pub-group { margin-bottom: 48px; }
+.pub-group:last-child { margin-bottom: 0; }
+
+.pub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
+@media (max-width: 1100px) { .pub-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .pub-grid { grid-template-columns: 1fr; } }
+
+.pub-card { overflow: hidden; padding: 0; animation: pubFade .5s ease both; transition: transform .2s ease, box-shadow .2s ease; }
+.pub-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(10, 28, 51, .14); }
+.pub-cover { display: block; width: 100%; height: 210px; object-fit: cover; object-position: top center; background: var(--navy-100); }
+.pub-cover-fallback { display: flex; align-items: center; justify-content: center; background: var(--navy-900); }
+.pub-cover-fallback span { font-size: 72px; }
+.pub-card-body { padding: 18px 20px 20px; }
+.pub-card-body h3 { margin: 0 0 6px; font-size: 19px; }
+.pub-meta { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--navy-900); }
+.pub-desc { margin: 0 0 14px; color: var(--muted); line-height: 1.6; }
+.pub-btn { display: inline-block; text-decoration: none; }
+
+/* Honest "coming soon" for a category with nothing published yet. */
+.pub-soon { text-align: center; padding: 36px 24px; margin-top: 22px; border-style: dashed; }
+.pub-soon-mark { font-size: 44px; }
+.pub-soon h3 { margin: 8px 0 6px; }
+.pub-soon p { margin: 0; color: var(--muted); }
+
+/* Year-wise listing — one year heading, then that year's issues. */
+.pub-year { margin-top: 26px; }
+.pub-year:first-of-type { margin-top: 22px; }
+.pub-year-head { margin: 0 0 4px; font-size: 22px; color: var(--navy-900); }
+.pub-year .pub-grid { margin-top: 14px; }
+
+@keyframes pubFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pub-card { animation: none; } }

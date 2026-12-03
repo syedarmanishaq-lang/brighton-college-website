@@ -61,6 +61,7 @@ const Gallery = lazyPage(() => import('./pages/Gallery.jsx'));
 const StoryPage = lazyPage(() => import('./pages/StoryPage.jsx'));
 const Faculty = lazyPage(() => import('./pages/Faculty.jsx'));
 const Toppers = lazyPage(() => import('./pages/Toppers.jsx'));
+const Publications = lazyPage(() => import('./pages/Publications.jsx'));
 const Contact = lazyPage(() => import('./pages/Contact.jsx'));
 const Install = lazyPage(() => import('./pages/Install.jsx'));
 const Privacy = lazyPage(() => import('./pages/Privacy.jsx'));
@@ -120,6 +121,7 @@ function SiteChrome() {
           <Route path="/gallery/:storySlug" element={<StoryPage />} />
           <Route path="/faculty" element={<Faculty />} />
           <Route path="/toppers" element={<Toppers />} />
+          <Route path="/publications" element={<Publications />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/install" element={<Install />} />
           <Route path="/privacy" element={<Privacy />} />
@@ -179,7 +181,7 @@ function CollegeRoute() {
 /* Known public page slugs — flat legacy URLs (/about) redirect to their
    canonical /:college/:lang/:slug form instead of 404ing. */
 const PAGE_SLUGS = ['about', 'programs', 'admissions', 'news', 'results',
-  'material', 'courses', 'gallery', 'faculty', 'toppers', 'contact', 'privacy', 'terms', 'developer',
+  'material', 'courses', 'gallery', 'faculty', 'toppers', 'publications', 'contact', 'privacy', 'terms', 'developer',
   'books', 'past-papers', 'mcqs', 'notes', 'install'];
 
 /* Single-segment URLs: /en, /brighton, /about (legacy), or an unknown slug. */

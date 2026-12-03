@@ -173,6 +173,16 @@ export const SEO_PAGES = {
       desc: 'Meet the toppers of The Brighton College, Swabi — MDCAT qualifiers and board position holders, with marks, photos and celebration videos.',
     },
   },
+  publications: {
+    en: {
+      title: 'Publications — Newsletter, Magazine & Prospectus | The Brighton College',
+      desc: 'Official publications of The Brighton College, Swabi — the college newsletter, magazine and prospectus. Download the latest issues.',
+    },
+    ur: {
+      title: 'اشاعتیں — خبرنامہ، رسالہ اور پراسپیکٹس | دی برائٹن کالج',
+      desc: 'دی برائٹن کالج، صوابی کی سرکاری اشاعتیں — کالج کا خبرنامہ، رسالہ اور پراسپیکٹس۔ تازہ شمارے ڈاؤن لوڈ کریں۔',
+    },
+  },
   install: {
     en: {
       title: 'Install the App | The Brighton College',

@@ -11,7 +11,7 @@ const LINKS = [
   ['results', '/results'], ['material', '/material'],
   ['books', '/books'], ['pastPapers', '/past-papers'],
   ['mcqs', '/mcqs'], ['notes', '/notes'],
-  ['gallery', '/gallery'], ['contact', '/contact'],
+  ['gallery', '/gallery'], ['publications', '/publications'], ['contact', '/contact'],
 ];
 
 /* One-pill toggle showing the OTHER language (R1, Almentor pattern). */

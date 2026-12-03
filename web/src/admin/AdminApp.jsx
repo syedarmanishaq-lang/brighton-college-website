@@ -8,7 +8,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   sba, backendReady,
   fetchNews, fetchCourses, fetchResults, fetchMaterial, fetchBooks, fetchGallery, fetchGalleryPhotos, fetchGalleryImages,
-  fetchToppers, fetchFaculty, hasResultSection,
+  fetchToppers, fetchFaculty, fetchPublications, hasResultSection,
   fetchApplications, markReviewed, adminCreate, adminUpdate, adminDelete,
   adminDeleteWithStorage, uploadImage, MAX_UPLOAD_MB, fetchColleges,
   fetchStorageUsage, STORAGE_QUOTA_BYTES,
@@ -1006,6 +1006,79 @@ function FacultySection({ notify }) {
   );
 }
 
+/* Preview a publication draft exactly as the public Publications
+   page will show it — same cover, title, year/issue, description and
+   View/Download button — so the admin sees it before saving. The
+   button label follows the link itself: a Drive link shows "Open in
+   Drive", any other link shows "View / Download". */
+function PublicationsPreview({ draft }) {
+  const catLabel = { newsletter: 'Newsletter', magazine: 'Magazine', prospectus: 'Prospectus' }[draft.category] || draft.category || '—';
+  const meta = [draft.year ? String(draft.year) : '', draft.issue || ''].filter(Boolean).join(' · ');
+  const isDrive = /drive\.google\.com/.test(String(draft.file_url || ''));
+  return (
+    <div>
+      <div className="meta" style={{ marginBottom: 18, display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center' }}>
+        <span className="tag">{catLabel}</span>
+        {!draft.published && <span className="tag" style={{ background: '#e05252', color: '#fff' }}>Draft — not live</span>}
+      </div>
+      {draft.cover_url && (
+        <img src={draft.cover_url} alt={draft.title}
+          style={{ width: '100%', height: 210, objectFit: 'cover', objectPosition: 'top center', border: '1px solid var(--line)', borderRadius: 12, marginBottom: 18, display: 'block' }} />
+      )}
+      <h2 style={{ marginTop: 0 }}>{draft.title || '(No title yet)'}</h2>
+      {meta && <p style={{ fontWeight: 700, color: 'var(--navy-900)' }}>{meta}</p>}
+      {draft.description ? <p>{draft.description}</p> : <p className="muted">No description yet.</p>}
+      {draft.file_url ? (
+        <a className="btn btn-gold" href={draft.file_url} target="_blank" rel="noreferrer">
+          {isDrive ? 'Open in Drive' : 'View / Download'} ↗
+        </a>
+      ) : (
+        <p className="muted">⚠️ No file link yet — the public page cannot show a button without one.</p>
+      )}
+      <p className="muted sm" style={{ marginTop: 18 }}>— Preview only. Nothing is published until you press Save.</p>
+    </div>
+  );
+}
+
+/* Publications — the `publications` table (migration 015). Three
+   categories: newsletter, magazine, prospectus. The File link accepts
+   ANY link, stored exactly as pasted — a direct PDF URL, a Google
+   Drive share link (drive.google.com/file/d/…/view), a Supabase
+   Storage link, a Cloudflare R2 link, or any other URL. No validation
+   is applied to it and the public page opens it unchanged: a Drive
+   link opens the Drive preview, a PDF opens/downloads. A cover image
+   is optional. Order controls the listing order inside each category.
+   Until migration 015 is run (Supabase dashboard SQL editor), saving
+   fails — the note below says so plainly. */
+function PublicationsSection({ notify }) {
+  const [rows, loading, reload] = useRows(() => fetchPublications());
+  return (
+    <>
+      <div className="alert ok" style={{ marginBottom: 16 }}>
+        💡 Add the college's official publications here — <b>Newsletter</b>, <b>Magazine</b> and <b>Prospectus</b>.
+        The <b>File link</b> accepts <b>any link</b>: a direct PDF URL, a <b>Google Drive share link</b>, a <b>Supabase Storage</b> link,
+        a <b>Cloudflare R2</b> link, or any other URL — paste it exactly as it is, it is saved and opened unchanged.
+        A cover image is optional. <b>Order</b> controls the listing order inside each category.
+        A row with <b>Published</b> off is hidden from the public page.
+        <br />⚠️ The publications table needs the database update first (migration <b>015_publications.sql</b> in the Supabase dashboard SQL editor) — until it runs, saving will fail.
+      </div>
+      <Crud title="Publications" table="publications" rows={rows} loading={loading} reload={reload}
+        fileField="cover_url" notify={notify} preview={(d) => <PublicationsPreview draft={d} />}
+        columns={[
+          { key: 'title', label: 'Title', full: true },
+          { key: 'category', label: 'Category', type: 'select', opts: ['newsletter', 'magazine', 'prospectus'], def: 'newsletter' },
+          { key: 'year', label: 'Year', type: 'number' },
+          { key: 'issue', label: 'Issue (e.g. Vol 1, Issue 2)' },
+          { key: 'description', label: 'Description', type: 'textarea', rows: 3, full: true, hide: true },
+          { key: 'file_url', label: 'File link — PDF, Drive, Supabase, R2 or any URL', full: true },
+          { key: 'cover_url', label: 'Cover image (optional)', type: 'imageupload', bucket: 'publications', full: true, hide: true },
+          { key: 'display_order', label: 'Order', type: 'number', def: 0 },
+          { key: 'published', label: 'Published (live)', type: 'check', def: true },
+        ]} />
+    </>
+  );
+}
+
 /* Books & past papers manager — the `books` table (textbooks + past
    papers, all boards) is global, not college-scoped. Type is derived
    from the title, same as the public Books/Past Papers pages: titles
@@ -1521,6 +1594,7 @@ const TABS = [
   ['results', '📊 Results'],
   ['toppers', '🏆 Toppers'],
   ['faculty', '👨‍🏫 Faculty'],
+  ['publications', '📚 Publications'],
   ['material', '📚 Material'],
   ['books', '📖 Books'],
   ['admissions', '📝 Admissions'],
@@ -1639,6 +1713,7 @@ export default function AdminApp() {
         {tab === 'results' && <ResultsSection collegeId={activeCollegeId} notify={notify} />}
         {tab === 'toppers' && <ToppersSection notify={notify} />}
         {tab === 'faculty' && <FacultySection notify={notify} />}
+        {tab === 'publications' && <PublicationsSection notify={notify} />}
         {tab === 'material' && <MaterialSection collegeId={activeCollegeId} notify={notify} />}
         {tab === 'books' && <BooksSection notify={notify} />}
         {tab === 'admissions' && <AdmissionsSection collegeId={activeCollegeId} notify={notify} />}

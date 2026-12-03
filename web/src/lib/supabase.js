@@ -143,6 +143,16 @@ export const fetchToppers = () =>
 export const fetchFaculty = () =>
   sba.get('/rest/v1/faculty?select=*&published=eq.true&order=display_order.asc,created_at.desc');
 
+/* ---------- Publications ---------- */
+/* The `publications` table is created by migration 015. A request 404s
+   before the migration is run — the Publications page treats that as
+   "nothing published yet" instead of an error. Rows are grouped on
+   the page by category: newsletter | magazine | prospectus.
+   file_url is opened exactly as stored — a Drive share link opens the
+   Drive preview, a direct PDF opens/downloads. Never rewrite it. */
+export const fetchPublications = () =>
+  sba.get('/rest/v1/publications?select=*&published=eq.true&order=display_order.asc,created_at.desc');
+
 /* ---------- Gallery ---------- */
 export const fetchGallery = (collegeId) =>
   sba.get('/rest/v1/gallery_media?select=*&order=display_order.asc');
