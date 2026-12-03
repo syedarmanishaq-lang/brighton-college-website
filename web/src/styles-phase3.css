@@ -66,12 +66,17 @@ html[dir="rtl"] .flip-rtl { display: inline-block; transform: scaleX(-1); }
 .theme-toggle:active { transform: scale(.94); }
 
 /* ---------- Hero v2: editorial, human, photographic-honest (R2) ----------
-   Flat deep navy, a single gold rule, Fraunces at full voice.
-   No gradient wash, no decorative hairline grids, no floating photo strip. */
+   Campus photo as a full-bleed background (Principal's order, 3 Dec 2026
+   — like other college sites, e.g. King Edward's): the gallery's campus
+   aerial from R2, under a dark navy overlay so the white headline stays
+   readable. Fraunces at full voice, single gold rule below. */
 .hero-v2 {
   position: relative;
   display: flex; align-items: center; overflow: hidden;
-  background: var(--navy-950);
+  background:
+    linear-gradient(180deg, rgba(10, 28, 51, .80), rgba(10, 28, 51, .74) 55%, rgba(10, 28, 51, .84)),
+    url('https://pub-657f762b08ff455cb0cff1c7f48b2217.r2.dev/gallery/campus.jpg') center / cover no-repeat,
+    var(--navy-950);
   color: #fff;
   border-bottom: 3px solid var(--gold-500);
 }
