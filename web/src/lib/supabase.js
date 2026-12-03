@@ -1,4 +1,4 @@
-/* The Brighton College — Supabase client (plain fetch, no extra dependency).
+/* The Brighton College of Razzar Swabi — Supabase client (plain fetch, no extra dependency).
    Same pattern as Kartly/AST Novels. Public reads use the anon key.
    Every helper is defensive: if BACKEND_LIVE is false (or the request
    fails), it throws a clear error the UI turns into a friendly state. */

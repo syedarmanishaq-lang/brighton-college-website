@@ -1,4 +1,4 @@
-/* The Brighton College — Admin panel styles (navy + gold, matches site). */
+/* The Brighton College of Razzar Swabi — Admin panel styles (navy + gold, matches site). */
 
 .adm { display: flex; min-height: 100vh; background: var(--bg-soft); font-family: var(--font-body); }
 .adm-side {

@@ -1,4 +1,4 @@
-/* The Brighton College — design system.
+/* The Brighton College of Razzar Swabi — design system.
    Deep navy + gold, modern & friendly, human-crafted. */
 
 :root {
@@ -33,6 +33,7 @@
   --header-bg: rgba(255, 255, 255, 0.97);
   --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-brand: 'Baloo 2', 'Fredoka', 'Inter', sans-serif; /* pic-style heavy rounded wordmark */
   color-scheme: light;
 }
 
@@ -119,9 +120,9 @@ img { max-width: 100%; }
   background: var(--header-bg); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px;
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: auto; min-height: 108px; gap: 16px;
   width: 100%; max-width: 1640px; margin: 0 auto;
-  padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)); }
+  padding: 10px max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left)); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
 .brand-mark {
   width: 44px; height: 44px; border-radius: 12px; flex: none;
@@ -129,7 +130,26 @@ img { max-width: 100%; }
   display: flex; align-items: center; justify-content: center;
   color: var(--gold-400); font-family: var(--font-display); font-weight: 800; font-size: 20px;
 }
-.brand-name { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--heading); line-height: 1.15; white-space: nowrap; }
+/* Pic-style wordmark lockup (college letterhead): THE badge + big rounded
+   Brighton + COLLEGE + Razzar Swabi, then the English slogan and the red
+   Urdu motto line underneath. Latin lockup stays LTR in Urdu mode. */
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.brand-lockup { display: flex; align-items: flex-start; gap: 7px; }
+.brand-the { display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--navy-900); color: #fff; font-family: var(--font-brand); font-weight: 800;
+  font-size: 9px; line-height: 1.3; letter-spacing: .5px; padding: 3px 4px; border-radius: 3px; margin-top: 3px; flex: none; }
+.brand-the span { display: block; }
+.brand-word { font-family: var(--font-brand); font-weight: 800; font-size: 31px; line-height: .95;
+  color: var(--heading); letter-spacing: .2px; white-space: nowrap; }
+.brand-college { font-family: var(--font-brand); font-weight: 800; font-size: 17px; line-height: 1.05;
+  letter-spacing: 2.5px; color: var(--heading); text-transform: uppercase; margin-top: 2px; white-space: nowrap; }
+.brand-place { font-family: var(--font-brand); font-weight: 700; font-size: 12px; line-height: 1.2;
+  letter-spacing: 3.5px; text-transform: uppercase; color: var(--heading); margin-top: 2px; white-space: nowrap; }
+.brand-tagline { font-size: 10.5px; font-weight: 600; color: var(--gold-500); letter-spacing: 1px;
+  text-transform: uppercase; margin-top: 4px; white-space: nowrap; }
+.brand-motto { font-family: var(--font-urdu), var(--font-body); font-size: 14px; line-height: 1.9;
+  color: #a31621; text-align: start; margin-top: -2px; }
+[data-theme="dark"] .brand-motto { color: #ff9a8a; }
 .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: .4px; white-space: nowrap; }
 /* Desktop nav: 14 links + toggles + CTA must fit on ONE line. Links never
    shrink or wrap (a squeezed link used to wrap its label onto two lines);
@@ -336,7 +356,7 @@ a.list-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .site-footer a { color: #b9c6da; text-decoration: none; font-size: 14.5px; }
 .site-footer a:hover { color: var(--gold-400); }
 .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
-.footer-brand { font-family: var(--font-display); color: #fff; font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+.footer-brand { font-family: var(--font-brand); color: #fff; font-size: 22px; font-weight: 800; margin-bottom: 8px; }
 .footer-brand span { color: var(--gold-400); }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding: 18px 0 max(18px, env(safe-area-inset-bottom)); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
@@ -386,7 +406,7 @@ html[dir="rtl"] .quote-box { padding: 4px 22px 4px 0; }
    sticky header, its bottom items (Gallery, Contact) used to be cut off
    on phones with no way to reach them. */
 @media (max-width: 900px) {
-  .nav { display: none; position: absolute; top: 72px; left: 0; right: 0; background: var(--card);
+  .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--card);
     flex-direction: column; align-items: stretch; padding: 12px 16px 18px;
     border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
     max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overflow-y: auto; }
@@ -453,7 +473,7 @@ html[dir="rtl"] .quote-box { padding: 4px 22px 4px 0; }
 
 /* Header logo for colleges that upload a logo image. */
 .brand-logo {
-  width: 44px; height: 44px; border-radius: 12px; flex: none; object-fit: cover;
+  width: 64px; height: 64px; border-radius: 12px; flex: none; object-fit: cover;
   background: #fff; border: 1px solid var(--line);
 }
 
@@ -473,7 +493,7 @@ body[data-college]:not([data-college="brighton"]) {
 .brand { min-width: 0; }
 .brand > span:last-child { min-width: 0; }
 /* ---------- Mobile header: the college name must fit the phone ----------
-   The live name is the full "THE BRIGHTON COLLEGE OF SCIENCE" (33 chars,
+   The live name is the full "THE BRIGHTON COLLEGE OF RAZZAR SWABI" (33 chars,
    from the colleges table) — at desktop size with white-space: nowrap it
    forced the whole page 90px wider than a 360px phone (scrollWidth 450):
    the title was cut off, the burger was pushed off-screen, and a dark
@@ -485,9 +505,13 @@ body[data-college]:not([data-college="brighton"]) {
 @media (max-width: 560px) {
   .header-inner { height: auto; min-height: 64px; padding: 8px 16px; }
   .brand { flex: 1 1 auto; min-width: 0; gap: 10px; }
-  .brand-mark-img, .brand-logo, .brand-mark { width: 40px; height: 40px; }
-  .brand-name { font-size: 15px; white-space: normal; line-height: 1.2; }
-  .brand-sub { font-size: 10px; white-space: normal; }
+  .brand-mark-img, .brand-logo, .brand-mark { width: 48px; height: 48px; }
+  .brand-word { font-size: 22px; }
+  .brand-college { font-size: 13px; letter-spacing: 2px; }
+  .brand-place { font-size: 10px; letter-spacing: 2.5px; }
+  .brand-tagline { font-size: 9px; }
+  .brand-motto { font-size: 12px; }
+  .brand-the { font-size: 8px; margin-top: 2px; }
   .burger { min-width: 44px; min-height: 44px; flex: none; }
   .nav { top: 100%; }
 }

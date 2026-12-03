@@ -47,8 +47,8 @@ export default function StoryPage() {
       headline: L.title,
       description: L.excerpt,
       inLanguage: lang,
-      author: { '@type': 'Organization', name: 'The Brighton College' },
-      publisher: { '@type': 'Organization', name: 'The Brighton College' },
+      author: { '@type': 'Organization', name: 'The Brighton College of Razzar Swabi' },
+      publisher: { '@type': 'Organization', name: 'The Brighton College of Razzar Swabi' },
       mainEntityOfPage: base + path,
     },
   ];
@@ -56,7 +56,7 @@ export default function StoryPage() {
   return (
     <>
       <Seo page="gallery" pathOverride={path} extra={schemaExtra}
-        seoTitle={`${L.title} | The Brighton College`}
+        seoTitle={`${L.title} | The Brighton College of Razzar Swabi`}
         seoDesc={L.excerpt} />
       <section className="page-hero">
         <div className="container">

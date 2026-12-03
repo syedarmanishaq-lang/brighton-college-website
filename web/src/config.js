@@ -1,4 +1,4 @@
-/* The Brighton College — central configuration.
+/* The Brighton College of Razzar Swabi — central configuration.
    Luffy: fill these in when your new Google account + Supabase project are ready.
    Public-safe values only. The admin password is set on first visit to
    /secure-admin/ (stored hashed in that browser's localStorage) — it is
@@ -56,10 +56,11 @@ export const COUNTDOWN = {
 export const SITE_URL = 'https://brightoniankpk.com';
 
 export const SITE = {
-  name: 'The Brighton College of Science',
-  shortName: 'The Brighton College',
+  name: 'The Brighton College of Razzar Swabi',
+  shortName: 'The Brighton College of Razzar Swabi',
   tagline: 'Brighten Your Future in Brighton',
   motto: 'Realizing dreams through the light of knowledge',
+  mottoUrdu: 'تعاقبِ اجالوں کا', // Urdu motto line under the logo (from the college letterhead)
   address: 'KKS Plaza, Main Mardan Swabi Road, Shewa Adda, Near Police Station, Kalu Khan, Razzar, Swabi',
   phone: '0317-9609048 / 0314-9649602',
   email: 'infothebrightoncollege@gmail.com',

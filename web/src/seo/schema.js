@@ -45,7 +45,7 @@ export function eventSchema(n) {
     eventStatus: 'https://schema.org/EventScheduled',
     location: {
       '@type': 'Place',
-      name: 'The Brighton College',
+      name: 'The Brighton College of Razzar Swabi',
       address: 'KKS Plaza, Main Mardan Swabi Road, Shewa Adda, Kalu Khan, Swabi, PK',
     },
     organizer: ORG,

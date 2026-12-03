@@ -1,4 +1,4 @@
-/* The Brighton College — Google Drive helper (study material library).
+/* The Brighton College of Razzar Swabi — Google Drive helper (study material library).
    Lists files inside the configured Drive folder via the public Drive API.
    Needs DRIVE_API_KEY + DRIVE_FOLDER_ID in config.js. Returns [] when the
    key is missing so the UI can show its "coming soon" state. */

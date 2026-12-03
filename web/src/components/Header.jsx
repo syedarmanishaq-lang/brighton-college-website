@@ -14,6 +14,19 @@ const LINKS = [
   ['gallery', '/gallery'], ['publications', '/publications'], ['contact', '/contact'],
 ];
 
+/* Pic-style wordmark lockup, derived from the college short name
+   ("The Brighton College of Razzar Swabi"): THE badge + big rounded
+   "Brighton" + "COLLEGE" + "Razzar Swabi" place line. Falls back to
+   the Brighton words if the name ever changes shape. */
+function brandParts(shortName) {
+  const w = String(shortName || '').split(/\s+/).filter(Boolean);
+  const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : s);
+  if (w.length >= 6 && /^the$/i.test(w[0]) && /^college$/i.test(w[2]) && /^of$/i.test(w[3])) {
+    return { the: 'THE', big: cap(w[1]), college: 'COLLEGE', place: w.slice(4).map(cap).join(' ') };
+  }
+  return { the: 'THE', big: 'Brighton', college: 'COLLEGE', place: 'Razzar Swabi' };
+}
+
 /* One-pill toggle showing the OTHER language (R1, Almentor pattern). */
 function LangToggle() {
   const { lang, collegeSlug } = useLang();
@@ -54,16 +67,26 @@ export default function Header() {
   const { t, lp } = useLang();
   const { college } = useCollege();
   const site = useSite();
+  const parts = brandParts(site.shortName);
   return (
     <header className="site-header">
       <div className="header-inner">
         <LLink className="brand" to="/" onClick={() => setOpen(false)} aria-label={site.name}>
           {college && college.logo_url
             ? <img className="brand-logo" src={college.logo_url} alt={site.shortName} />
-            : <img className="brand-mark-img" src="/logo-crest-small.png" alt="The Brighton College crest" width="46" height="46" />}
-          <span>
-            {/* Latin brand lockup stays LTR in Urdu mode */}
-            <span className="brand-name brand-lock-ltr">{site.shortName}</span>
+            : <img className="brand-mark-img" src="/logo-crest-small.png" alt="The Brighton College of Razzar Swabi crest" width="64" height="64" />}
+          {/* Pic-style wordmark lockup (college letterhead): THE badge +
+              big rounded Brighton + COLLEGE + Razzar Swabi, then the
+              English slogan and the Urdu motto line underneath. */}
+          <span className="brand-text">
+            <span className="brand-lockup">
+              <span className="brand-the" aria-hidden="true">{parts.the.split('').map((ch, i) => <span key={i}>{ch}</span>)}</span>
+              <span className="brand-word brand-lock-ltr">{parts.big}</span>
+            </span>
+            <span className="brand-college brand-lock-ltr">{parts.college}</span>
+            <span className="brand-place brand-lock-ltr">{parts.place}</span>
+            <span className="brand-tagline brand-lock-ltr">{site.tagline}</span>
+            {site.mottoUrdu && <span className="brand-motto" lang="ur">{site.mottoUrdu}</span>}
           </span>
         </LLink>
         <button className="burger" onClick={() => setOpen(!open)}

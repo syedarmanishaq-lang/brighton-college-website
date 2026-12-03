@@ -34,6 +34,7 @@ export function mapCollegeRow(r) {
       shortName: r.short_name || r.name || SITE.shortName,
       tagline: r.tagline || SITE.tagline,
       motto: c.motto || SITE.motto,
+      mottoUrdu: SITE.mottoUrdu,
       address: c.address || SITE.address,
       phone: c.phone || SITE.phone,
       email: c.email || SITE.email,

@@ -231,7 +231,7 @@ export default function CourseView() {
     const vo = {
       '@type': 'VideoObject',
       name: (course.title || 'Course video') + ' — ' + firstVideo.name,
-      description: (course.description || '').slice(0, 300) || ('Video lesson from ' + (course.title || 'this course') + ' at The Brighton College.'),
+      description: (course.description || '').slice(0, 300) || ('Video lesson from ' + (course.title || 'this course') + ' at The Brighton College of Razzar Swabi.'),
       uploadDate: course.created_at || new Date().toISOString(),
       contentUrl: driveDownloadUrl(firstVideo.id),
       embedUrl: (typeof window !== 'undefined' ? window.location.href : ''),
@@ -245,10 +245,10 @@ export default function CourseView() {
     const co = {
       '@type': 'Course',
       name: course.title,
-      description: (course.description || '').slice(0, 500) || ('Video course at The Brighton College: ' + course.title),
+      description: (course.description || '').slice(0, 500) || ('Video course at The Brighton College of Razzar Swabi: ' + course.title),
       provider: {
         '@type': 'CollegeOrUniversity',
-        name: 'The Brighton College',
+        name: 'The Brighton College of Razzar Swabi',
         sameAs: 'https://brightoniankpk.com/',
       },
     };
@@ -261,7 +261,7 @@ export default function CourseView() {
     <>
       <Seo page="courses"
         pathOverride={college ? `/${college.slug}/${lang}/courses/${id}` : null}
-        seoTitle={course ? `${course.title} | The Brighton College` : null}
+        seoTitle={course ? `${course.title} | The Brighton College of Razzar Swabi` : null}
         seoDesc={course && course.description ? course.description.slice(0, 160) : null}
         ogImage={effectiveThumb}
         extra={allSeoExtra.length ? allSeoExtra : null}
@@ -398,7 +398,7 @@ export default function CourseView() {
                     <div className="instructor-card">
                       <div className="avatar-circle" style={{ margin: 0, flex: 'none' }}>B</div>
                       <div>
-                        <h3 style={{ margin: '0 0 4px' }}>The Brighton College Faculty</h3>
+                        <h3 style={{ margin: '0 0 4px' }}>The Brighton College of Razzar Swabi Faculty</h3>
                         <p style={{ margin: 0, color: 'var(--muted)', fontSize: 14.5 }}>
                           Lessons recorded by the college&apos;s own subject teachers — the same teachers from your classroom.
                         </p>

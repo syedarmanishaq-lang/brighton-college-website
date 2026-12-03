@@ -37,49 +37,49 @@ function check(name, file, want) {
 
 let allOk = true;
 allOk = check('home en', join(dist, 'brighton/en/index.html'), {
-  title: 'The Brighton College of Science — Intermediate College in Swabi, Pakistan',
-  descStart: 'The Brighton College of Science, Swabi, Pakistan',
+  title: 'The Brighton College of Razzar Swabi of Razzar Swabi — Intermediate College in Swabi, Pakistan',
+  descStart: 'The Brighton College of Razzar Swabi of Razzar Swabi, Swabi, Pakistan',
   h1: 'Tested every week.Proven every month.',
   canon: 'https://brightoniankpk.com/brighton/en',
 }) && allOk;
 allOk = check('developer en', join(dist, 'brighton/en/developer/index.html'), {
-  title: 'Meet the Developer — Arman Ishaq | The Brighton College',
+  title: 'Meet the Developer — Arman Ishaq | The Brighton College of Razzar Swabi',
   descStart: 'Meet Arman Ishaq, the developer',
   h1: 'Meet the Developer',
   canon: 'https://brightoniankpk.com/brighton/en/developer',
 }) && allOk;
 allOk = check('developer ur', join(dist, 'brighton/ur/developer/index.html'), {
-  title: 'Meet the Developer — Arman Ishaq | The Brighton College',
+  title: 'Meet the Developer — Arman Ishaq | The Brighton College of Razzar Swabi',
   descStart: 'Meet Arman Ishaq, the developer',
   h1: 'Meet the Developer',
   canon: 'https://brightoniankpk.com/brighton/en/developer',
 }) && allOk;
 allOk = check('about en', join(dist, 'brighton/en/about/index.html'), {
-  title: 'About the College | The Brighton College',
-  descStart: 'About The Brighton College of Science',
+  title: 'About the College | The Brighton College of Razzar Swabi',
+  descStart: 'About The Brighton College of Razzar Swabi of Razzar Swabi',
   h1: 'About the College',
   canon: 'https://brightoniankpk.com/brighton/en/about',
 }) && allOk;
 allOk = check('install en', join(dist, 'brighton/en/install/index.html'), {
-  title: 'Install the App | The Brighton College',
-  descStart: 'Install The Brighton College app',
+  title: 'Install the App | The Brighton College of Razzar Swabi',
+  descStart: 'Install The Brighton College of Razzar Swabi app',
   h1: 'Install the App',
   canon: 'https://brightoniankpk.com/brighton/en/install',
 }) && allOk;
 allOk = check('past-papers en', join(dist, 'brighton/en/past-papers/index.html'), {
-  title: '11th & 12th Past Papers (Solved PDF) | The Brighton College',
+  title: '11th & 12th Past Papers (Solved PDF) | The Brighton College of Razzar Swabi',
   descStart: 'Free solved past papers',
   h1: 'Past Papers',
   canon: 'https://brightoniankpk.com/brighton/en/past-papers',
 }) && allOk;
 allOk = check('toppers en', join(dist, 'brighton/en/toppers/index.html'), {
-  title: 'Our Toppers — MDCAT & Board Achievers | The Brighton College',
-  descStart: 'Meet the toppers of The Brighton College',
+  title: 'Our Toppers — MDCAT & Board Achievers | The Brighton College of Razzar Swabi',
+  descStart: 'Meet the toppers of The Brighton College of Razzar Swabi',
   h1: 'Our Toppers',
   canon: 'https://brightoniankpk.com/brighton/en/toppers',
 }) && allOk;
 allOk = check('story en', join(dist, 'brighton/en/gallery/sports-gala/index.html'), {
-  title: 'Sports Gala: Four Houses, One Spirit | The Brighton College',
+  title: 'Sports Gala: Four Houses, One Spirit | The Brighton College of Razzar Swabi',
   descStart: 'Every year the whole college divides into four houses',
   h1: 'Sports Gala: Four Houses, One Spirit',
   canon: 'https://brightoniankpk.com/brighton/en/gallery/sports-gala',

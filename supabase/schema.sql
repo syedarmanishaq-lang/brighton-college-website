@@ -170,5 +170,5 @@ drop policy if exists "anon write" on gallery_media;
 create policy "anon write" on gallery_media for all using (true) with check (true);
 
 insert into colleges (slug, name, tagline)
-  values ('brighton', 'THE BRIGHTON COLLEGE OF SCIENCE', 'Brighten Your Future in Brighton')
+  values ('brighton', 'THE BRIGHTON COLLEGE OF RAZZAR SWABI', 'Brighten Your Future in Brighton')
   on conflict (slug) do nothing;

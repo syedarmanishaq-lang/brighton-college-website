@@ -68,12 +68,12 @@ const STORY_SLUGS = [
 const LANGS = ['en', 'ur'];
 const COLLEGE = 'brighton';
 const BASE = SITE_URL.replace(/\/$/, '');
-const SITE_NAME = 'The Brighton College';
-const KEYWORDS = 'The Brighton College, Swabi college, intermediate Swabi, 11th 12th Swabi, pre-medical, pre-engineering, Mardan board, admissions Swabi';
+const SITE_NAME = 'The Brighton College of Razzar Swabi';
+const KEYWORDS = 'The Brighton College of Razzar Swabi, Swabi college, intermediate Swabi, 11th 12th Swabi, pre-medical, pre-engineering, Mardan board, admissions Swabi';
 
 // The generic shell title in web/index.html — if a prerendered page
 // still carries it, the Seo data lookup failed and the page is broken.
-const GENERIC_TITLE = 'The Brighton College of Science — Shewa Adda, Kalu Khan, Swabi';
+const GENERIC_TITLE = 'The Brighton College of Razzar Swabi of Razzar Swabi — Shewa Adda, Kalu Khan, Swabi';
 
 const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

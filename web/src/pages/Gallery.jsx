@@ -236,7 +236,7 @@ export default function Gallery() {
         <div className="container">
           <div className="crumbs"><LLink to="/">{t.common.backHome}</LLink> / {t.pages.gallery.crumbs}</div>
           <h1>{t.pages.gallery.title}</h1>
-          <p>Campus life at The Brighton College — Shewa Adda, Kalu Khan, Swabi.</p>
+          <p>Campus life at The Brighton College of Razzar Swabi — Shewa Adda, Kalu Khan, Swabi.</p>
         </div>
       </section>
 

@@ -1,216 +1,216 @@
 /* Per-page SEO strings — EN / UR.
    Titles stay under ~60 chars, descriptions under ~160 chars.
-   og:site_name is always "The Brighton College" (SITE NAME RULE). */
+   og:site_name is always "The Brighton College of Razzar Swabi" (SITE NAME RULE). */
 
 export const SEO_PAGES = {
   home: {
     en: {
-      title: 'The Brighton College of Science — Intermediate College in Swabi, Pakistan',
-      desc: 'The Brighton College of Science, Swabi, Pakistan — Intermediate (11th & 12th) college for boys and girls. Weekly tests, monthly results, free video courses in English & Urdu. Mardan Board affiliated.',
+      title: 'The Brighton College of Razzar Swabi — Intermediate College in Swabi, Pakistan',
+      desc: 'The Brighton College of Razzar Swabi, Pakistan — Intermediate (11th & 12th) college for boys and girls. Weekly tests, monthly results, free video courses in English & Urdu. Mardan Board affiliated.',
     },
     ur: {
-      title: 'دی برائٹن کالج آف سائنس — شیوہ اڈہ، کالو خان، صوابی',
-      desc: 'دی برائٹن کالج، صوابی — گیارہویں اور بارہویں، لڑکوں اور لڑکیوں کے لیے۔ ہفتہ وار ٹیسٹ، ماہانہ نتائج، مردان بورڈ سے الحاق۔ داخلے جاری ہیں۔',
+      title: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی — شیوہ اڈہ، کالو خان، صوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی — گیارہویں اور بارہویں، لڑکوں اور لڑکیوں کے لیے۔ ہفتہ وار ٹیسٹ، ماہانہ نتائج، مردان بورڈ سے الحاق۔ داخلے جاری ہیں۔',
     },
   },
   about: {
     en: {
-      title: 'About the College | The Brighton College',
-      desc: 'About The Brighton College of Science, Shewa Adda, Kalu Khan, Swabi — founded 2023, mission, facilities, leadership and Mardan Board affiliation.',
+      title: 'About the College | The Brighton College of Razzar Swabi',
+      desc: 'About The Brighton College of Razzar Swabi, Shewa Adda, Kalu Khan, Swabi — founded 2023, mission, facilities, leadership and Mardan Board affiliation.',
     },
     ur: {
-      title: 'کالج کے بارے میں | دی برائٹن کالج',
-      desc: 'دی برائٹن کالج آف سائنس، شیوہ اڈہ، کالو خان، صوابی کے بارے میں — قیام 2023، مشن، سہولتیں، قیادت اور مردان بورڈ سے الحاق۔',
+      title: 'کالج کے بارے میں | دی برائٹن کالج آف رزار سوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی، شیوہ اڈہ، کالو خان، صوابی کے بارے میں — قیام 2023، مشن، سہولتیں، قیادت اور مردان بورڈ سے الحاق۔',
     },
   },
   programs: {
     en: {
-      title: 'Study Programs — Pre-Medical, Pre-Engineering | The Brighton College',
-      desc: 'Pre-Medical, Pre-Engineering and General Science (Computer Science) programs for 11th & 12th at The Brighton College, Swabi. Mardan Board.',
+      title: 'Study Programs — Pre-Medical, Pre-Engineering | The Brighton College of Razzar Swabi',
+      desc: 'Pre-Medical, Pre-Engineering and General Science (Computer Science) programs for 11th & 12th at The Brighton College of Razzar Swabi. Mardan Board.',
     },
     ur: {
-      title: 'تعلیمی پروگرامز — پری میڈیکل، پری انجینئرنگ | دی برائٹن کالج',
-      desc: 'دی برائٹن کالج، صوابی میں گیارہویں اور بارہویں کے لیے پری میڈیکل، پری انجینئرنگ اور جنرل سائنس (کمپیوٹر سائنس) پروگرامز۔ مردان بورڈ۔',
+      title: 'تعلیمی پروگرامز — پری میڈیکل، پری انجینئرنگ | دی برائٹن کالج آف رزار سوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی میں گیارہویں اور بارہویں کے لیے پری میڈیکل، پری انجینئرنگ اور جنرل سائنس (کمپیوٹر سائنس) پروگرامز۔ مردان بورڈ۔',
     },
   },
   admissions: {
     en: {
-      title: 'Admissions — 11th & 12th | The Brighton College',
-      desc: 'Admissions information for 11th & 12th (boys & girls) at The Brighton College, Swabi. Fee installments, scholarship test, eligibility and visit-us details.',
+      title: 'Admissions — 11th & 12th | The Brighton College of Razzar Swabi',
+      desc: 'Admissions information for 11th & 12th (boys & girls) at The Brighton College of Razzar Swabi. Fee installments, scholarship test, eligibility and visit-us details.',
     },
     ur: {
-      title: 'داخلے — گیارہویں اور بارہویں | دی برائٹن کالج',
-      desc: 'دی برائٹن کالج، صوابی میں گیارہویں اور بارہویں (لڑکے اور لڑکیاں) کے داخلوں کی معلومات۔ فیس اقساط، اسکالرشپ ٹیسٹ، اہلیت اور کالج آنے کی تفصیلات۔',
+      title: 'داخلے — گیارہویں اور بارہویں | دی برائٹن کالج آف رزار سوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی میں گیارہویں اور بارہویں (لڑکے اور لڑکیاں) کے داخلوں کی معلومات۔ فیس اقساط، اسکالرشپ ٹیسٹ، اہلیت اور کالج آنے کی تفصیلات۔',
     },
   },
   faculty: {
     en: {
-      title: 'Our Faculty | The Brighton College',
-      desc: 'Meet the faculty of The Brighton College, Swabi — qualified teachers for every subject, from Pre-Medical to Pre-Engineering and Computer Science.',
+      title: 'Our Faculty | The Brighton College of Razzar Swabi',
+      desc: 'Meet the faculty of The Brighton College of Razzar Swabi — qualified teachers for every subject, from Pre-Medical to Pre-Engineering and Computer Science.',
     },
     ur: {
-      title: 'ہمارے اساتذہ | دی برائٹن کالج',
-      desc: 'دی برائٹن کالج، صوابی کے اساتذہ سے ملیں — ہر مضمون کے لیے اہل فیکلٹی۔',
+      title: 'ہمارے اساتذہ | دی برائٹن کالج آف رزار سوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی کے اساتذہ سے ملیں — ہر مضمون کے لیے اہل فیکلٹی۔',
     },
   },
   courses: {
     en: {
-      title: 'Video Courses — English & Urdu | The Brighton College',
-      desc: 'Free video courses in English and Urdu at The Brighton College — computer science, cyber security and more, with our own video player.',
+      title: 'Video Courses — English & Urdu | The Brighton College of Razzar Swabi',
+      desc: 'Free video courses in English and Urdu at The Brighton College of Razzar Swabi — computer science, cyber security and more, with our own video player.',
     },
     ur: {
-      title: 'ویڈیو کورسز — انگریزی اور اردو | دی برائٹن کالج',
-      desc: 'دی برائٹن کالج کے مفت ویڈیو کورسز، انگریزی اور اردو میں — کمپیوٹر سائنس، سائبر سیکیورٹی اور مزید، ہمارے اپنے ویڈیو پلیئر کے ساتھ۔',
+      title: 'ویڈیو کورسز — انگریزی اور اردو | دی برائٹن کالج آف رزار سوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی کے مفت ویڈیو کورسز، انگریزی اور اردو میں — کمپیوٹر سائنس، سائبر سیکیورٹی اور مزید، ہمارے اپنے ویڈیو پلیئر کے ساتھ۔',
     },
   },
   news: {
     en: {
-      title: 'News & Events | The Brighton College',
-      desc: 'Latest news, results, date sheets and events from The Brighton College, Swabi — announcements for students and parents.',
+      title: 'News & Events | The Brighton College of Razzar Swabi',
+      desc: 'Latest news, results, date sheets and events from The Brighton College of Razzar Swabi — announcements for students and parents.',
     },
     ur: {
-      title: 'خبریں اور تقریبات | دی برائٹن کالج',
-      desc: 'دی برائٹن کالج، صوابی کی تازہ ترین خبریں، نتائج، ڈیٹ شیٹس اور تقریبات — طلبہ اور والدین کے لیے اعلانات۔',
+      title: 'خبریں اور تقریبات | دی برائٹن کالج آف رزار سوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی کی تازہ ترین خبریں، نتائج، ڈیٹ شیٹس اور تقریبات — طلبہ اور والدین کے لیے اعلانات۔',
     },
   },
   results: {
     en: {
-      title: 'Test Results — Weekly & Monthly | The Brighton College',
-      desc: 'Weekly test and monthly exam results for 11th & 12th at The Brighton College, Swabi. Search by class and test type.',
+      title: 'Test Results — Weekly & Monthly | The Brighton College of Razzar Swabi',
+      desc: 'Weekly test and monthly exam results for 11th & 12th at The Brighton College of Razzar Swabi. Search by class and test type.',
     },
     ur: {
-      title: 'ٹیسٹ کے نتائج — ہفتہ وار اور ماہانہ | دی برائٹن کالج',
-      desc: 'دی برائٹن کالج، صوابی میں گیارہویں اور بارہویں کے ہفتہ وار ٹیسٹ اور ماہانہ امتحانات کے نتائج۔ کلاس اور ٹیسٹ کے حساب سے تلاش کریں۔',
+      title: 'ٹیسٹ کے نتائج — ہفتہ وار اور ماہانہ | دی برائٹن کالج آف رزار سوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی میں گیارہویں اور بارہویں کے ہفتہ وار ٹیسٹ اور ماہانہ امتحانات کے نتائج۔ کلاس اور ٹیسٹ کے حساب سے تلاش کریں۔',
     },
   },
   material: {
     en: {
-      title: 'Study Material — Notes & Past Papers | The Brighton College',
+      title: 'Study Material — Notes & Past Papers | The Brighton College of Razzar Swabi',
       desc: 'Free study material for 11th & 12th — notes, past papers and books for Pre-Medical, Pre-Engineering and General Science students.',
     },
     ur: {
-      title: 'مطالعاتی مواد — نوٹس اور پاسٹ پیپرز | دی برائٹن کالج',
+      title: 'مطالعاتی مواد — نوٹس اور پاسٹ پیپرز | دی برائٹن کالج آف رزار سوابی',
       desc: 'گیارہویں اور بارہویں کے لیے مفت مطالعاتی مواد — پری میڈیکل، پری انجینئرنگ اور جنرل سائنس کے طلبہ کے لیے نوٹس، پاسٹ پیپرز اور کتب۔',
     },
   },
   books: {
     en: {
-      title: 'Free 11th & 12th Textbooks (PDF) — All Boards | The Brighton College',
+      title: 'Free 11th & 12th Textbooks (PDF) — All Boards | The Brighton College of Razzar Swabi',
       desc: 'Download free official textbooks for 11th & 12th class — KPK (Mardan Board), Punjab, Federal, Sindh & Balochistan. Physics, Chemistry, Biology, Maths, English, Urdu, Computer Science & more.',
     },
     ur: {
-      title: 'گیارہویں اور بارہویں کی مفت درسی کتب (پی ڈی ایف) — تمام بورڈز | دی برائٹن کالج',
+      title: 'گیارہویں اور بارہویں کی مفت درسی کتب (پی ڈی ایف) — تمام بورڈز | دی برائٹن کالج آف رزار سوابی',
       desc: 'گیارہویں اور بارہویں کی سرکاری درسی کتب مفت ڈاؤن لوڈ کریں — کے پی کے (مردان بورڈ)، پنجاب، فیڈرل، سندھ اور بلوچستان۔ فزکس، کیمسٹری، بیالوجی، ریاضی، انگریزی، اردو، کمپیوٹر سائنس اور مزید۔',
     },
   },
   'past-papers': {
     en: {
-      title: '11th & 12th Past Papers (Solved PDF) | The Brighton College',
+      title: '11th & 12th Past Papers (Solved PDF) | The Brighton College of Razzar Swabi',
       desc: 'Free solved past papers for 11th & 12th class — all boards (KPK Mardan, Punjab, Federal, Sindh, Balochistan). Practice MCQs and board-pattern questions before exams.',
     },
     ur: {
-      title: 'گیارہویں اور بارہویں کے پاسٹ پیپرز (حل شدہ) | دی برائٹن کالج',
+      title: 'گیارہویں اور بارہویں کے پاسٹ پیپرز (حل شدہ) | دی برائٹن کالج آف رزار سوابی',
       desc: 'گیارہویں اور بارہویں کے حل شدہ پاسٹ پیپرز مفت — تمام بورڈز (کے پی کے مردان، پنجاب، فیڈرل، سندھ، بلوچستان)۔ امتحانات سے پہلے ایم سی کیوز اور بورڈ پیٹرن کی مشق کریں۔',
     },
   },
   mcqs: {
     en: {
-      title: 'MCQ Bank — 11th & 12th Chapter-wise Practice | The Brighton College',
+      title: 'MCQ Bank — 11th & 12th Chapter-wise Practice | The Brighton College of Razzar Swabi',
       desc: 'Chapter-wise MCQ practice for 11th & 12th class students — Physics, Chemistry, Biology, Maths, English and Computer Science. Mardan Board pattern.',
     },
     ur: {
-      title: 'ایم سی کیو بینک — گیارہویں اور بارہویں کی باب وار مشق | دی برائٹن کالج',
+      title: 'ایم سی کیو بینک — گیارہویں اور بارہویں کی باب وار مشق | دی برائٹن کالج آف رزار سوابی',
       desc: 'گیارہویں اور بارہویں کے طلبہ کے لیے باب وار ایم سی کیو مشق — فزکس، کیمسٹری، بیالوجی، ریاضی، انگریزی اور کمپیوٹر سائنس۔ مردان بورڈ پیٹرن۔',
     },
   },
   notes: {
     en: {
-      title: 'Key Notes & Guides — 11th & 12th | The Brighton College',
+      title: 'Key Notes & Guides — 11th & 12th | The Brighton College of Razzar Swabi',
       desc: 'Free chapter-wise key notes and guides for 11th & 12th class — all subjects, all boards. Short, exam-focused revision notes.',
     },
     ur: {
-      title: 'اہم نوٹس اور گائیڈز — گیارہویں اور بارہویں | دی برائٹن کالج',
+      title: 'اہم نوٹس اور گائیڈز — گیارہویں اور بارہویں | دی برائٹن کالج آف رزار سوابی',
       desc: 'گیارہویں اور بارہویں کے لیے باب وار اہم نوٹس اور گائیڈز مفت — تمام مضامین، تمام بورڈز۔ مختصر، امتحان پر مرکوز نوٹس۔',
     },
   },
   gallery: {
     en: {
-      title: 'Campus Gallery | The Brighton College',
-      desc: 'Photos from The Brighton College, Swabi — campus, events, exams, awards and student life at Shewa Adda, Kalu Khan.',
+      title: 'Campus Gallery | The Brighton College of Razzar Swabi',
+      desc: 'Photos from The Brighton College of Razzar Swabi — campus, events, exams, awards and student life at Shewa Adda, Kalu Khan.',
     },
     ur: {
-      title: 'کیمپس گیلری | دی برائٹن کالج',
-      desc: 'دی برائٹن کالج، صوابی کی تصاویر — کیمپس، تقریبات، امتحانات، ایوارڈز اور شیوہ اڈہ، کالو خان میں طلبہ کی زندگی۔',
+      title: 'کیمپس گیلری | دی برائٹن کالج آف رزار سوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی کی تصاویر — کیمپس، تقریبات، امتحانات، ایوارڈز اور شیوہ اڈہ، کالو خان میں طلبہ کی زندگی۔',
     },
   },
   privacy: {
     en: {
-      title: 'Privacy Policy | The Brighton College',
-      desc: 'Privacy policy of The Brighton College, Swabi — how we collect and protect your information from admission and contact forms.',
+      title: 'Privacy Policy | The Brighton College of Razzar Swabi',
+      desc: 'Privacy policy of The Brighton College of Razzar Swabi — how we collect and protect your information from admission and contact forms.',
     },
     ur: {
-      title: 'پرائیویسی پالیسی | دی برائٹن کالج',
-      desc: 'دی برائٹن کالج، صوابی کی پرائیویسی پالیسی — داخلہ اور رابطہ فارم سے آپ کی معلومات کیسے لی اور محفوظ کی جاتی ہیں۔',
+      title: 'پرائیویسی پالیسی | دی برائٹن کالج آف رزار سوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی کی پرائیویسی پالیسی — داخلہ اور رابطہ فارم سے آپ کی معلومات کیسے لی اور محفوظ کی جاتی ہیں۔',
     },
   },
   developer: {
     en: {
-      title: 'Meet the Developer — Arman Ishaq | The Brighton College',
-      desc: 'Meet Arman Ishaq, the developer of The Brighton College website — full website development, Android apps, software, frontend, backend and SEO for clients in the UK, USA and Canada.',
+      title: 'Meet the Developer — Arman Ishaq | The Brighton College of Razzar Swabi',
+      desc: 'Meet Arman Ishaq, the developer of The Brighton College of Razzar Swabi website — full website development, Android apps, software, frontend, backend and SEO for clients in the UK, USA and Canada.',
     },
     ur: {
-      title: 'Meet the Developer — Arman Ishaq | The Brighton College',
-      desc: 'Meet Arman Ishaq, the developer of The Brighton College website — full website development, Android apps, software, frontend, backend and SEO for clients in the UK, USA and Canada.',
+      title: 'Meet the Developer — Arman Ishaq | The Brighton College of Razzar Swabi',
+      desc: 'Meet Arman Ishaq, the developer of The Brighton College of Razzar Swabi website — full website development, Android apps, software, frontend, backend and SEO for clients in the UK, USA and Canada.',
     },
   },
   toppers: {
     en: {
-      title: 'Our Toppers — MDCAT & Board Achievers | The Brighton College',
-      desc: 'Meet the toppers of The Brighton College, Swabi — MDCAT qualifiers and board position holders, with marks, photos and celebration videos.',
+      title: 'Our Toppers — MDCAT & Board Achievers | The Brighton College of Razzar Swabi',
+      desc: 'Meet the toppers of The Brighton College of Razzar Swabi — MDCAT qualifiers and board position holders, with marks, photos and celebration videos.',
     },
     ur: {
-      title: 'Our Toppers — MDCAT & Board Achievers | The Brighton College',
-      desc: 'Meet the toppers of The Brighton College, Swabi — MDCAT qualifiers and board position holders, with marks, photos and celebration videos.',
+      title: 'Our Toppers — MDCAT & Board Achievers | The Brighton College of Razzar Swabi',
+      desc: 'Meet the toppers of The Brighton College of Razzar Swabi — MDCAT qualifiers and board position holders, with marks, photos and celebration videos.',
     },
   },
   publications: {
     en: {
-      title: 'Publications — Newsletter, Magazine & Prospectus | The Brighton College',
-      desc: 'Official publications of The Brighton College, Swabi — the college newsletter, magazine and prospectus. Download the latest issues.',
+      title: 'Publications — Newsletter, Magazine & Prospectus | The Brighton College of Razzar Swabi',
+      desc: 'Official publications of The Brighton College of Razzar Swabi — the college newsletter, magazine and prospectus. Download the latest issues.',
     },
     ur: {
-      title: 'اشاعتیں — خبرنامہ، رسالہ اور پراسپیکٹس | دی برائٹن کالج',
-      desc: 'دی برائٹن کالج، صوابی کی سرکاری اشاعتیں — کالج کا خبرنامہ، رسالہ اور پراسپیکٹس۔ تازہ شمارے ڈاؤن لوڈ کریں۔',
+      title: 'اشاعتیں — خبرنامہ، رسالہ اور پراسپیکٹس | دی برائٹن کالج آف رزار سوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی کی سرکاری اشاعتیں — کالج کا خبرنامہ، رسالہ اور پراسپیکٹس۔ تازہ شمارے ڈاؤن لوڈ کریں۔',
     },
   },
   install: {
     en: {
-      title: 'Install the App | The Brighton College',
-      desc: 'Install The Brighton College app on your phone — one tap from the install page, then books, papers and notices open from your home screen.',
+      title: 'Install the App | The Brighton College of Razzar Swabi',
+      desc: 'Install The Brighton College of Razzar Swabi app on your phone — one tap from the install page, then books, papers and notices open from your home screen.',
     },
     ur: {
-      title: 'ایپ انسٹال کریں | دی برائٹن کالج',
-      desc: 'دی برائٹن کالج کی ایپ اپنے فون میں انسٹال کریں — انسٹال پیج سے ایک ٹیپ، پھر کتابیں، پیپرز اور نوٹس ہوم اسکرین سے کھلیں گے۔',
+      title: 'ایپ انسٹال کریں | دی برائٹن کالج آف رزار سوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی کی ایپ اپنے فون میں انسٹال کریں — انسٹال پیج سے ایک ٹیپ، پھر کتابیں، پیپرز اور نوٹس ہوم اسکرین سے کھلیں گے۔',
     },
   },
   terms: {
     en: {
-      title: 'Terms of Use | The Brighton College',
-      desc: 'Terms of use for The Brighton College website — admissions information, results, study material and student safety.',
+      title: 'Terms of Use | The Brighton College of Razzar Swabi',
+      desc: 'Terms of use for The Brighton College of Razzar Swabi website — admissions information, results, study material and student safety.',
     },
     ur: {
-      title: 'شرائطِ استعمال | دی برائٹن کالج',
-      desc: 'دی برائٹن کالج کی ویب سائٹ کے استعمال کی شرائط — داخلوں کی معلومات، نتائج، مطالعاتی مواد اور طلبہ کی حفاظت۔',
+      title: 'شرائطِ استعمال | دی برائٹن کالج آف رزار سوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی کی ویب سائٹ کے استعمال کی شرائط — داخلوں کی معلومات، نتائج، مطالعاتی مواد اور طلبہ کی حفاظت۔',
     },
   },
   contact: {
     en: {
-      title: 'Contact Us | The Brighton College',
-      desc: 'Contact The Brighton College, KKS Plaza, Main Mardan Swabi Road, Shewa Adda, Kalu Khan. Phones 0317-9609048, 0314-9649602. WhatsApp available.',
+      title: 'Contact Us | The Brighton College of Razzar Swabi',
+      desc: 'Contact The Brighton College of Razzar Swabi, KKS Plaza, Main Mardan Swabi Road, Shewa Adda, Kalu Khan. Phones 0317-9609048, 0314-9649602. WhatsApp available.',
     },
     ur: {
-      title: 'رابطہ کریں | دی برائٹن کالج',
-      desc: 'دی برائٹن کالج سے رابطہ کریں — کے کے ایس پلازہ، مین مردان صوابی روڈ، شیوہ اڈہ، کالو خان۔ فون 0317-9609048، 0314-9649602۔ واٹس ایپ دستیاب۔',
+      title: 'رابطہ کریں | دی برائٹن کالج آف رزار سوابی',
+      desc: 'دی برائٹن کالج آف رزار سوابی سے رابطہ کریں — کے کے ایس پلازہ، مین مردان صوابی روڈ، شیوہ اڈہ، کالو خان۔ فون 0317-9609048، 0314-9649602۔ واٹس ایپ دستیاب۔',
     },
   },
 };
@@ -220,11 +220,11 @@ export const SEO_PAGES = {
 export const FAQ_ITEMS = [
   {
     en: {
-      q: 'Which classes does The Brighton College offer?',
+      q: 'Which classes does The Brighton College of Razzar Swabi offer?',
       a: 'Intermediate classes — 11th and 12th — for both boys and girls, in three programs: Pre-Medical, Pre-Engineering and General Science (Physics, Computer Science, Mathematics).',
     },
     ur: {
-      q: 'دی برائٹن کالج میں کون سی کلاسز ہوتی ہیں؟',
+      q: 'دی برائٹن کالج آف رزار سوابی میں کون سی کلاسز ہوتی ہیں؟',
       a: 'انٹرمیڈیٹ کلاسز — گیارہویں اور بارہویں — لڑکوں اور لڑکیوں دونوں کے لیے، تین پروگرامز میں: پری میڈیکل، پری انجینئرنگ اور جنرل سائنس (فزکس، کمپیوٹر سائنس، ریاضی)۔',
     },
   },

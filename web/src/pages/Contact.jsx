@@ -38,7 +38,7 @@ export default function Contact() {
 
   const waNumber = (college && college.whatsapp) || WHATSAPP_NUMBER;
   const wa = waNumber
-    ? `https://wa.me/${waNumber}?text=${encodeURIComponent('Assalam-o-Alaikum! I have a question about The Brighton College.')}`
+    ? `https://wa.me/${waNumber}?text=${encodeURIComponent('Assalam-o-Alaikum! I have a question about The Brighton College of Razzar Swabi.')}`
     : null;
 
   return (
@@ -93,7 +93,7 @@ export default function Contact() {
 
           <div className="map-frame" style={{ marginTop: 36 }}>
             <iframe
-              title="The Brighton College — Kalu Khan, Swabi"
+              title="The Brighton College of Razzar Swabi — Kalu Khan, Swabi"
               src="https://www.openstreetmap.org/export/embed.html?bbox=72.30%2C34.05%2C72.50%2C34.20&layer=mapnik&marker=34.12%2C72.40"
               loading="lazy"
             />

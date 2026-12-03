@@ -92,10 +92,10 @@ export default function Admissions() {
     <>
       <Seo page="admissions" faq
         seoTitle={admissionsOpen === false
-          ? (lang === 'ur' ? 'داخلے فی الحال بند ہیں | دی برائٹن کالج' : 'Admissions Currently Closed | The Brighton College')
+          ? (lang === 'ur' ? 'داخلے فی الحال بند ہیں | دی برائٹن کالج آف رزار سوابی' : 'Admissions Currently Closed | The Brighton College of Razzar Swabi')
           : undefined}
         seoDesc={admissionsOpen === false
-          ? (lang === 'ur' ? 'دی برائٹن کالج، صوابی میں داخلے فی الحال بند ہیں۔ فیس اقساط، اسکالرشپ ٹیسٹ اور اہلیت کی معلومات کے لیے یہ صفحہ دیکھیں۔' : 'Admissions at The Brighton College, Swabi are currently closed. See this page for fee installments, scholarship test and eligibility info.')
+          ? (lang === 'ur' ? 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی میں داخلے فی الحال بند ہیں۔ فیس اقساط، اسکالرشپ ٹیسٹ اور اہلیت کی معلومات کے لیے یہ صفحہ دیکھیں۔' : 'Admissions at The Brighton College of Razzar Swabi are currently closed. See this page for fee installments, scholarship test and eligibility info.')
           : undefined} />
       <section className="page-hero">
         <div className="container">

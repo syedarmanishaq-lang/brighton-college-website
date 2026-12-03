@@ -1,4 +1,4 @@
-/* The Brighton College — Admin panel (/adminsecuresex/).
+/* The Brighton College of Razzar Swabi — Admin panel (/adminsecuresex/).
    App-level password login. The password hash lives in Supabase
    site_settings under key 'admin_pw_hash' (global, not per-college),
    so it works on every device. localStorage only holds a fallback copy
@@ -152,14 +152,14 @@ function Login({ onOk }) {
     <div className="adm-login-wrap">
       <form className="adm-login" onSubmit={submit}>
         <div style={{ margin: '0 auto 14px', textAlign: 'center' }}>
-          <img src="/logo-crest-small.png" alt="The Brighton College" style={{ width: 80, height: 80, borderRadius: '50%', objectFit: 'cover', border: '3px solid #d9b545' }} />
+          <img src="/logo-crest-small.png" alt="The Brighton College of Razzar Swabi" style={{ width: 80, height: 80, borderRadius: '50%', objectFit: 'cover', border: '3px solid #d9b545' }} />
         </div>
-        <h2>The Brighton College</h2>
+        <h2>The Brighton College of Razzar Swabi</h2>
         <p className="muted" style={{ fontWeight: 600 }}>Admin Panel</p>
         <p className="muted">
           {mode === 'setup'
             ? 'First time here — set your admin password.'
-            : 'The Brighton College — secure area'}
+            : 'The Brighton College of Razzar Swabi — secure area'}
         </p>
         {err && <div className="alert err">{err}</div>}
         <input type="password" placeholder={mode === 'setup' ? 'New admin password' : 'Admin password'}

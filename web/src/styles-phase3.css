@@ -33,7 +33,7 @@ html[lang="ur"] body {
   line-height: 2.1;
 }
 html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3,
-html[lang="ur"] .brand-name, html[lang="ur"] .hero-v2-title,
+html[lang="ur"] .hero-v2-title,
 html[lang="ur"] .footer-brand {
   font-family: var(--font-urdu);
   line-height: 2;
@@ -470,7 +470,7 @@ html[dir="rtl"] table.data th, html[dir="rtl"] table.data td { text-align: right
 .btn-sm { padding: 8px 16px; font-size: 14px; }
 
 /* ---------- Header crest logo (real college crest) ---------- */
-.brand-mark-img { width: 46px; height: 46px; border-radius: 50%; flex: none;
+.brand-mark-img { width: 64px; height: 64px; border-radius: 50%; flex: none;
   object-fit: cover; background: var(--navy); box-shadow: 0 0 0 2px var(--gold); }
 
 /* Urdu hero title: Nastaliq overhangs its line box — give it room on mobile */

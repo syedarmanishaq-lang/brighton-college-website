@@ -4,14 +4,14 @@
    canonical, hreflang (en/en-US/en-GB/ur), and injects JSON-LD (WebSite always;
    CollegeOrUniversity on home; BreadcrumbList everywhere; FAQPage when
    faq=true; NewsArticle when article is passed).
-   og:site_name is always "The Brighton College" (SITE NAME RULE). */
+   og:site_name is always "The Brighton College of Razzar Swabi" (SITE NAME RULE). */
 import { useEffect } from 'react';
 import { useLang } from '../i18n/LangContext.jsx';
 import { useCollege } from '../college/CollegeContext.jsx';
 import { SITE_URL } from '../config.js';
 import { SEO_PAGES, FAQ_ITEMS } from './seoStrings.js';
 
-const SITE_NAME = 'The Brighton College';
+const SITE_NAME = 'The Brighton College of Razzar Swabi';
 
 function upsertMeta(attr, key, content) {
   if (!content) return;
@@ -89,7 +89,7 @@ export default function Seo({ page = 'home', article = null, faq = false, pathOv
 
     document.title = title;
     upsertMeta('name', 'description', desc);
-    upsertMeta('name', 'keywords', 'The Brighton College, Swabi college, intermediate Swabi, 11th 12th Swabi, pre-medical, pre-engineering, Mardan board, admissions Swabi');
+    upsertMeta('name', 'keywords', 'The Brighton College of Razzar Swabi, Swabi college, intermediate Swabi, 11th 12th Swabi, pre-medical, pre-engineering, Mardan board, admissions Swabi');
     upsertMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1');
     // Open Graph
     upsertMeta('property', 'og:site_name', SITE_NAME);

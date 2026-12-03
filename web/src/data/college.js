@@ -1,4 +1,4 @@
-/* The Brighton College of Science — real college data from the official prospectus.
+/* The Brighton College of Razzar Swabi — real college data from the official prospectus.
    Programs, fees, faculty and houses are the college's own published facts. */
 
 /* Real programs (Board: BISE Mardan) — 11th & 12th, boys + girls sections. */

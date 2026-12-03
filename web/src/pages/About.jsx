@@ -18,7 +18,7 @@ const WHY = [
   { t: 'A vibrant, inclusive community', d: 'Students are empowered to become agents of change — in class and beyond.' },
   { t: 'Passionate faculty', d: 'Deeply committed teachers, driven by a real desire to uplift lives through education.' },
   { t: 'Creativity, ethics, responsibility', d: 'Critical thinking and societal responsibility, in every child.' },
-  { t: 'A movement, not just a school', d: "The Brighton College isn't just a school — it's a movement towards a better future." },
+  { t: 'A movement, not just a school', d: "The Brighton College of Razzar Swabi isn't just a school — it's a movement towards a better future." },
 ];
 
 const HOUSE_COLORS = { 'Khalid House': '#5aa9e6', 'Qasim House': '#d64545', 'Tipu House': '#d9a821', 'Iqbal House': '#2e9e5b' };
@@ -43,7 +43,7 @@ export default function About() {
           <h2>A Place Where Learning Inspires Action</h2>
           <div className="prose" style={{ maxWidth: 860 }}>
             <p>
-              The Brighton College, Razzar, was founded with a vision to bring true
+              The Brighton College of Razzar Swabi was founded with a vision to bring true
               educational transformation — a place where learning is not confined to
               textbooks and exams, but where knowledge inspires action, character,
               and leadership. Our institution stands as a beacon of hope against the
@@ -63,7 +63,7 @@ export default function About() {
             <div className="card">
               <span className="eyebrow">Our Founding</span>
               <p style={{ marginBottom: 0 }}>
-                The Brighton College, Razzar, was founded on <strong>1st May, 2023</strong> with
+                The Brighton College of Razzar Swabi was founded on <strong>1st May, 2023</strong> with
                 the purpose of equipping future generations with knowledge, skills, and
                 sophisticated tools for meaningful learning and life-long growth.
               </p>
@@ -98,11 +98,11 @@ export default function About() {
             <div>
               <span className="eyebrow">Message from the Principal</span>
               <div className="quote-box" style={{ marginTop: 12 }}>
-                "The founding of Brighton College was our answer. We built an institution
+                "The founding of The Brighton College of Razzar Swabi was our answer. We built an institution
                 where hearts are free to educate in a way that touches hearts and opens
                 minds — a system far removed from rote memorization and mechanical
                 learning that produces individuals incapable of meaningful societal roles.
-                Brighton College stands as a place where change can be felt by the
+                The Brighton College of Razzar Swabi stands as a place where change can be felt by the
                 community, where every student is nurtured as a torchbearer for a better tomorrow."
               </div>
               <p style={{ fontWeight: 700, color: 'var(--navy-900)', margin: '14px 0 2px' }}>{site.principalName}</p>
@@ -111,7 +111,7 @@ export default function About() {
             <div>
               <span className="eyebrow">Message from the Academic Coordinator</span>
               <div className="quote-box" style={{ marginTop: 12 }}>
-                "Welcome to the Brighton College Razzar, a hub of academic excellence and
+                "Welcome to The Brighton College of Razzar Swabi, a hub of academic excellence and
                 innovation. Our experienced faculty and state-of-the-art facilities empower
                 students to achieve their full potential. We're dedicated to shaping future
                 leaders, entrepreneurs, and citizens who will make a positive impact."

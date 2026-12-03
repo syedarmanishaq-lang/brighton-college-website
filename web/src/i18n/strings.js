@@ -28,7 +28,7 @@ export const STRINGS = {
       titleA: 'Tested every week.',
       titleB: 'Proven',
       titleC: 'every month.',
-      proof: 'The Brighton College system — weekly tests and monthly results for 11th & 12th, boys and girls, affiliated with the Mardan Board.',
+      proof: 'The Brighton College of Razzar Swabi system — weekly tests and monthly results for 11th & 12th, boys and girls, affiliated with the Mardan Board.',
       fact1: '11th & 12th — Boys & Girls',
       fact2: 'Weekly Tests & Monthly Results',
       fact3: 'Mardan Board Affiliated',
@@ -66,7 +66,7 @@ export const STRINGS = {
     },
     principal: {
       eyebrow: 'Leadership',
-      quote: '“The founding of Brighton College was our answer — an institution where every student is nurtured as a torchbearer for a better tomorrow.”',
+      quote: '“The founding of The Brighton College of Razzar Swabi was our answer — an institution where every student is nurtured as a torchbearer for a better tomorrow.”',
     },
     events: { eyebrow: 'Campus Life', title: 'Upcoming Events', register: 'Register' },
     tickerFallback: [
@@ -137,7 +137,7 @@ export const STRINGS = {
       contact: { crumbs: 'Contact', title: 'Contact Us' },
       publications: {
         crumbs: 'Publications', title: 'Publications',
-        subtitle: 'The college newsletter, magazine and prospectus — official publications of The Brighton College.',
+        subtitle: 'The college newsletter, magazine and prospectus — official publications of The Brighton College of Razzar Swabi.',
         newsletter: 'Newsletter', magazine: 'Magazine', prospectus: 'Prospectus',
         newsletterDesc: 'News, events and announcements from the college — issue by issue.',
         magazineDesc: 'The college magazine — student writing, art and campus life.',
@@ -207,7 +207,7 @@ export const STRINGS = {
       titleA: 'ہر ہفتے ٹیسٹ۔',
       titleB: 'ہر مہینے',
       titleC: 'ثابت نتائج۔',
-      proof: 'دی برائٹن کالج کا نظام — گیارہویں اور بارہویں کے لیے ہفتہ وار ٹیسٹ اور ماہانہ نتائج، لڑکوں اور لڑکیوں کے لیے، مردان بورڈ سے الحاق شدہ۔',
+      proof: 'دی برائٹن کالج آف رزار سوابی کا نظام — گیارہویں اور بارہویں کے لیے ہفتہ وار ٹیسٹ اور ماہانہ نتائج، لڑکوں اور لڑکیوں کے لیے، مردان بورڈ سے الحاق شدہ۔',
       fact1: 'گیارہویں اور بارہویں — لڑکے اور لڑکیاں',
       fact2: 'ہفتہ وار ٹیسٹ اور ماہانہ نتائج',
       fact3: 'مردان بورڈ سے الحاق شدہ',
@@ -245,7 +245,7 @@ export const STRINGS = {
     },
     principal: {
       eyebrow: 'قیادت',
-      quote: '’’برائٹن کالج کا قیام ہمارا جواب تھا — ایک ایسا ادارہ جہاں ہر طالب علم کو بہتر کل کی مشعل بردار کے طور پر پروان چڑھایا جاتا ہے۔‘‘',
+      quote: '’’برائٹن کالج آف رزار سوابی کا قیام ہمارا جواب تھا — ایک ایسا ادارہ جہاں ہر طالب علم کو بہتر کل کی مشعل بردار کے طور پر پروان چڑھایا جاتا ہے۔‘‘',
     },
     events: { eyebrow: 'کیمپس لائف', title: 'آنے والی تقریبات', register: 'رجسٹر کریں' },
     tickerFallback: [
@@ -316,7 +316,7 @@ export const STRINGS = {
       contact: { crumbs: 'رابطہ', title: 'رابطہ کریں' },
       publications: {
         crumbs: 'اشاعتیں', title: 'اشاعتیں',
-        subtitle: 'کالج کا خبرنامہ، رسالہ اور پراسپیکٹس — دی برائٹن کالج کی سرکاری اشاعتیں۔',
+        subtitle: 'کالج کا خبرنامہ، رسالہ اور پراسپیکٹس — دی برائٹن کالج آف رزار سوابی کی سرکاری اشاعتیں۔',
         newsletter: 'خبرنامہ', magazine: 'رسالہ', prospectus: 'پراسپیکٹس',
         newsletterDesc: 'کالج کی خبریں، تقریبات اور اعلانات — شمارہ بہ شمارہ۔',
         magazineDesc: 'کالج کا رسالہ — طلبہ کی تحریریں، فن اور کیمپس لائف۔',

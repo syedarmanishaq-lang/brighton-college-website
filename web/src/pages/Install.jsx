@@ -8,7 +8,7 @@ import InstallApp from '../components/InstallApp.jsx';
 
 const EN = {
   title: 'Install the App',
-  sub: 'Add The Brighton College to your phone — one tap, then it opens like an app, from your home screen.',
+  sub: 'Add The Brighton College of Razzar Swabi to your phone — one tap, then it opens like an app, from your home screen.',
   stepsTitle: 'If the button does not open an install prompt',
   steps: [
     ['Android (Chrome)', 'Open this page in the Chrome app, tap the menu ⋮, then tap Install app.'],
@@ -20,7 +20,7 @@ const EN = {
 
 const UR = {
   title: 'ایپ انسٹال کریں',
-  sub: 'دی برائٹن کالج کو اپنے فون میں شامل کریں — ایک ٹیپ، پھر یہ ہوم اسکرین سے ایپ کی طرح کھلے گا۔',
+  sub: 'دی برائٹن کالج آف رزار سوابی کو اپنے فون میں شامل کریں — ایک ٹیپ، پھر یہ ہوم اسکرین سے ایپ کی طرح کھلے گا۔',
   stepsTitle: 'اگر بٹن سے انسٹال کا آپشن نہ کھلے',
   steps: [
     ['اینڈرائیڈ (کروم)', 'یہ صفحہ کروم ایپ میں کھولیں، مینو ⋮ پر ٹیپ کریں، پھر Install app پر ٹیپ کریں۔'],
