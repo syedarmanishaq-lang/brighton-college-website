@@ -52,7 +52,7 @@ export const STATS = [
   { value: '2023', label: 'Established' },
   { value: '3', label: 'Study Programs' },
   { value: '24', label: 'Faculty Members' },
-  { value: '2', label: 'Sections — Boys & Girls' },
+  { value: '2', label: 'Campus' },
 ];
 
 /* House system — every student belongs to one of four houses. */

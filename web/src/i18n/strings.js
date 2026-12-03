@@ -35,7 +35,7 @@ export const STRINGS = {
     },
     stats: {
       founded: 'Founded', faculty: 'Faculty Members',
-      programs: 'Study Programs', sections: 'Sections — Boys & Girls',
+      programs: 'Study Programs', sections: 'Campus',
     },
     homePrograms: {
       eyebrow: 'Academics', title: 'Choose Your Path',
@@ -197,7 +197,7 @@ export const STRINGS = {
     },
     stats: {
       founded: 'قیام', faculty: 'اساتذہ',
-      programs: 'تعلیمی پروگرامز', sections: 'سیکشنز — لڑکے اور لڑکیاں',
+      programs: 'تعلیمی پروگرامز', sections: 'کیمپس',
     },
     homePrograms: {
       eyebrow: 'تعلیم', title: 'اپنا راستہ منتخب کریں',

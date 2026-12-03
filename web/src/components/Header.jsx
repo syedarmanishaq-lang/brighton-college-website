@@ -63,8 +63,7 @@ export default function Header() {
             : <img className="brand-mark-img" src="/logo-crest-small.png" alt="The Brighton College crest" width="46" height="46" />}
           <span>
             {/* Latin brand lockup stays LTR in Urdu mode */}
-            <span className="brand-name brand-lock-ltr">{site.shortName}</span><br />
-            <span className="brand-sub">{t.hero.eyebrow}</span>
+            <span className="brand-name brand-lock-ltr">{site.shortName}</span>
           </span>
         </LLink>
         <button className="burger" onClick={() => setOpen(!open)}
