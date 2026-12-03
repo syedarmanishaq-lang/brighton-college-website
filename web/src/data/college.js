@@ -55,12 +55,12 @@ export const STATS = [
   { value: '2', label: 'Campus' },
 ];
 
-/* House system — every student belongs to one of four houses. */
+/* House system — every student belongs to one of four houses. Full text from the official prospectus. */
 export const HOUSES = [
-  { name: 'Khalid House', color: 'Light Blue', motto: 'Sharpening Minds, Igniting Brilliance', namedAfter: 'Khalid Bin Waleed — "The Sword of Allah", the renowned Arab general.' },
-  { name: 'Qasim House', color: 'Red', motto: 'Conquer with Wisdom, Illuminate Tomorrow', namedAfter: 'Muhammad Bin Qasim — the young commander who led the conquest of Sindh.' },
-  { name: 'Tipu House', color: 'Yellow', motto: 'Roaring Minds, Sparking Excellence', namedAfter: 'Tipu Sultan — "The Tiger of Mysore", known for courage and resistance.' },
-  { name: 'Iqbal House', color: 'Green', motto: 'Enlightening Minds, Evoking Self Recognition', namedAfter: 'Allama Iqbal — the Poet of the East, inspiration of the Pakistan Movement.' },
+  { name: 'Khalid House', color: 'Light Blue', motto: 'Sharpening Minds, Igniting Brilliance', logo: '/images/houses/khalid-house.png', namedAfter: 'Khalid Bin Waleed — "The Sword of Allah", the renowned Arab general.', desc: "Khalid Bin Waleed was a renowned Arab general known for his tactical genius and bravery. He played a crucial role in the expansion of Rashidun Caliphate, conquering territories in Persia, Byzantine, and other regions. For his bravery he earned the title of \"The Sword of Allah\". The students of Khalid House get inspiration from Khalid's bravery and courage to tackle the challenges of life." },
+  { name: 'Qasim House', color: 'Red', motto: 'Conquer with Wisdom, Illuminate Tomorrow', logo: '/images/houses/qasim-house.png', namedAfter: 'Muhammad Bin Qasim — the young commander who led the conquest of Sindh.', desc: "Muhammad Bin Qasim was a renowned Arab military commander who led the Muslim conquest of Sindh in the early 8th century. His military campaigns in India began when he was just 17 years old, and he went on to conquer key cities, including Debal, Nerun and Multan. The students of Qasim House take inspiration from Qasim's extraordinary achievements in his teenage." },
+  { name: 'Tipu House', color: 'Yellow', motto: 'Roaring Minds, Sparking Excellence', logo: '/images/houses/tipu-house.png', namedAfter: 'Tipu Sultan — "The Tiger of Mysore", known for courage and resistance.', desc: "Tipu Sultan was the ruler of the Kingdom of Mysore in southern India from 1782 to 1799. He is known for his military prowess, administrative reforms, and resistance against British Colonial expansion. He was titled as \"The Tiger of Mysore\" for his unwavering courage and resistance against British Rule. The students of Tipu House take inspiration from Tipu's disciplinary genius and unshakable spirit to resist in the face of adversities." },
+  { name: 'Iqbal House', color: 'Green', motto: 'Enlightening Minds, Evoking Self Recognition', logo: '/images/houses/iqbal-house.png', namedAfter: 'Allama Iqbal — the Poet of the East, inspiration of the Pakistan Movement.', desc: "Allama Iqbal was a renowned poet, philosopher and politician from the Sub-continent. He is best known for his influential poetry in Urdu and Persian, which inspired the Pakistan Movement. He is globally titled as \"The Poet of East\". The students of Iqbal House get inspiration from Iqbal's literary and political genius and his spiritual foresight to handle the challenges of life." },
 ];
 
 /* Campus facilities — from the official prospectus. */

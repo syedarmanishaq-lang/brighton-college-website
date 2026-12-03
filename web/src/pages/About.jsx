@@ -152,17 +152,21 @@ export default function About() {
         <div className="container">
           <span className="eyebrow">House System</span>
           <h2>Four Houses, One Family</h2>
-          <p className="lead">Every student belongs to a house — competing in sports, debates and academics all year. House of the Year is announced on overall performance.</p>
-          <div className="grid grid-4" style={{ marginTop: 26 }}>
+          <p className="lead">The Brighton College follows a House System to foster teamwork, spirit, and friendly competition.</p>
+          <div style={{ marginTop: 26 }}>
             {HOUSES.map((h) => (
-              <div className="card" key={h.name}>
+              <div className="card" key={h.name} style={{ marginBottom: 16 }}>
+                {h.logo && <img src={h.logo} alt={`${h.name} badge`} style={{ width: 160, height: 160, objectFit: 'cover', borderRadius: 12, marginBottom: 12 }} />}
                 <span className="house-badge" style={{ background: HOUSE_COLORS[h.name] }}>{h.color}</span>
                 <h3>{h.name}</h3>
                 <p style={{ fontWeight: 600, color: 'var(--navy-800)' }}>{h.motto}</p>
-                <p className="form-note" style={{ margin: 0 }}>{h.namedAfter}</p>
+                {h.desc
+                  ? <p style={{ margin: 0 }}>{h.desc}</p>
+                  : <p className="form-note" style={{ margin: 0 }}>{h.namedAfter}</p>}
               </div>
             ))}
           </div>
+          <p>All students are divided into four houses. Each house contains students from both First and Second Year. Inter-Houses competitions take place, throughout the calendar year, in sports, debates, and cultural events, promoting camaraderie and pride. House of the Year is announced towards the end of the calendar year on the basis overall performance including the positions secured by students in Annual Exams.</p>
           <div style={{ marginTop: 28 }}>
             <LLink className="btn btn-gold" to="/contact">{t.visitCampus}</LLink>{' '}
             <LLink className="btn btn-outline" to="/programs">{t.pages.programs.crumbs} →</LLink>
