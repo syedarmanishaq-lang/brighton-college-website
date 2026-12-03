@@ -1060,7 +1060,6 @@ function PublicationsSection({ notify }) {
         a <b>Cloudflare R2</b> link, or any other URL — paste it exactly as it is, it is saved and opened unchanged.
         A cover image is optional. <b>Order</b> controls the listing order inside each category.
         A row with <b>Published</b> off is hidden from the public page.
-        <br />⚠️ The publications table needs the database update first (migration <b>015_publications.sql</b> in the Supabase dashboard SQL editor) — until it runs, saving will fail.
       </div>
       <Crud title="Publications" table="publications" rows={rows} loading={loading} reload={reload}
         fileField="cover_url" notify={notify} preview={(d) => <PublicationsPreview draft={d} />}
