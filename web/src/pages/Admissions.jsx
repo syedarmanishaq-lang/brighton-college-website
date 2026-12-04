@@ -7,7 +7,7 @@ import { PROGRAMS, INSTALLMENTS, SCHOLARSHIP_TEST } from '../data/college.js';
 import { FAQ_ITEMS } from '../seo/seoStrings.js';
 import Seo from '../seo/Seo.jsx';
 import Countdown from '../components/Countdown.jsx';
-import { ICap, ICheck, IPin, IPhone, IClock } from '../components/icons.jsx';
+import { ICap, ICheck, IBook, IPin, IPhone, IClock } from '../components/icons.jsx';
 import { WHATSAPP_NUMBER } from '../config.js';
 import { useAdmissionsOpen } from '../lib/settings.js';
 
@@ -41,6 +41,16 @@ const emptyForm = {
   full_name: '', father_name: '', gender: 'Male', section: 'Boys',
   program: 'Pre-Medical', previous_school: '', board_marks: '', phone: '', address: '',
 };
+
+/* Enquiry form offers the 3 intermediate programs PLUS the coaching
+   classes — the `program` column stores a plain string, so no schema
+   change is needed. (PROGRAMS in data/college.js stays untouched so the
+   Programs page keeps showing only the intermediate programs.) */
+const ENQUIRY_PROGRAMS = [
+  ...PROGRAMS,
+  { slug: 'coaching-mdcat', name: 'MDCAT Coaching' },
+  { slug: 'coaching-talent-test', name: 'Talent Test Coaching' },
+];
 
 export default function Admissions() {
   const { t, lang } = useLang();
@@ -170,9 +180,9 @@ export default function Admissions() {
                     <select value={form.section} onChange={set('section')}>
                       <option>Boys</option><option>Girls</option>
                     </select></div>
-                  <div className="field"><label>Program *</label>
+                  <div className="field"><label>Program / Coaching *</label>
                     <select value={form.program} onChange={set('program')}>
-                      {PROGRAMS.map((p) => <option key={p.slug} value={p.name}>{p.name}</option>)}
+                      {ENQUIRY_PROGRAMS.map((p) => <option key={p.slug} value={p.name}>{p.name}</option>)}
                     </select></div>
                   <div className="field"><label>Previous school</label>
                     <input value={form.previous_school} onChange={set('previous_school')} placeholder="Matric school name" /></div>
@@ -249,6 +259,34 @@ export default function Admissions() {
             <div className="card">
               <h3><ICheck size={20} /> Fee Refund Policy</h3>
               <p style={{ margin: 0 }}>Cancel admission within 15 days and 80% of the total fee is refunded. No refund is processed if the student has attended classes.</p>
+            </div>
+          </div>
+          <div style={{ marginTop: 24 }}>
+            <LLink className="btn btn-gold" to="/contact">{t.visitCampus}</LLink>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Coaching classes: MDCAT, talent test & other entry tests ----------
+          Owner's order, 4 Dec 2026. No fee / timing / batch details are printed
+          here — those come from the college office, so nothing is invented. */}
+      <section className="section">
+        <div className="container">
+          <span className="eyebrow">Coaching Classes</span>
+          <h2>Coaching for Entry Tests</h2>
+          <p className="lead">Alongside regular 11th &amp; 12th admissions, the college runs coaching classes for entry tests. Visit the campus or contact the office to enrol — fee, timing and batch details are shared by the college office.</p>
+          <div className="grid grid-3" style={{ marginTop: 24 }}>
+            <div className="card">
+              <h3><ICap size={20} /> MDCAT Coaching</h3>
+              <p style={{ margin: 0 }}>Complete preparation for the MDCAT medical entry test — Biology, Chemistry, Physics and English — with regular tests and practice.</p>
+            </div>
+            <div className="card">
+              <h3><IBook size={20} /> Talent Test Coaching</h3>
+              <p style={{ margin: 0 }}>Preparation for talent tests and scholarship tests, with practice tests and guidance to help deserving students win fee concessions.</p>
+            </div>
+            <div className="card">
+              <h3><ICheck size={20} /> Other Entry Tests</h3>
+              <p style={{ margin: 0 }}>Preparing for another entry test? Ask the college office about coaching for medical and engineering entry tests.</p>
             </div>
           </div>
           <div style={{ marginTop: 24 }}>
