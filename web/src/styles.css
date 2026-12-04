@@ -497,9 +497,13 @@ body[data-college]:not([data-college="brighton"]) {
    bottom (top: 100%) instead of a fixed height, so it still sits
    flush when the header grows. */
 @media (max-width: 560px) {
-  .header-inner { height: auto; padding: 8px 16px; }
-  .brand { flex: 1 1 auto; min-width: 0; gap: 6px; }
-  .brand-mark-img, .brand-logo, .brand-mark { width: 64px; height: 64px; }
+  .header-inner { height: auto; padding: 6px 16px; }
+  .brand { flex: 1 1 auto; min-width: 0; gap: 4px; }
+  /* 48px (owner's order, 4 Dec 2026) — the old 64px here was dead: the
+     phase3 .brand-mark-img rule (88px, loads later) overrode it, so the
+     mobile crest really rendered 88px. The matching phase3 override below
+     is what actually applies. */
+  .brand-mark-img, .brand-logo, .brand-mark { width: 48px; height: 48px; }
   .brand-tagline { font-size: 9px; }
   .brand-motto { font-size: 12px; }
   .burger { min-width: 44px; min-height: 44px; flex: none; }

@@ -475,6 +475,14 @@ html[dir="rtl"] table.data th, html[dir="rtl"] table.data td { text-align: right
 .brand-mark-img { width: 88px; height: 88px; border-radius: 50%; flex: none;
   object-fit: cover; background: var(--navy); box-shadow: 0 0 0 2px var(--gold); }
 
+/* Mobile header is compact (owner's order, 4 Dec 2026): crest 48px so the
+   hero comes up sooner. This override must live HERE (phase3 loads last) —
+   the styles.css mobile 64px rule never applied because this 88px rule
+   overrode it at the same specificity. */
+@media (max-width: 560px) {
+  .brand-mark-img, .brand-logo, .brand-mark { width: 48px; height: 48px; }
+}
+
 /* Urdu hero title: Nastaliq overhangs its line box — give it room on mobile */
 html[lang="ur"] .hero-v2-title { font-size: clamp(1.9rem, 5.6vw, 3.8rem); max-width: 100%;
   padding-inline-end: .3em; line-height: 2.3; text-wrap: wrap; }
