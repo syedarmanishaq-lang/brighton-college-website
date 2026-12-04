@@ -13,7 +13,7 @@ const MISSION = [
 ];
 
 const WHY = [
-  { t: 'Every mind matters', d: 'We believe every student can succeed — no one is left behind.' },
+  { t: 'Every mind matters', d: 'We believe every student (especially Deserving) educate & Succeed' },
   { t: 'Leadership, imagination, purpose', d: 'Our system nurtures more than marks: confidence, character and big thinking.' },
   { t: 'A vibrant, inclusive community', d: 'Students are empowered to become agents of change — in class and beyond.' },
   { t: 'Passionate faculty', d: 'Deeply committed teachers, driven by a real desire to uplift lives through education.' },
