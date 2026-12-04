@@ -113,9 +113,12 @@ export default function Admissions() {
           <div className="crumbs"><LLink to="/">{t.common.backHome}</LLink> / {t.pages.admissions.crumbs}</div>
           <h1>{t.pages.admissions.title}</h1>
           {/* Current admissions status — set by the admin in /secure-admin/ → Settings */}
-          <div className={'alert ' + (admissionsOpen ? 'ok' : '')} style={{ marginTop: 14, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+          {/* Status badge — flexWrap + nowrap keep "Admissions Closed" on one
+              line on mobile; before this the bold label split across lines and
+              interleaved with the description text (QA 4 Dec 2026). */}
+          <div className={'alert ' + (admissionsOpen ? 'ok' : '')} style={{ marginTop: 14, display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <span className={'status-dot ' + (admissionsOpen ? 'on' : 'off')} aria-hidden />
-            <b>{admissionsOpen ? st.openBadge : st.closedBadge}</b>
+            <b style={{ whiteSpace: 'nowrap' }}>{admissionsOpen ? st.openBadge : st.closedBadge}</b>
             {!admissionsOpen && <span> — {st.closedLead}</span>}
           </div>
           <p>Admission happens at the campus — visit us with your documents, meet the office, and take the scholarship test.</p>
