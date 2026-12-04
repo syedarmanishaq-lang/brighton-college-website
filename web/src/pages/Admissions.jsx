@@ -181,7 +181,7 @@ export default function Admissions() {
                     <select value={form.section} onChange={set('section')}>
                       <option>Boys</option><option>Girls</option>
                     </select></div>
-                  <div className="field"><label>Program / Coaching *</label>
+                  <div className="field"><label>Program / Coaching / Test *</label>
                     <select value={form.program} onChange={set('program')}>
                       {ENQUIRY_PROGRAMS.map((p) => <option key={p.slug} value={p.name}>{p.name}</option>)}
                     </select></div>
@@ -273,21 +273,21 @@ export default function Admissions() {
           here — those come from the college office, so nothing is invented. */}
       <section className="section">
         <div className="container">
-          <span className="eyebrow">Coaching Classes</span>
-          <h2>Coaching for Entry Tests</h2>
-          <p className="lead">Alongside regular 11th &amp; 12th admissions, the college runs coaching classes for entry tests. Visit the campus or contact the office to enrol — fee, timing and batch details are shared by the college office.</p>
+          <span className="eyebrow">Coaching &amp; Tests</span>
+          <h2>Coaching, MDCAT &amp; Talent Test</h2>
+          <p className="lead">Alongside regular 11th &amp; 12th admissions, you can apply for the college talent test, join MDCAT preparation, or enrol in coaching classes. Visit the campus or contact the office — fee, timing and batch details are shared by the college office.</p>
           <div className="grid grid-3" style={{ marginTop: 24 }}>
             <div className="card">
               <h3><IBook size={20} /> Coaching Classes</h3>
-              <p style={{ margin: 0 }}>Regular coaching classes for entry tests, with tests and practice. Visit the campus or contact the office to enrol.</p>
+              <p style={{ margin: 0 }}>Regular coaching classes for entry tests — concept-based classes, unit-wise tests and full-length mock tests. Separate from regular college classes.</p>
             </div>
             <div className="card">
               <h3><ICap size={20} /> MDCAT</h3>
-              <p style={{ margin: 0 }}>Complete preparation for the MDCAT medical entry test — Biology, Chemistry, Physics and English — with regular tests and practice.</p>
+              <p style={{ margin: 0 }}>The national entry test for MBBS &amp; BDS — 180 MCQs in 180 minutes (Biology 81, Chemistry 45, Physics 36, English 9, Logical Reasoning 9), no negative marking. Complete PMDC-syllabus preparation with unit-wise tests and full-length papers.</p>
             </div>
             <div className="card">
               <h3><ICheck size={20} /> Talent Test</h3>
-              <p style={{ margin: 0 }}>Preparation for talent tests and scholarship tests, with practice tests and guidance to help deserving students win fee concessions.</p>
+              <p style={{ margin: 0 }}>The college talent test for new admissions — talented and deserving students win scholarships and fee concessions. Apply at the campus office for the test date and details.</p>
             </div>
           </div>
           <div style={{ marginTop: 24 }}>
