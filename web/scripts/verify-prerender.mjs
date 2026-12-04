@@ -85,7 +85,7 @@ allOk = check('story en', join(dist, 'brighton/en/gallery/sports-gala/index.html
   canon: 'https://brightoniankpk.com/brighton/en/gallery/sports-gala',
 }) && allOk;
 allOk = check('home ur', join(dist, 'brighton/ur/index.html'), {
-  title: 'دی برائٹن کالج آف سائنس — شیوہ اڈہ، کالو خان، صوابی',
+  title: 'دی برائٹن کالج آف سائنس — کالو خان، صوابی، رزار',
   descStart: 'دی برائٹن کالج، صوابی',
   h1: 'ہر ہفتے ٹیسٹ۔ہر مہینے ثابت نتائج۔',
   canon: 'https://brightoniankpk.com/brighton/en',

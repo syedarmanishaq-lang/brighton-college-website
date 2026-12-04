@@ -1,5 +1,5 @@
 /* Toppers (Hall of Fame) page styles.
-   Site language: solid navy + gold, generous spacing, real photos.
+   Site language: solid navy + red-orange, generous spacing, real photos.
    No gradients, no glassmorphism, no purple-blue AI clichés.
    Motion is transform + opacity only (no layout thrash): CSS keyframes
    for the hero entrance, the site's IntersectionObserver reveal
@@ -30,7 +30,7 @@
   to { opacity: 1; transform: scaleX(1); }
 }
 
-/* Signature element: a hand-drawn line-art gold medal, floating
+/* Signature element: a hand-drawn line-art red-orange medal, floating
    gently at the hero's right edge (desktop only). */
 .top-hero-medal {
   position: absolute;

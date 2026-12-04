@@ -61,7 +61,7 @@ export const SITE = {
   tagline: 'Brighten Your Future in Brighton',
   motto: 'Realizing dreams through the light of knowledge',
   mottoUrdu: 'تعاقبِ اجالوں کا', // Urdu motto line under the logo (from the college letterhead)
-  address: 'KKS Plaza, Main Mardan Swabi Road, Shewa Adda, Near Police Station, Kalu Khan, Razzar, Swabi',
+  address: 'KKS Plaza, Main Mardan Swabi Road, Kalu Khan, Razzar, Swabi',
   phone: '0317-9609048 / 0314-9649602',
   email: 'infothebrightoncollege@gmail.com',
   website: 'www.thebrightoncollege.org',

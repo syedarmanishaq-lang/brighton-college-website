@@ -27,7 +27,7 @@ export function mapCollegeRow(r) {
     slug: r.slug,
     logo_url: r.logo_url || '',
     primary_color: r.primary_color || '#0A1B33',
-    accent_color: r.accent_color || '#C9A227',
+    accent_color: r.accent_color || '#E8590C',
     whatsapp: c.whatsapp || '',
     site: {
       name: r.name || SITE.name,
@@ -166,7 +166,7 @@ export function CollegeProvider({ slug, children }) {
     const root = document.documentElement;
     if (college) {
       root.style.setProperty('--college-primary', college.primary_color || '#0A1B33');
-      root.style.setProperty('--college-accent', college.accent_color || '#C9A227');
+      root.style.setProperty('--college-accent', college.accent_color || '#E8590C');
       document.body.dataset.college = college.slug;
     } else {
       document.body.dataset.college = slug || '';

@@ -73,7 +73,7 @@ const KEYWORDS = 'The Brighton College of Razzar Swabi, Swabi college, intermedi
 
 // The generic shell title in web/index.html — if a prerendered page
 // still carries it, the Seo data lookup failed and the page is broken.
-const GENERIC_TITLE = 'The Brighton College of Razzar Swabi of Razzar Swabi — Shewa Adda, Kalu Khan, Swabi';
+const GENERIC_TITLE = 'The Brighton College of Razzar Swabi of Razzar Swabi — Kalu Khan, Swabi, Razzar';
 
 const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

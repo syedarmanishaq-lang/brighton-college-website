@@ -9,18 +9,18 @@ export const SEO_PAGES = {
       desc: 'The Brighton College of Razzar Swabi, Pakistan — Intermediate (11th & 12th) college for boys and girls. Weekly tests, monthly results, free video courses in English & Urdu. Mardan Board affiliated.',
     },
     ur: {
-      title: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی — شیوہ اڈہ، کالو خان، صوابی',
+      title: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی — کالو خان، صوابی، رزار',
       desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی — گیارہویں اور بارہویں، لڑکوں اور لڑکیوں کے لیے۔ ہفتہ وار ٹیسٹ، ماہانہ نتائج، مردان بورڈ سے الحاق۔ داخلے جاری ہیں۔',
     },
   },
   about: {
     en: {
       title: 'About the College | The Brighton College of Razzar Swabi',
-      desc: 'About The Brighton College of Razzar Swabi, Shewa Adda, Kalu Khan, Swabi — founded 2023, mission, facilities, leadership and Mardan Board affiliation.',
+      desc: 'About The Brighton College of Razzar Swabi, Kalu Khan, Swabi, Razzar — founded 2023, mission, facilities, leadership and Mardan Board affiliation.',
     },
     ur: {
       title: 'کالج کے بارے میں | دی برائٹن کالج آف رزار سوابی',
-      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی، شیوہ اڈہ، کالو خان، صوابی کے بارے میں — قیام 2023، مشن، سہولتیں، قیادت اور مردان بورڈ سے الحاق۔',
+      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی، کالو خان، صوابی، رزار کے بارے میں — قیام 2023، مشن، سہولتیں، قیادت اور مردان بورڈ سے الحاق۔',
     },
   },
   programs: {
@@ -136,11 +136,11 @@ export const SEO_PAGES = {
   gallery: {
     en: {
       title: 'Campus Gallery | The Brighton College of Razzar Swabi',
-      desc: 'Photos from The Brighton College of Razzar Swabi — campus, events, exams, awards and student life at Shewa Adda, Kalu Khan.',
+      desc: 'Photos from The Brighton College of Razzar Swabi — campus, events, exams, awards and student life at Kalu Khan, Swabi, Razzar.',
     },
     ur: {
       title: 'کیمپس گیلری | دی برائٹن کالج آف رزار سوابی',
-      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی کی تصاویر — کیمپس، تقریبات، امتحانات، ایوارڈز اور شیوہ اڈہ، کالو خان میں طلبہ کی زندگی۔',
+      desc: 'دی برائٹن کالج آف رزار سوابی آف رزار سوابی کی تصاویر — کیمپس، تقریبات، امتحانات، ایوارڈز اور کالو خان، صوابی، رزار میں طلبہ کی زندگی۔',
     },
   },
   privacy: {
@@ -206,11 +206,11 @@ export const SEO_PAGES = {
   contact: {
     en: {
       title: 'Contact Us | The Brighton College of Razzar Swabi',
-      desc: 'Contact The Brighton College of Razzar Swabi, KKS Plaza, Main Mardan Swabi Road, Shewa Adda, Kalu Khan. Phones 0317-9609048, 0314-9649602. WhatsApp available.',
+      desc: 'Contact The Brighton College of Razzar Swabi, KKS Plaza, Main Mardan Swabi Road, Kalu Khan, Swabi, Razzar. Phones 0317-9609048, 0314-9649602. WhatsApp available.',
     },
     ur: {
       title: 'رابطہ کریں | دی برائٹن کالج آف رزار سوابی',
-      desc: 'دی برائٹن کالج آف رزار سوابی سے رابطہ کریں — کے کے ایس پلازہ، مین مردان صوابی روڈ، شیوہ اڈہ، کالو خان۔ فون 0317-9609048، 0314-9649602۔ واٹس ایپ دستیاب۔',
+      desc: 'دی برائٹن کالج آف رزار سوابی سے رابطہ کریں — کے کے ایس پلازہ، مین مردان صوابی روڈ، کالو خان، صوابی، رزار۔ فون 0317-9609048، 0314-9649602۔ واٹس ایپ دستیاب۔',
     },
   },
 };
@@ -261,11 +261,11 @@ export const FAQ_ITEMS = [
   {
     en: {
       q: 'How can I get admission?',
-      a: 'Visit the campus at KKS Plaza, Main Mardan Swabi Road, Shewa Adda, Kalu Khan with your documents (B-Form copy, 4 photographs, matric result card). Meet the office, take the scholarship test — most students finish everything in a single visit. Call 0317-9609048 for guidance.',
+      a: 'Visit the campus at KKS Plaza, Main Mardan Swabi Road, Kalu Khan, Swabi, Razzar with your documents (B-Form copy, 4 photographs, matric result card). Meet the office, take the scholarship test — most students finish everything in a single visit. Call 0317-9609048 for guidance.',
     },
     ur: {
       q: 'داخلہ کیسے لوں؟',
-      a: 'اپنے کاغذات (بی فارم کی کاپی، 4 تصاویر، میٹرک رزلٹ کارڈ) کے ساتھ کیمپس تشریف لائیں — کے کے ایس پلازہ، مین مردان صوابی روڈ، شیوہ اڈہ، کالو خان۔ دفتر سے ملیں، اسکالرشپ ٹیسٹ دیں — اکثر طلبہ ایک ہی وزٹ میں سب مکمل کر لیتے ہیں۔ رہنمائی کے لیے 0317-9609048 پر کال کریں۔',
+      a: 'اپنے کاغذات (بی فارم کی کاپی، 4 تصاویر، میٹرک رزلٹ کارڈ) کے ساتھ کیمپس تشریف لائیں — کے کے ایس پلازہ، مین مردان صوابی روڈ، کالو خان، صوابی، رزار۔ دفتر سے ملیں، اسکالرشپ ٹیسٹ دیں — اکثر طلبہ ایک ہی وزٹ میں سب مکمل کر لیتے ہیں۔ رہنمائی کے لیے 0317-9609048 پر کال کریں۔',
     },
   },
   {

@@ -24,7 +24,7 @@ export const STRINGS = {
     darkMode: 'Switch to dark mode',
     lightMode: 'Switch to light mode',
     hero: {
-      eyebrow: 'Shewa Adda • Kalu Khan • Swabi',
+      eyebrow: 'Kalu Khan • Swabi • Razzar',
       titleA: 'Tested every week.',
       titleB: 'Proven',
       titleC: 'every month.',
@@ -74,7 +74,7 @@ export const STRINGS = {
       'Scholarship Test — 50 MCQs, win up to 100% fee concession',
     ],
     footer: {
-      tagline: 'Brighten Your Future in Brighton. Intermediate education (11th & 12th) for boys and girls at Shewa Adda, Kalu Khan, Swabi.',
+      tagline: 'Brighten Your Future in Brighton. Intermediate education (11th & 12th) for boys and girls at Kalu Khan, Swabi, Razzar.',
       explore: 'Explore', students: 'Students', contact: 'Contact',
       about: 'About Us', programs: 'Programs', admissions: 'Admissions', gallery: 'Gallery',
       news: 'News & Updates', courses: 'Video Courses', results: 'Test Results',
@@ -203,7 +203,7 @@ export const STRINGS = {
     darkMode: 'ڈارک موڈ آن کریں',
     lightMode: 'لائٹ موڈ آن کریں',
     hero: {
-      eyebrow: 'شیوہ اڈہ • کالو خان • صوابی',
+      eyebrow: 'کالو خان • صوابی • رزار',
       titleA: 'ہر ہفتے ٹیسٹ۔',
       titleB: 'ہر مہینے',
       titleC: 'ثابت نتائج۔',
@@ -253,7 +253,7 @@ export const STRINGS = {
       'اسکالرشپ ٹیسٹ — 50 معروضی سوالات، 100 فیصد تک فیس رعایت جیتیں',
     ],
     footer: {
-      tagline: 'برائٹن میں اپنا مستقبل روشن کریں۔ شیوہ اڈہ، کالو خان، صوابی میں لڑکوں اور لڑکیوں کے لیے انٹرمیڈیٹ تعلیم (گیارہویں اور بارہویں)۔',
+      tagline: 'برائٹن میں اپنا مستقبل روشن کریں۔ کالو خان، صوابی، رزار میں لڑکوں اور لڑکیوں کے لیے انٹرمیڈیٹ تعلیم (گیارہویں اور بارہویں)۔',
       explore: 'دیکھیں', students: 'طلبہ', contact: 'رابطہ',
       about: 'ہمارے بارے میں', programs: 'پروگرامز', admissions: 'داخلے', gallery: 'گیلری',
       news: 'خبریں اور اطلاعات', courses: 'ویڈیو کورسز', results: 'ٹیسٹ کے نتائج',

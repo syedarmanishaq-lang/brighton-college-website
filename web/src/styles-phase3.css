@@ -1,15 +1,15 @@
 
 /* ============================================================
    PHASE 3 REDESIGN — world-class college standard (R1–R10)
-   Palette: navy #0A1B33 + gold #C9A227, single accent discipline.
+   Palette: navy #0A1B33 + red-orange #E8590C, single accent discipline.
    Typography: Fraunces (display serif) / Inter (body) /
    Noto Nastaliq Urdu (Urdu). Logical properties for RTL.
    ============================================================ */
 
 :root {
   --navy: #0A1B33;
-  --gold: #C9A227;
-  --gold-soft: #F3E9C8;
+  --gold: #E8590C;
+  --gold-soft: #FDEBDD;
   --cream: #F7F5F0;
   --font-display: 'Fraunces', 'Playfair Display', Georgia, serif;
   --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
@@ -52,7 +52,7 @@ html[dir="rtl"] .flip-rtl { display: inline-block; transform: scaleX(-1); }
   color: var(--heading); transition: border-color .15s ease, box-shadow .15s ease;
   font-family: var(--font-urdu), var(--font-body);
 }
-.lang-toggle:hover { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,162,39,.15); }
+.lang-toggle:hover { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,89,12,.15); }
 .lang-toggle .globe { font-size: 15px; }
 
 /* ---------- Theme toggle (dark/light) ---------- */
@@ -62,7 +62,7 @@ html[dir="rtl"] .flip-rtl { display: inline-block; transform: scaleX(-1); }
   border: 1.5px solid var(--line); background: var(--card); color: var(--heading);
   transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
 }
-.theme-toggle:hover { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,162,39,.15); }
+.theme-toggle:hover { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,89,12,.15); }
 .theme-toggle:active { transform: scale(.94); }
 
 /* ---------- Hero v2: editorial, human, photographic-honest (R2) ----------
@@ -113,7 +113,7 @@ html[dir="rtl"] .flip-rtl { display: inline-block; transform: scaleX(-1); }
 .hero-v2-fact { display: inline-flex; align-items: center; gap: 10px; color: #c8d4e6; font-size: 14.5px; }
 .hero-v2-fact .tick {
   width: 22px; height: 22px; border-radius: 50%; flex: none;
-  background: rgba(201,162,39,.16); border: 1.5px solid var(--gold-400);
+  background: rgba(232,89,12,.16); border: 1.5px solid var(--gold-400);
   display: inline-flex; align-items: center; justify-content: center;
   color: var(--gold-400);
 }
@@ -164,7 +164,7 @@ h3 svg, h4 svg, .alert svg { vertical-align: -3px; margin-inline-end: 6px; }
 }
 
 /* ---------- Stats band with animated counters (R3) ---------- */
-.stats-band { background: var(--navy); color: #fff; padding: 46px 0; border-top: 1px solid rgba(201,162,39,.25); }
+.stats-band { background: var(--navy); color: #fff; padding: 46px 0; border-top: 1px solid rgba(232,89,12,.25); }
 .stats-band-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .stat-band-item {
   text-align: center; text-decoration: none; color: inherit;
@@ -459,7 +459,7 @@ html[dir="rtl"] table.data th, html[dir="rtl"] table.data td { text-align: right
 
 /* ---------- Countdown ---------- */
 .countdown { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap;
-  background: rgba(201,162,39,.12); border: 1px solid rgba(201,162,39,.45);
+  background: rgba(232,89,12,.12); border: 1px solid rgba(232,89,12,.45);
   border-radius: 14px; padding: 10px 16px; }
 .countdown-label { font-weight: 700; color: var(--gold); }
 .countdown-cells { display: flex; gap: 8px; }

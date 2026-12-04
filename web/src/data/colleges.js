@@ -21,7 +21,7 @@ export const COLLEGES = {
     slug: 'brighton',
     logo_url: '',
     primary_color: '#0A1B33',
-    accent_color: '#C9A227',
+    accent_color: '#E8590C',
     whatsapp: WHATSAPP_NUMBER,
     site: { ...SITE },
     _local: true,

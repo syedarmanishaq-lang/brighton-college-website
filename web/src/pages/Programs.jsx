@@ -37,7 +37,7 @@ export default function Programs() {
           <div className="card" style={{ marginTop: 30, background: 'var(--navy-950)', border: 'none', borderTop: '3px solid var(--gold-500)' }}>
             <h3 style={{ color: '#fff' }}>Not sure which program fits you?</h3>
             <p style={{ color: '#c8d4e6' }}>
-              Visit the college office at Shewa Adda, Kalu Khan — our counsellors will guide
+              Visit the college office at Kalu Khan, Swabi, Razzar — our counsellors will guide
               you based on your matric results and interests.
             </p>
             <LLink className="btn btn-gold" to="/contact">Visit the College</LLink>{' '}

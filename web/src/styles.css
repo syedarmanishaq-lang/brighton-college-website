@@ -1,15 +1,15 @@
 /* The Brighton College of Razzar Swabi — design system.
-   Deep navy + gold, modern & friendly, human-crafted. */
+   Deep navy + red-orange, modern & friendly, human-crafted. */
 
 :root {
   --navy-950: #0a1c33;
   --navy-900: #0f2745;
   --navy-800: #14335a;
   --navy-700: #1b4172;
-  --gold-500: #c9a227;
-  --gold-400: #d9b545;
-  --gold-100: #f7ecd0;
-  --gold-deep: #7a5c10;
+  --gold-500: #E8590C;
+  --gold-400: #F97316;
+  --gold-100: #FDEBDD;
+  --gold-deep: #9A3412;
   --ink: #1e2a3a;
   --prose: #33415a;
   --muted: #5b6b80;
@@ -39,8 +39,8 @@
 
 /* ---------- Dark mode: deep-navy "night" theme, designed not inverted ---------- */
 [data-theme="dark"] {
-  --gold-100: #2b250e;
-  --gold-deep: #e8c75a;
+  --gold-100: #2E1A0C;
+  --gold-deep: #FB923C;
   --ink: #e9eff8;
   --prose: #c3d0e4;
   --muted: #9db1cb;
@@ -83,7 +83,7 @@ body {
 h1, h2, h3, h4 { font-family: var(--font-display); color: var(--heading); line-height: 1.25; margin: 0 0 0.6em; }
 a { color: var(--link); }
 /* iOS/macOS: visible keyboard focus + soft gold tap flash (no layout change) */
-a, button { -webkit-tap-highlight-color: rgba(201,162,39,.25); }
+a, button { -webkit-tap-highlight-color: rgba(232,89,12,.25); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 2px; border-radius: 6px; }
 img { max-width: 100%; }
 
@@ -106,7 +106,7 @@ img { max-width: 100%; }
   border: 2px solid transparent; transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
 .btn-gold { background: var(--gold-500); color: #231a02; }
-.btn-gold:hover { background: #b08d1f; }
+.btn-gold:hover { background: #C2410C; }
 .btn-navy { background: var(--navy-900); color: #fff; }
 .btn-navy:hover { background: var(--navy-700); }
 .btn-outline { border-color: var(--heading); color: var(--heading); background: transparent; }
@@ -120,7 +120,7 @@ img { max-width: 100%; }
   background: var(--header-bg); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; height: auto; min-height: 108px; gap: 16px;
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: auto; min-height: 76px; gap: 16px;
   width: 100%; max-width: 1640px; margin: 0 auto;
   padding: 10px max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left)); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
@@ -130,21 +130,11 @@ img { max-width: 100%; }
   display: flex; align-items: center; justify-content: center;
   color: var(--gold-400); font-family: var(--font-display); font-weight: 800; font-size: 20px;
 }
-/* Pic-style wordmark lockup (college letterhead): THE badge + big rounded
-   Brighton + COLLEGE + Razzar Swabi, then the English slogan and the red
-   Urdu motto line underneath. Latin lockup stays LTR in Urdu mode. */
+/* Header brand: logo emblem + slogan + Urdu motto underneath.
+   No college name text in the header (owner's order, 4 Dec 2026) —
+   the old pic-style wordmark lockup (THE badge + big Brighton +
+   COLLEGE + Razzar Swabi) was removed with the name. */
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
-.brand-lockup { display: flex; align-items: flex-start; gap: 7px; }
-.brand-the { display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: var(--navy-900); color: #fff; font-family: var(--font-brand); font-weight: 800;
-  font-size: 9px; line-height: 1.3; letter-spacing: .5px; padding: 3px 4px; border-radius: 3px; margin-top: 3px; flex: none; }
-.brand-the span { display: block; }
-.brand-word { font-family: var(--font-brand); font-weight: 800; font-size: 31px; line-height: .95;
-  color: var(--heading); letter-spacing: .2px; white-space: nowrap; }
-.brand-college { font-family: var(--font-brand); font-weight: 800; font-size: 17px; line-height: 1.05;
-  letter-spacing: 2.5px; color: var(--heading); text-transform: uppercase; margin-top: 2px; white-space: nowrap; }
-.brand-place { font-family: var(--font-brand); font-weight: 700; font-size: 12px; line-height: 1.2;
-  letter-spacing: 3.5px; text-transform: uppercase; color: var(--heading); margin-top: 2px; white-space: nowrap; }
 .brand-tagline { font-size: 10.5px; font-weight: 600; color: var(--gold-500); letter-spacing: 1px;
   text-transform: uppercase; margin-top: 4px; white-space: nowrap; }
 .brand-motto { font-family: var(--font-urdu), var(--font-body); font-size: 14px; line-height: 1.9;
@@ -172,7 +162,7 @@ img { max-width: 100%; }
 /* ---------- Hero ---------- */
 .hero {
   background:
-    radial-gradient(1100px 420px at 85% -60px, rgba(201,162,39,.22), transparent 60%),
+    radial-gradient(1100px 420px at 85% -60px, rgba(232,89,12,.22), transparent 60%),
     linear-gradient(160deg, var(--navy-950) 0%, var(--navy-800) 70%, var(--navy-700) 100%);
   color: #fff; padding: 88px 0 96px; position: relative; overflow: hidden;
 }
@@ -252,7 +242,7 @@ img { max-width: 100%; }
   background: var(--card); color: var(--ink);
 }
 .field input:focus, .field select:focus, .field textarea:focus {
-  outline: none; border-color: var(--gold-500); box-shadow: 0 0 0 3px rgba(201,162,39,.18);
+  outline: none; border-color: var(--gold-500); box-shadow: 0 0 0 3px rgba(232,89,12,.18);
 }
 .form-note { font-size: 13px; color: var(--muted); }
 
@@ -371,7 +361,7 @@ a.list-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
 .prose { max-width: 760px; }
 .prose p { margin: 0 0 16px; color: var(--prose); }
-/* Editorial pull-quote: serif italic on white with a gold rule —
+/* Editorial pull-quote: serif italic on white with a red-orange rule —
    no tinted box (the tinted box is AI slop). */
 .quote-box {
   border-inline-start: 3px solid var(--gold-500);
@@ -442,14 +432,14 @@ html[dir="rtl"] .quote-box { padding: 4px 22px 4px 0; }
 .avatar-circle {
   width: 72px; height: 72px; border-radius: 50%;
   background: var(--navy-900);
-  color: #d9b545; font-weight: 800; font-size: 30px;
+  color: #F97316; font-weight: 800; font-size: 30px;
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 12px; font-family: var(--font-display);
 }
 .avatar-photo {
   width: 72px; height: 72px; border-radius: 50%;
   object-fit: cover; object-position: top center;
-  border: 2px solid #d9b545; margin-bottom: 12px;
+  border: 2px solid #F97316; margin-bottom: 12px;
   background: var(--navy-100);
 }
 /* House badges */
@@ -468,7 +458,7 @@ html[dir="rtl"] .quote-box { padding: 4px 22px 4px 0; }
    ============================================================ */
 :root {
   --college-primary: #0a1c33;
-  --college-accent: #c9a227;
+  --college-accent: #E8590C;
 }
 
 /* Header logo for colleges that upload a logo image. */
@@ -492,26 +482,17 @@ body[data-college]:not([data-college="brighton"]) {
 /* ---------- Header brand lockup: emblem and wordmark can never overlap ---------- */
 .brand { min-width: 0; }
 .brand > span:last-child { min-width: 0; }
-/* ---------- Mobile header: the college name must fit the phone ----------
-   The live name is the full "THE BRIGHTON COLLEGE OF RAZZAR SWABI" (33 chars,
-   from the colleges table) — at desktop size with white-space: nowrap it
-   forced the whole page 90px wider than a 360px phone (scrollWidth 450):
-   the title was cut off, the burger was pushed off-screen, and a dark
-   strip showed on the right. On narrow screens the name wraps to two
-   lines, the logo + burger shrink, and the header grows to fit.
-   Desktop is untouched. The dropdown nav anchors to the header's bottom
-   (top: 100%) instead of a fixed 72px, so it still sits flush when the
-   header grows. */
+/* ---------- Mobile header: logo + slogan + motto only (no name text
+   since 4 Dec 2026). On narrow screens the slogan shrinks and the
+   header grows to fit; the dropdown nav anchors to the header's
+   bottom (top: 100%) instead of a fixed height, so it still sits
+   flush when the header grows. */
 @media (max-width: 560px) {
   .header-inner { height: auto; min-height: 64px; padding: 8px 16px; }
   .brand { flex: 1 1 auto; min-width: 0; gap: 10px; }
   .brand-mark-img, .brand-logo, .brand-mark { width: 48px; height: 48px; }
-  .brand-word { font-size: 22px; }
-  .brand-college { font-size: 13px; letter-spacing: 2px; }
-  .brand-place { font-size: 10px; letter-spacing: 2.5px; }
   .brand-tagline { font-size: 9px; }
   .brand-motto { font-size: 12px; }
-  .brand-the { font-size: 8px; margin-top: 2px; }
   .burger { min-width: 44px; min-height: 44px; flex: none; }
   .nav { top: 100%; }
 }
@@ -575,7 +556,7 @@ body[data-college]:not([data-college="brighton"]) {
   background: linear-gradient(135deg, #0e2240 0%, #1a3a66 100%);
   color: #f3e9cf;
 }
-.thumb-fallback .tf-icon { color: var(--gold-400, #d4a94e); opacity: .9; display: flex; }
+.thumb-fallback .tf-icon { color: var(--gold-400, #F97316); opacity: .9; display: flex; }
 .thumb-fallback .tf-title {
   font-family: 'Fraunces', serif; font-weight: 600; font-size: 17px; line-height: 1.35;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
