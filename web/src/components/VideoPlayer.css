@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE BRIGHTON COLLEGE — VideoPlayer styles.
-   Deep navy #0A1B33 + red-orange #E8590C, dark player chrome, human-crafted.
+   Deep navy #0A1B33 + red-orange #C05621, dark player chrome, human-crafted.
    Uses CSS logical properties so RTL (Urdu) pages flow correctly —
    EXCEPT the timeline, which is intentionally pinned to LTR (dir="ltr"
    is set on .bcp-seekrow in the component).
@@ -10,8 +10,8 @@
   --bcp-navy: #0a1b33;
   --bcp-navy-deep: #060f1f;
   --bcp-navy-soft: #12294a;
-  --bcp-gold: #E8590C;
-  --bcp-gold-bright: #F97316;
+  --bcp-gold: #C05621;
+  --bcp-gold-bright: #DD6B20;
   --bcp-ink: #eef2f9;
   --bcp-muted: #9fb0c7;
   --bcp-track: rgba(255, 255, 255, 0.22);
@@ -22,7 +22,7 @@
   grid-template-columns: minmax(0, 1fr) 340px;
   gap: 0;
   background: var(--bcp-navy-deep);
-  border: 1px solid rgba(232, 89, 12, 0.22);
+  border: 1px solid rgba(192, 86, 33, 0.22);
   border-radius: var(--bcp-radius);
   overflow: hidden;
   color: var(--bcp-ink);
@@ -108,7 +108,7 @@
   height: 84px;
   border-radius: 50%;
   border: none;
-  background: rgba(232, 89, 12, 0.94);
+  background: rgba(192, 86, 33, 0.94);
   color: #1d1502;
   display: flex;
   align-items: center;
@@ -164,7 +164,7 @@
   padding: 10px 10px 10px 18px;
   padding-inline: 18px 10px;
   background: rgba(6, 15, 31, 0.92);
-  border: 1px solid rgba(232, 89, 12, 0.5);
+  border: 1px solid rgba(192, 86, 33, 0.5);
   border-radius: 999px;
   color: #fff;
   font-size: 14px;
@@ -369,7 +369,7 @@
   inset-inline-end: 0;
   min-width: 168px;
   background: rgba(8, 18, 36, 0.97);
-  border: 1px solid rgba(232, 89, 12, 0.3);
+  border: 1px solid rgba(192, 86, 33, 0.3);
   border-radius: 12px;
   padding: 6px;
   z-index: 6;
@@ -390,7 +390,7 @@
   cursor: pointer;
 }
 .bcp-menu-item:hover { background: rgba(255, 255, 255, 0.08); }
-.bcp-menu-item.bcp-active { color: var(--bcp-gold-bright); background: rgba(232, 89, 12, 0.12); }
+.bcp-menu-item.bcp-active { color: var(--bcp-gold-bright); background: rgba(192, 86, 33, 0.12); }
 
 /* shortcut help */
 .bcp-help {
@@ -409,7 +409,7 @@
   max-height: 100%;
   overflow-y: auto;
   background: var(--bcp-navy-soft);
-  border: 1px solid rgba(232, 89, 12, 0.35);
+  border: 1px solid rgba(192, 86, 33, 0.35);
   border-radius: 16px;
   padding: 18px 20px 20px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
@@ -450,7 +450,7 @@
 /* ------------------------------ side panel ---------------------------- */
 .bcp-panel {
   background: var(--bcp-navy);
-  border-inline-start: 1px solid rgba(232, 89, 12, 0.18);
+  border-inline-start: 1px solid rgba(192, 86, 33, 0.18);
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -503,14 +503,14 @@
   padding: 0 14px;
   margin-block-end: 8px;
   border-radius: 10px;
-  border: 1px dashed rgba(232, 89, 12, 0.45);
-  background: rgba(232, 89, 12, 0.07);
+  border: 1px dashed rgba(192, 86, 33, 0.45);
+  background: rgba(192, 86, 33, 0.07);
   color: var(--bcp-gold-bright);
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
 }
-.bcp-addline:hover { background: rgba(232, 89, 12, 0.14); }
+.bcp-addline:hover { background: rgba(192, 86, 33, 0.14); }
 
 .bcp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .bcp-row {
@@ -536,9 +536,9 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  border: 1px solid rgba(232, 89, 12, 0.25);
+  border: 1px solid rgba(192, 86, 33, 0.25);
 }
-.bcp-timechip:hover { background: rgba(232, 89, 12, 0.18); }
+.bcp-timechip:hover { background: rgba(192, 86, 33, 0.18); }
 .bcp-row-label {
   flex: 1;
   font-size: 13.5px;
@@ -621,7 +621,7 @@
   min-width: 44px;
 }
 .bcp-cue-text { font-size: 13.5px; line-height: 1.6; color: var(--bcp-ink); }
-.bcp-cue-active .bcp-cue-btn { background: rgba(232, 89, 12, 0.14); }
+.bcp-cue-active .bcp-cue-btn { background: rgba(192, 86, 33, 0.14); }
 .bcp-cue-active .bcp-cue-time { color: var(--bcp-gold-bright); }
 .bcp-cue-active .bcp-cue-text { color: #fff; }
 
@@ -644,7 +644,7 @@
   .bcp { grid-template-columns: 1fr; }
   .bcp-panel {
     border-inline-start: none;
-    border-block-start: 1px solid rgba(232, 89, 12, 0.18);
+    border-block-start: 1px solid rgba(192, 86, 33, 0.18);
     max-height: 340px;
   }
 }

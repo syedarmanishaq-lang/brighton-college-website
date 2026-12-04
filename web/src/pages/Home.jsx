@@ -357,7 +357,7 @@ export default function Home() {
       {/* ---------- Admissions CTA → visit the campus (owner's order) ---------- */}
       <section className="cta-visit">
         <div className="container" style={{ textAlign: 'center' }}>
-          <span className="eyebrow" style={{ color: '#F97316' }}>{t.hero.eyebrow}</span>
+          <span className="eyebrow" style={{ color: '#DD6B20' }}>{t.hero.eyebrow}</span>
           <h2 style={{ color: '#fff' }}>{admissionsOpen ? st.openTitle : st.closedTitle}</h2>
           <p className="lead" style={{ margin: '0 auto 26px', color: '#c8d4e6' }}>{admissionsOpen ? st.openLead : st.closedLead}</p>
           <LLink className="btn btn-gold" to="/contact">{t.startApplication}</LLink>
