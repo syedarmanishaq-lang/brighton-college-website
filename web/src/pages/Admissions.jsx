@@ -48,8 +48,9 @@ const emptyForm = {
    Programs page keeps showing only the intermediate programs.) */
 const ENQUIRY_PROGRAMS = [
   ...PROGRAMS,
-  { slug: 'coaching-mdcat', name: 'MDCAT Coaching' },
-  { slug: 'coaching-talent-test', name: 'Talent Test Coaching' },
+  { slug: 'coaching-classes', name: 'Coaching Classes' },
+  { slug: 'coaching-mdcat', name: 'MDCAT' },
+  { slug: 'coaching-talent-test', name: 'Talent Test' },
 ];
 
 export default function Admissions() {
@@ -277,16 +278,16 @@ export default function Admissions() {
           <p className="lead">Alongside regular 11th &amp; 12th admissions, the college runs coaching classes for entry tests. Visit the campus or contact the office to enrol — fee, timing and batch details are shared by the college office.</p>
           <div className="grid grid-3" style={{ marginTop: 24 }}>
             <div className="card">
-              <h3><ICap size={20} /> MDCAT Coaching</h3>
+              <h3><IBook size={20} /> Coaching Classes</h3>
+              <p style={{ margin: 0 }}>Regular coaching classes for entry tests, with tests and practice. Visit the campus or contact the office to enrol.</p>
+            </div>
+            <div className="card">
+              <h3><ICap size={20} /> MDCAT</h3>
               <p style={{ margin: 0 }}>Complete preparation for the MDCAT medical entry test — Biology, Chemistry, Physics and English — with regular tests and practice.</p>
             </div>
             <div className="card">
-              <h3><IBook size={20} /> Talent Test Coaching</h3>
+              <h3><ICheck size={20} /> Talent Test</h3>
               <p style={{ margin: 0 }}>Preparation for talent tests and scholarship tests, with practice tests and guidance to help deserving students win fee concessions.</p>
-            </div>
-            <div className="card">
-              <h3><ICheck size={20} /> Other Entry Tests</h3>
-              <p style={{ margin: 0 }}>Preparing for another entry test? Ask the college office about coaching for medical and engineering entry tests.</p>
             </div>
           </div>
           <div style={{ marginTop: 24 }}>
