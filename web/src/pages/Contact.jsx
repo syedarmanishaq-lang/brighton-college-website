@@ -98,7 +98,7 @@ export default function Contact() {
               loading="lazy"
             />
           </div>
-          <p className="form-note" style={{ marginTop: 8 }}>Map: Kalu Khan, Swabi — KKS Plaza, Main Mardan Swabi Road.</p>
+          <p className="form-note" style={{ marginTop: 8 }}>Map: Main Mardan Swabi Road, Near Police Station, Kalu Khan, Swabi.</p>
           {/* Explore more (internal linking): visitors who came to ask a
               question often want admissions, programs or courses next. */}
           <nav className="hub-links" aria-label={t.library.exploreMore} style={{ marginTop: 20 }}>

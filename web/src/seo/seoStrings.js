@@ -206,11 +206,11 @@ export const SEO_PAGES = {
   contact: {
     en: {
       title: 'Contact Us | The Brighton College of Razzar Swabi',
-      desc: 'Contact The Brighton College of Razzar Swabi, KKS Plaza, Main Mardan Swabi Road, Kalu Khan, Swabi, Razzar. Phones 0317-9609048, 0314-9649602. WhatsApp available.',
+      desc: 'Contact The Brighton College of Razzar Swabi, Main Mardan Swabi Road, Near Police Station, Kalu Khan, Swabi, Razzar. Phones 0317-9609048, 0314-9649602. WhatsApp available.',
     },
     ur: {
       title: 'رابطہ کریں | دی برائٹن کالج آف رزار سوابی',
-      desc: 'دی برائٹن کالج آف رزار سوابی سے رابطہ کریں — کے کے ایس پلازہ، مین مردان صوابی روڈ، کالو خان، صوابی، رزار۔ فون 0317-9609048، 0314-9649602۔ واٹس ایپ دستیاب۔',
+      desc: 'دی برائٹن کالج آف رزار سوابی سے رابطہ کریں — مین مردان صوابی روڈ، نزد پولیس اسٹیشن، کالو خان، صوابی، رزار۔ فون 0317-9609048، 0314-9649602۔ واٹس ایپ دستیاب۔',
     },
   },
 };
@@ -261,11 +261,11 @@ export const FAQ_ITEMS = [
   {
     en: {
       q: 'How can I get admission?',
-      a: 'Visit the campus at KKS Plaza, Main Mardan Swabi Road, Kalu Khan, Swabi, Razzar with your documents (B-Form copy, 4 photographs, matric result card). Meet the office, take the scholarship test — most students finish everything in a single visit. Call 0317-9609048 for guidance.',
+      a: 'Visit the campus at Main Mardan Swabi Road, Near Police Station, Kalu Khan, Swabi, Razzar with your documents (B-Form copy, 4 photographs, matric result card). Meet the office, take the scholarship test — most students finish everything in a single visit. Call 0317-9609048 for guidance.',
     },
     ur: {
       q: 'داخلہ کیسے لوں؟',
-      a: 'اپنے کاغذات (بی فارم کی کاپی، 4 تصاویر، میٹرک رزلٹ کارڈ) کے ساتھ کیمپس تشریف لائیں — کے کے ایس پلازہ، مین مردان صوابی روڈ، کالو خان، صوابی، رزار۔ دفتر سے ملیں، اسکالرشپ ٹیسٹ دیں — اکثر طلبہ ایک ہی وزٹ میں سب مکمل کر لیتے ہیں۔ رہنمائی کے لیے 0317-9609048 پر کال کریں۔',
+      a: 'اپنے کاغذات (بی فارم کی کاپی، 4 تصاویر، میٹرک رزلٹ کارڈ) کے ساتھ کیمپس تشریف لائیں — مین مردان صوابی روڈ، نزد پولیس اسٹیشن، کالو خان، صوابی، رزار۔ دفتر سے ملیں، اسکالرشپ ٹیسٹ دیں — اکثر طلبہ ایک ہی وزٹ میں سب مکمل کر لیتے ہیں۔ رہنمائی کے لیے 0317-9609048 پر کال کریں۔',
     },
   },
   {

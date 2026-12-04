@@ -46,7 +46,7 @@ export function eventSchema(n) {
     location: {
       '@type': 'Place',
       name: 'The Brighton College of Razzar Swabi',
-      address: 'KKS Plaza, Main Mardan Swabi Road, Kalu Khan, Swabi, Razzar, PK',
+      address: 'Main Mardan Swabi Road, Near Police Station, Kalu Khan, Swabi, Razzar, PK',
     },
     organizer: ORG,
     description: (n.body || '').slice(0, 200),
