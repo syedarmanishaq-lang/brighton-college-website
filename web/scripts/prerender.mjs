@@ -181,7 +181,9 @@ function renderRoute(shell, route, lang) {
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(desc)}" />`,
     `<meta name="twitter:image" content="${esc(ogImage)}" />`,
-    `<link rel="canonical" href="${esc(urlEn)}" />`,
+    // Canonical: each language version canonicals to ITSELF (same fix as
+    // Seo.jsx — translations are not duplicates; hreflang links alternates).
+    `<link rel="canonical" href="${esc(url)}" />`,
     `<link rel="alternate" hreflang="en" href="${esc(urlEn)}" />`,
     `<link rel="alternate" hreflang="en-US" href="${esc(urlEn)}" />`,
     `<link rel="alternate" hreflang="en-GB" href="${esc(urlEn)}" />`,

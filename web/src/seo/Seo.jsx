@@ -110,10 +110,12 @@ export default function Seo({ page = 'home', article = null, faq = false, pathOv
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', desc);
     upsertMeta('name', 'twitter:image', ogImageFinal);
-    // Canonical + hreflang — EN is the primary index language (international
-    // audience: USA/UK/Canada), so canonical always points at the EN version.
+    // Canonical + hreflang — each language version canonicals to ITSELF
+    // (translations are not duplicates; hreflang links the alternates).
+    // Pointing UR pages at the EN URL told Google the UR page was a
+    // duplicate of EN, so Google would not index UR pages separately.
     // en-US + en-GB point at the same English page (one English version serves both).
-    upsertLink('canonical', urlEn);
+    upsertLink('canonical', url);
     upsertLink('alternate', urlEn, 'en');
     upsertLink('alternate', urlEn, 'en-US');
     upsertLink('alternate', urlEn, 'en-GB');
