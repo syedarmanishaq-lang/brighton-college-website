@@ -361,6 +361,7 @@ a.list-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
   border-top: 3px solid rgba(255,255,255,.25); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 40px; }
 .footer-links li { overflow-wrap: anywhere; }
+.footer-links li.footer-email { overflow-wrap: break-word; }
 .site-footer h4 { color: #fff; font-size: 16px; margin-bottom: 14px; font-family: var(--font-body); font-weight: 700; }
 .site-footer a { color: #b9c6da; text-decoration: none; font-size: 14.5px; }
 .site-footer a:hover { color: #fff; }
@@ -406,6 +407,9 @@ html[dir="rtl"] .quote-box { padding: 4px 22px 4px 0; }
   .nav { display: flex; flex: 1 1 100%; order: 2; flex-wrap: nowrap;
     overflow-x: auto; scrollbar-width: none;
     border-top: 1px solid var(--line); padding: 4px 0; }
+  /* "Visit Us" is the last item in this sideways-scrolling row: pin it to
+     the right edge so it is always fully visible, never half-cut. */
+  .nav .nav-cta { position: sticky; right: 0; }
   .nav::-webkit-scrollbar { display: none; }
   .burger { display: none; }
 }

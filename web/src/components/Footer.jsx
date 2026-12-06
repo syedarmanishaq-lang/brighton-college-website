@@ -6,6 +6,21 @@ import { useCollege, useSite } from '../college/CollegeContext.jsx';
 import { WHATSAPP_NUMBER } from '../config.js';
 import { IFb, IYt, IWhats } from './icons.jsx';
 
+/* Email breaks only after '@' (never mid-word): the footer contact column
+   is narrow and `overflow-wrap: anywhere` on .footer-links li used to
+   split "gmail.com" across lines. */
+function EmailLine({ email }) {
+  const at = email.indexOf('@');
+  if (at < 0) return <li className="footer-email">{email}</li>;
+  return (
+    <li className="footer-email">
+      {email.slice(0, at + 1)}
+      <wbr />
+      {email.slice(at + 1)}
+    </li>
+  );
+}
+
 export default function Footer() {
   const { t, lp, lang } = useLang();
   const { college } = useCollege();
@@ -57,7 +72,7 @@ export default function Footer() {
             <ul className="footer-links">
               <li>{site.address}</li>
               {site.phone && <li dir="ltr">{site.phone}</li>}
-              {site.email && <li>{site.email}</li>}
+              {site.email && <EmailLine email={site.email} />}
             </ul>
           </div>
         </div>
