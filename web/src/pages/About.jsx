@@ -128,8 +128,8 @@ export default function About() {
           <span className="eyebrow">Why Should You Be at the Brighton?</span>
           <h2>Because You Deserve More Than Marks</h2>
           <div className="grid grid-3" data-reveal-stagger style={{ marginTop: 26 }}>
-            {WHY.map((w) => (
-              <div className="card" key={w.t}><h3>{w.t}</h3><p>{w.d}</p></div>
+            {WHY.map((w, i) => (
+              <div className="card" key={w.t}><h3>{w.t}</h3>{i === 0 ? <p data-wordlit>{w.d}</p> : <p>{w.d}</p>}</div>
             ))}
           </div>
         </div>

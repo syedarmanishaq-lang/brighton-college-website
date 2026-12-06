@@ -28,7 +28,7 @@ function Counter({ to, plain }) {
       if (!e.isIntersecting || started) return;
       started = true;
       clearTimeout(safety);
-      const t0 = performance.now(), dur = 1500;
+      const t0 = performance.now(), dur = 1100;
       const step = (t) => {
         const p = Math.min(1, (t - t0) / dur);
         setVal(Math.round(to * (1 - Math.pow(1 - p, 3))));
@@ -181,6 +181,7 @@ export default function Home() {
       <Seo page="home" extra={seoExtra} />
       {/* ---------- HERO (R2): full-viewport, proof headline ---------- */}
       <section className="hero-v2" aria-label={site.name}>
+        <div className="hero-bg" aria-hidden="true" />
         <div className="container hero-v2-inner">
           <span className="hero-v2-eyebrow">{t.hero.eyebrow}</span>
           <h1 className="hero-v2-title">

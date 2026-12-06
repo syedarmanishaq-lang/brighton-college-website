@@ -152,7 +152,7 @@ const THUMB_CATS = [
   { file: 'thumb-youtube.webp', keys: ['youtube', 'podcast', 'content lab', 'vlog'] },
   { file: 'thumb-design.webp', keys: ['design', 'canva', 'graphic', 'photoshop', 'illustrator', '3d', 'painting', 'draw'] },
   { file: 'thumb-programming.webp', keys: ['python', 'programming', 'code', 'coding', 'flutter', 'app develop', 'git', 'github', 'linux', 'ubuntu', 'software test', 'android'] },
-  { file: 'thumb-marketing.webp', keys: ['market', 'seo', 'adsense', 'facebook ads', 'arbitrage', 'affiliate', 'brand'] },
+  { file: 'thumb-marketing.webp', keys: ['market', 'seo', 'facebook ads', 'arbitrage', 'affiliate', 'brand'] },
   { file: 'thumb-freelancing.webp', keys: ['freelanc', 'agency', 'fiverr', 'upwork', 'personal brand', 'earn money', 'earn ', ' ways to earn'] },
   { file: 'thumb-videoedit.webp', keys: ['capcut', 'video edit', 'premiere', 'audition', 'animation'] },
   { file: 'thumb-ai.webp', keys: [' ai ', 'artificial intelligence', 'chatgpt', 'machine learning', 'mind reader', 'mystic brain'] },

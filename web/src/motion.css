@@ -10,7 +10,7 @@
 
 /* --- Scroll progress bar (burnt orange, very top) --- */
 .scroll-progress {
-  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200;
+  position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 200;
   background: var(--gold-500, #C05621);
   transform: scaleX(0); transform-origin: left; pointer-events: none;
 }
@@ -28,28 +28,54 @@ html:not(.js-motion) .scroll-progress { display: none; }
 }
 html:not(.js-motion) .page-curtain { display: none; }
 
-/* --- Hero Ken Burns (photo layer + overlay as pseudo-elements) ---
+/* --- Hero background (real element, so GSAP can parallax + zoom it) ---
    The base .hero-v2 background (gradient + photo) is replaced, under
-   html.js-motion only, by a navy base + a scaling photo ::before and
+   html.js-motion only, by a navy base + the .hero-bg photo layer and
    the same dark gradient ::after, so the headline stays readable.
-   transform-only animation: compositor-friendly. */
+   GSAP drives a slow zoom + scroll parallax on .hero-bg (transform
+   only); without JS the base background shows the photo as before. */
+.hero-bg { display: none; }
 html.js-motion .hero-v2 { background: var(--navy-950); }
-html.js-motion .hero-v2::before {
-  content: ""; position: absolute; inset: 0; z-index: 0;
+html.js-motion .hero-v2::before { display: none; }
+html.js-motion .hero-bg {
+  display: block; position: absolute; inset: -20% 0; z-index: 0;
   background: url('https://pub-657f762b08ff455cb0cff1c7f48b2217.r2.dev/gallery/campus.jpg') center / cover no-repeat;
-  animation: kb-zoom 26s ease-in-out infinite alternate;
   will-change: transform;
 }
 html.js-motion .hero-v2::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, rgba(10, 28, 51, .80), rgba(10, 28, 51, .74) 55%, rgba(10, 28, 51, .84));
 }
-@keyframes kb-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
 
 /* --- Word spans (hero title words, scroll-lit quote words) --- */
 html.js-motion .hero-v2-title .hw { display: inline-block; will-change: transform, opacity; }
+html.js-motion .hero-v2-proof .hw { display: inline-block; will-change: transform, opacity; }
 html.js-motion .principal-quote .mw,
-html.js-motion .quote-box .mw { opacity: .16; }
+html.js-motion .quote-box .mw,
+html.js-motion [data-wordlit] .mw { opacity: .16; }
+
+/* --- Image wipe reveals (reference pattern: clip-path + 90ms stagger) ---
+   The clip starts as a 1px sliver; the observer adds .in as the image
+   enters. Inside a pinned gallery the clip is killed so items can
+   never hide while the strip scrolls. */
+html.js-motion .wipe {
+  clip-path: inset(0 0 calc(100% - 1px) 0 round var(--radius, 12px));
+  transition: clip-path 1.35s cubic-bezier(.77, 0, .18, 1) var(--stagger, 0ms);
+  will-change: clip-path;
+}
+html.js-motion .wipe.in { clip-path: inset(0 0 0 0 round var(--radius, 12px)); }
+html.js-motion .hscroll-on .g-item.wipe { clip-path: none; transition: none; }
+html.js-motion .plx-img { will-change: transform; }
+
+/* --- Gallery pinned-strip progress + counter --- */
+html.js-motion .gal-meta {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  display: none; align-items: center; gap: 14px; z-index: 5; pointer-events: none;
+}
+html.js-motion .hscroll-on .gal-meta { display: flex; }
+.gal-count { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gal-bar { width: 140px; height: 2px; background: rgba(128, 140, 160, .35); border-radius: 2px; overflow: hidden; }
+.gal-bar i { display: block; height: 100%; width: 0; background: var(--gold-500, #C05621); }
 
 /* --- Text-roll buttons (label rolls up on hover) --- */
 html.js-motion .btn-roll { overflow: hidden; }
@@ -80,7 +106,7 @@ html.js-motion .spot:hover::after { opacity: 1; }
 
 /* --- Gallery pinned horizontal scroll (desktop only) --- */
 @media (min-width: 1024px) {
-  html.js-motion .hscroll-on { overflow: hidden; }
+  html.js-motion .hscroll-on { overflow: hidden; position: relative; }
   html.js-motion .hscroll-on .gallery-grid {
     display: flex; flex-wrap: nowrap; gap: 16px; width: max-content;
   }
@@ -89,9 +115,10 @@ html.js-motion .spot:hover::after { opacity: 1; }
 
 /* --- Reduced motion: belt & braces (JS already gates everything) --- */
 @media (prefers-reduced-motion: reduce) {
-  html.js-motion .hero-v2::before { animation: none; }
   html.js-motion .btn-roll .roll > span { transition: none; }
   html.js-motion .spot::after { display: none; }
+  html.js-motion .wipe { clip-path: none; transition: none; }
   html.js-motion .principal-quote .mw,
-  html.js-motion .quote-box .mw { opacity: 1; }
+  html.js-motion .quote-box .mw,
+  html.js-motion [data-wordlit] .mw { opacity: 1; }
 }

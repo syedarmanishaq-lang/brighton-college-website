@@ -29,6 +29,9 @@ let heroTl = null;
 let galleryCount = -1;
 let galleryTween = null;
 let firstNav = true;
+let wipeObserver = null;
+let heroBgZoom = null;
+let galMeta = null;
 
 const DESKTOP = () =>
   typeof window !== 'undefined' &&
@@ -105,43 +108,53 @@ function setupHero() {
   const title = hero.querySelector('.hero-v2-title');
   splitWords(title, 'hw');
   const words = hero.querySelectorAll('.hero-v2-title .hw');
+  const proof = hero.querySelector('.hero-v2-proof');
+  if (proof) splitWords(proof, 'hw');
+  const proofWords = hero.querySelectorAll('.hero-v2-proof .hw');
   if (heroTl) heroTl.kill();
   heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
   const eyebrow = hero.querySelector('.hero-v2-eyebrow');
-  const proof = hero.querySelector('.hero-v2-proof');
   const actions = hero.querySelectorAll('.hero-v2-actions .btn');
   const facts = hero.querySelectorAll('.hero-v2-fact');
   if (eyebrow) heroTl.from(eyebrow, { y: 10, autoAlpha: 0, duration: 0.9 }, 0.05);
   if (words.length) heroTl.from(words, { y: 14, autoAlpha: 0, duration: 0.9, stagger: 0.04 }, 0.12);
-  if (proof) heroTl.from(proof, { y: 12, autoAlpha: 0, duration: 0.9 }, 0.35);
+  if (proofWords.length) heroTl.from(proofWords, { y: 10, autoAlpha: 0, duration: 0.8, stagger: 0.03 }, 0.35);
   if (actions.length) heroTl.from(actions, { y: 12, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.45);
   if (facts.length) heroTl.from(facts, { y: 10, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.55);
 }
 
-/* ---------- Scroll reveals ---------- */
+/* ---------- Scroll reveals (restrained but visible) ----------
+   One clear motion idea per section: a section that contains a
+   staggered grid, a word-lit line or a wipe image only fades in —
+   its children carry the motion. Plain sections rise gently (28px).
+   Grid cards rise 28px with a whisper of scale, cascading at the
+   reference 90ms stagger. */
 function setupReveals(main) {
   main.querySelectorAll('[data-reveal]:not([data-rv-done])').forEach((el) => {
     el.setAttribute('data-rv-done', '');
-    gsap.from(el, {
-      y: 14, autoAlpha: 0, duration: 1.0, ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-    });
+    const hasInner = el.querySelector('[data-reveal-stagger], [data-wordlit], .principal-quote, .quote-box, .principal-photo, .news-card-img');
+    const tween = hasInner
+      ? { autoAlpha: 0, duration: 0.9, ease: 'power3.out' }
+      : { y: 28, autoAlpha: 0, duration: 0.9, ease: 'power3.out' };
+    gsap.from(el, { ...tween, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
   main.querySelectorAll('[data-reveal-stagger]:not([data-rv-done])').forEach((group) => {
     // Children with their own entrance animation keep it (no double motion).
-    const kids = [...group.children].filter((c) => !c.matches('.pinned, .fac-card'));
+    // Word-lit cards light up instead of rising — one idea per card.
+    const kids = [...group.children].filter((c) => !c.matches('.pinned, .fac-card') && !c.querySelector('[data-wordlit]'));
     if (!kids.length) return; // empty for now (async) — retry on the next scan
     group.setAttribute('data-rv-done', '');
     gsap.from(kids, {
-      y: 14, autoAlpha: 0, duration: 0.9, ease: 'power3.out', stagger: 0.06,
+      y: 28, scale: 0.985, autoAlpha: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09,
       scrollTrigger: { trigger: group, start: 'top 88%', once: true },
+      onComplete: () => kids.forEach((k) => { k.dataset.revealed = '1'; }),
     });
   });
 }
 
 /* ---------- Word-by-word scroll-lit quotes ---------- */
 function setupQuoteWords(main) {
-  main.querySelectorAll('.principal-quote, .quote-box').forEach((el) => {
+  main.querySelectorAll('.principal-quote, .quote-box, [data-wordlit]').forEach((el) => {
     if (el.dataset.qwDone && el.querySelector('.mw')) return;
     splitWords(el, 'mw');
     el.dataset.qwDone = '1';
@@ -256,9 +269,86 @@ function setupSpotlight(main) {
   }
 }
 
+/* ---------- Image wipe reveals (reference pattern) ----------
+   Clip-path wipe, 1.35s, staggered 90ms within each grid — the same
+   treatment as Newon/Talism. An IntersectionObserver adds 'in';
+   the clip starts as a 1px sliver so nothing ever flashes visible.
+   On desktop the pinned gallery kills the clip (CSS override) so
+   pinned items can never hide. */
+function setupWipes(main) {
+  if (!wipeObserver && 'IntersectionObserver' in window) {
+    wipeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); wipeObserver.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+  }
+  main.querySelectorAll('.principal-photo, .news-card-img, .g-item, .card > img').forEach((el) => {
+    if (el.dataset.wipeDone) return;
+    el.dataset.wipeDone = '1';
+    el.classList.add('wipe');
+    const gridChild = el.closest('.grid > *, .news-grid > *, .gallery-grid > *') || el;
+    const sibs = gridChild.parentElement ? [...gridChild.parentElement.children] : [];
+    const i = Math.max(0, sibs.indexOf(gridChild));
+    el.style.setProperty('--stagger', (i % 4) * 90 + 'ms');
+    if (wipeObserver) wipeObserver.observe(el);
+    else el.classList.add('in');
+  });
+}
+
+/* ---------- Gentle inner-image parallax (reference pattern) ----------
+   The image sits scaled 1.15 inside its overflow-hidden frame and
+   drifts -5% to +5% as its frame crosses the viewport (scrubbed).
+   One idea per image: the wrapper wipes, the image drifts — never
+   both on the same element. */
+function setupParallax(main) {
+  main.querySelectorAll('.principal-photo img, .news-card-img img').forEach((img) => {
+    if (img.dataset.plxDone) return;
+    img.dataset.plxDone = '1';
+    img.classList.add('plx-img');
+    gsap.set(img, { scale: 1.15 });
+    gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none',
+      scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+}
+
+/* ---------- Hero background: slow zoom + scroll parallax ----------
+   Real element (not a pseudo) so GSAP can drive it: a 12s breathing
+   zoom (scale 1.10 to 1.03) plus a scrubbed 10% drift as the hero
+   scrolls away. The layer is inset -20% so the drift never shows a gap. */
+function setupHeroBg() {
+  const hero = document.querySelector('.hero-v2');
+  const bg = hero && hero.querySelector('.hero-bg');
+  if (!bg || heroBgZoom) return;
+  heroBgZoom = gsap.fromTo(bg, { scale: 1.1 }, { scale: 1.03, duration: 12, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  gsap.to(bg, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+}
+
+/* ---------- Card hover lift (fine pointer only, gentle) ----------
+   A calm -4px lift, no tilt — the old design note was right that
+   floaty hover is AI slop, so this stays small. Only after the
+   card's entrance reveal has finished, so a hover can never
+   interrupt (and strand) the reveal tween. */
+function setupCardLift(main) {
+  if (!FINE_POINTER()) return;
+  main.querySelectorAll('.prog-card, .news-card, .event-card, .card').forEach((el) => {
+    if (el.dataset.liftDone) return;
+    el.dataset.liftDone = '1';
+    el.addEventListener('mouseenter', () => {
+      if (!el.dataset.revealed) return;
+      gsap.to(el, { y: -4, duration: 0.3, ease: 'power3.out', overwrite: 'auto' });
+    });
+    el.addEventListener('mouseleave', () => {
+      if (!el.dataset.revealed) return;
+      gsap.to(el, { y: 0, duration: 0.4, ease: 'power3.out', overwrite: 'auto' });
+    });
+  });
+}
+
 /* ---------- Gallery: pinned horizontal scroll (desktop only) ---------- */
 function teardownGallery() {
   let did = false;
+  if (galMeta) { galMeta.remove(); galMeta = null; did = true; }
   if (galleryTween) {
     if (galleryTween.scrollTrigger) galleryTween.scrollTrigger.kill();
     galleryTween.kill();
@@ -283,6 +373,23 @@ function setupGallery(main) {
   teardownGallery();
   if (count < 2) return false;
   section.classList.add('hscroll-on');
+  // Progress bar + counter for the pinned strip (reference-style).
+  let meta = section.querySelector('.gal-meta');
+  if (!meta) {
+    meta = document.createElement('div');
+    meta.className = 'gal-meta';
+    meta.setAttribute('aria-hidden', 'true');
+    meta.innerHTML = '<span class="gal-count"></span><span class="gal-bar"><i></i></span>';
+    section.appendChild(meta);
+  }
+  galMeta = meta;
+  const updateMeta = (self) => {
+    const n = Math.min(count, Math.max(1, Math.round(self.progress * (count - 1)) + 1));
+    const c = meta.querySelector('.gal-count');
+    if (c) c.textContent = String(n).padStart(2, '0') + ' / ' + String(count).padStart(2, '0');
+    const bar = meta.querySelector('.gal-bar i');
+    if (bar) bar.style.width = (self.progress * 100).toFixed(1) + '%';
+  };
   galleryTween = gsap.to(grid, {
     x: () => -(grid.scrollWidth - document.documentElement.clientWidth + 32),
     ease: 'none',
@@ -294,8 +401,10 @@ function setupGallery(main) {
       scrub: 1,
       anticipatePin: 1,
       invalidateOnRefresh: true,
+      onUpdate: updateMeta,
     },
   });
+  updateMeta({ progress: 0 });
   return true;
 }
 
@@ -312,8 +421,12 @@ export function setupPage() {
   setupHero();
   setupReveals(main);
   setupQuoteWords(main);
+  setupWipes(main);
+  setupParallax(main);
+  setupHeroBg();
   setupCtas();
   setupSpotlight(main);
+  setupCardLift(main);
   const galleryChanged = setupGallery(main);
   if (galleryChanged || ScrollTrigger.getAll().length !== before) ScrollTrigger.refresh();
 }
@@ -335,6 +448,9 @@ export function onRouteChange() {
   if (!inited || reduced) { window.scrollTo(0, 0); return; }
   if (firstNav) { firstNav = false; return; } // first mount: no curtain, no scroll jump
   if (heroTl) heroTl.kill();
+  if (heroBgZoom) { heroBgZoom.kill(); heroBgZoom = null; }
+  gsap.set('.hero-bg', { clearProps: 'transform' });
+  gsap.set('.plx-img', { clearProps: 'transform' });
   ScrollTrigger.getAll().forEach((t) => { if (!t.vars || t.vars.id !== 'progress') t.kill(); });
   teardownGallery();
   galleryCount = -1;
@@ -357,7 +473,11 @@ function onReducedChange() {
     document.querySelectorAll('.hscroll-on').forEach((s) => s.classList.remove('hscroll-on'));
     gsap.set('[data-reveal], [data-reveal-stagger] > *', { clearProps: 'all' });
     gsap.set('.btn-roll, .gallery-grid', { clearProps: 'transform' });
-    document.querySelectorAll('.hero-v2-title, .principal-quote, .quote-box').forEach((el) => {
+    if (heroBgZoom) { heroBgZoom.kill(); heroBgZoom = null; }
+    gsap.set('.hero-bg, .plx-img', { clearProps: 'transform' });
+    document.querySelectorAll('.plx-img').forEach((img) => { delete img.dataset.plxDone; });
+    document.querySelectorAll('.wipe').forEach((el) => { el.classList.remove('wipe', 'in'); delete el.dataset.wipeDone; });
+    document.querySelectorAll('.hero-v2-title, .hero-v2-proof, .principal-quote, .quote-box, [data-wordlit]').forEach((el) => {
       unwrapWords(el, 'hw');
       unwrapWords(el, 'mw');
       delete el.dataset.qwDone;
