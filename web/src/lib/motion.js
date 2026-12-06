@@ -26,12 +26,9 @@ let resizeTimer = 0;
 let scanTimer = 0;
 let heroDoneFor = '';
 let heroTl = null;
-let galleryCount = -1;
-let galleryTween = null;
 let firstNav = true;
 let wipeObserver = null;
 let heroBgZoom = null;
-let galMeta = null;
 
 const DESKTOP = () =>
   typeof window !== 'undefined' &&
@@ -272,9 +269,7 @@ function setupSpotlight(main) {
 /* ---------- Image wipe reveals (reference pattern) ----------
    Clip-path wipe, 1.35s, staggered 90ms within each grid — the same
    treatment as Newon/Talism. An IntersectionObserver adds 'in';
-   the clip starts as a 1px sliver so nothing ever flashes visible.
-   On desktop the pinned gallery kills the clip (CSS override) so
-   pinned items can never hide. */
+   the clip starts as a 1px sliver so nothing ever flashes visible. */
 function setupWipes(main) {
   if (!wipeObserver && 'IntersectionObserver' in window) {
     wipeObserver = new IntersectionObserver((entries) => {
@@ -345,68 +340,12 @@ function setupCardLift(main) {
   });
 }
 
-/* ---------- Gallery: pinned horizontal scroll (desktop only) ---------- */
-function teardownGallery() {
-  let did = false;
-  if (galMeta) { galMeta.remove(); galMeta = null; did = true; }
-  if (galleryTween) {
-    if (galleryTween.scrollTrigger) galleryTween.scrollTrigger.kill();
-    galleryTween.kill();
-    galleryTween = null;
-    did = true;
-  }
-  const pinned = document.querySelectorAll('.hscroll-on');
-  if (pinned.length) { pinned.forEach((s) => s.classList.remove('hscroll-on')); did = true; }
-  const grid = document.querySelector('.gallery-grid');
-  if (grid) gsap.set(grid, { clearProps: 'transform' });
-  return did;
-}
-function setupGallery(main) {
-  const section = main.querySelector('[data-hscroll]');
-  if (!section) { const d = teardownGallery(); galleryCount = -1; return d; }
-  if (!DESKTOP() || IS_REDUCED()) { const d = teardownGallery(); galleryCount = -1; return d; }
-  const grid = section.querySelector('.gallery-grid');
-  if (!grid) return false;
-  const count = grid.children.length;
-  if (count === galleryCount && galleryTween) return false; // already built for this content
-  galleryCount = count;
-  teardownGallery();
-  if (count < 2) return false;
-  section.classList.add('hscroll-on');
-  // Progress bar + counter for the pinned strip (reference-style).
-  let meta = section.querySelector('.gal-meta');
-  if (!meta) {
-    meta = document.createElement('div');
-    meta.className = 'gal-meta';
-    meta.setAttribute('aria-hidden', 'true');
-    meta.innerHTML = '<span class="gal-count"></span><span class="gal-bar"><i></i></span>';
-    section.appendChild(meta);
-  }
-  galMeta = meta;
-  const updateMeta = (self) => {
-    const n = Math.min(count, Math.max(1, Math.round(self.progress * (count - 1)) + 1));
-    const c = meta.querySelector('.gal-count');
-    if (c) c.textContent = String(n).padStart(2, '0') + ' / ' + String(count).padStart(2, '0');
-    const bar = meta.querySelector('.gal-bar i');
-    if (bar) bar.style.width = (self.progress * 100).toFixed(1) + '%';
-  };
-  galleryTween = gsap.to(grid, {
-    x: () => -(grid.scrollWidth - document.documentElement.clientWidth + 32),
-    ease: 'none',
-    scrollTrigger: {
-      trigger: section,
-      start: 'top top',
-      end: () => `+=${Math.max(0, grid.scrollWidth - document.documentElement.clientWidth + 400)}`,
-      pin: true,
-      scrub: 1,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-      onUpdate: updateMeta,
-    },
-  });
-  updateMeta({ progress: 0 });
-  return true;
-}
+/* ---------- Gallery: NO pinned horizontal scroll (owner order, 6 Dec 2026) ----------
+   The desktop pinned strip is removed entirely — the owner did not like
+   the one-line gallery on laptop. The gallery is a normal multi-row
+   grid on ALL screens (like mobile), and its items enter with the
+   wipe-reveal cascade as you scroll through it (see setupWipes).
+   There is no pin, no pin spacer, no progress bar / counter. */
 
 /* ---------- Page setup (idempotent; re-runs on route change + DOM changes) ----------
    ScrollTrigger.refresh() runs only when this scan actually changed
@@ -427,8 +366,7 @@ export function setupPage() {
   setupCtas();
   setupSpotlight(main);
   setupCardLift(main);
-  const galleryChanged = setupGallery(main);
-  if (galleryChanged || ScrollTrigger.getAll().length !== before) ScrollTrigger.refresh();
+  if (ScrollTrigger.getAll().length !== before) ScrollTrigger.refresh();
 }
 
 /* ---------- Curtain page transition ---------- */
@@ -452,8 +390,6 @@ export function onRouteChange() {
   gsap.set('.hero-bg', { clearProps: 'transform' });
   gsap.set('.plx-img', { clearProps: 'transform' });
   ScrollTrigger.getAll().forEach((t) => { if (!t.vars || t.vars.id !== 'progress') t.kill(); });
-  teardownGallery();
-  galleryCount = -1;
   heroDoneFor = '';
   playCurtain();
   if (lenis) lenis.scrollTo(0, { immediate: true });
@@ -469,8 +405,6 @@ function onReducedChange() {
   if (now) {
     destroyLenis();
     ScrollTrigger.getAll().forEach((t) => t.kill());
-    if (galleryTween) { galleryTween.kill(); galleryTween = null; }
-    document.querySelectorAll('.hscroll-on').forEach((s) => s.classList.remove('hscroll-on'));
     gsap.set('[data-reveal], [data-reveal-stagger] > *', { clearProps: 'all' });
     gsap.set('.btn-roll, .gallery-grid', { clearProps: 'transform' });
     if (heroBgZoom) { heroBgZoom.kill(); heroBgZoom = null; }

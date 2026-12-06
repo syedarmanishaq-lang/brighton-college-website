@@ -310,27 +310,27 @@ export default function Home() {
           </div>
           <div className="grid grid-auto" data-reveal-stagger>
             <LLink className="card" to="/courses">
-              <div aria-hidden style={{ color: 'var(--gold-400)', marginBottom: 10 }}><IVideo size={30} /></div>
+              <div aria-hidden style={{ color: 'var(--heading)', marginBottom: 10 }}><IVideo size={30} /></div>
               <h3>{lang === 'ur' ? 'ویڈیو کورسز' : 'Video Courses'}</h3>
               <p>{lang === 'ur' ? 'انگریزی اور اردو میں مفت کورسز۔' : 'Free courses in English & Urdu.'}</p>
             </LLink>
             <LLink className="card" to="/books">
-              <div aria-hidden style={{ color: 'var(--gold-400)', marginBottom: 10 }}><IBook size={30} /></div>
+              <div aria-hidden style={{ color: 'var(--heading)', marginBottom: 10 }}><IBook size={30} /></div>
               <h3>{lang === 'ur' ? 'درسی کتب' : 'Textbooks'}</h3>
               <p>{lang === 'ur' ? 'گیارہویں اور بارہویں کی مفت کتب۔' : 'Free 11th & 12th textbooks.'}</p>
             </LLink>
             <LLink className="card" to="/past-papers">
-              <div aria-hidden style={{ color: 'var(--gold-400)', marginBottom: 10 }}><IDoc size={30} /></div>
+              <div aria-hidden style={{ color: 'var(--heading)', marginBottom: 10 }}><IDoc size={30} /></div>
               <h3>{lang === 'ur' ? 'پاسٹ پیپرز' : 'Past Papers'}</h3>
               <p>{lang === 'ur' ? 'حل شدہ بورڈ پیپرز۔' : 'Solved board papers.'}</p>
             </LLink>
             <LLink className="card" to="/results">
-              <div aria-hidden style={{ color: 'var(--gold-400)', marginBottom: 10 }}><ICap size={30} /></div>
+              <div aria-hidden style={{ color: 'var(--heading)', marginBottom: 10 }}><ICap size={30} /></div>
               <h3>{lang === 'ur' ? 'ٹیسٹ کے نتائج' : 'Test Results'}</h3>
               <p>{lang === 'ur' ? 'ہفتہ وار اور ماہانہ نتائج۔' : 'Weekly & monthly results.'}</p>
             </LLink>
             <LLink className="card" to="/gallery">
-              <div aria-hidden style={{ color: 'var(--gold-400)', marginBottom: 10 }}><IImage size={30} /></div>
+              <div aria-hidden style={{ color: 'var(--heading)', marginBottom: 10 }}><IImage size={30} /></div>
               <h3>{lang === 'ur' ? 'گیلری' : 'Gallery'}</h3>
               <p>{lang === 'ur' ? 'کالج کی تصاویر اور ویڈیوز۔' : 'Photos & videos from college life.'}</p>
             </LLink>
@@ -356,7 +356,7 @@ export default function Home() {
       {/* ---------- Admissions CTA → visit the campus (owner's order) ---------- */}
       <section className="cta-visit" data-reveal>
         <div className="container" style={{ textAlign: 'center' }}>
-          <span className="eyebrow" style={{ color: '#DD6B20' }}>{t.hero.eyebrow}</span>
+          <span className="eyebrow" style={{ color: '#9db1cb' }}>{t.hero.eyebrow}</span>
           <h2 style={{ color: '#fff' }}>{admissionsOpen ? st.openTitle : st.closedTitle}</h2>
           <p className="lead" style={{ margin: '0 auto 26px', color: '#c8d4e6' }}>{admissionsOpen ? st.openLead : st.closedLead}</p>
           <LLink className="btn btn-gold" to="/contact">{t.startApplication}</LLink>

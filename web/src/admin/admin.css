@@ -13,7 +13,7 @@
   display: flex; align-items: center; gap: 8px;
 }
 .adm-tab:hover { background: rgba(255,255,255,.07); color: #fff; }
-.adm-tab.on { background: var(--gold-500); color: #231a02; font-weight: 700; }
+.adm-tab.on { background: #fff; color: var(--navy-950); font-weight: 700; }
 .adm-badge {
   margin-left: auto; background: #e05252; color: #fff; font-size: 11px; font-weight: 700;
   min-width: 20px; height: 20px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px;
@@ -80,7 +80,7 @@
   border: 1px solid rgba(255,255,255,.14); color: #fff; }
 .adm-storage-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 8px; letter-spacing: .02em; }
 .adm-storage-bar { height: 8px; border-radius: 6px; background: rgba(255,255,255,.18); overflow: hidden; margin-bottom: 8px; }
-.adm-storage-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #C05621, #DD6B20); }
+.adm-storage-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #9db1cb, #eef3fa); }
 .adm-storage .sm { font-size: 12.5px; }
 .adm-storage .muted { color: rgba(255,255,255,.65); }
 

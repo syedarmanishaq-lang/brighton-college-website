@@ -8,15 +8,15 @@
    GSAP sets reveal initial states at runtime (no CSS hiding), so a
    JS failure can never leave content invisible. */
 
-/* --- Scroll progress bar (burnt orange, very top) --- */
+/* --- Scroll progress bar (neutral, very top) --- */
 .scroll-progress {
   position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 200;
-  background: var(--gold-500, #C05621);
+  background: var(--gold-500);
   transform: scaleX(0); transform-origin: left; pointer-events: none;
 }
 html:not(.js-motion) .scroll-progress { display: none; }
 
-/* --- Curtain page transition (navy + gold rule) --- */
+/* --- Curtain page transition (navy + neutral rule) --- */
 .page-curtain {
   position: fixed; inset: 0; z-index: 190;
   background: var(--navy-950, #0a1c33);
@@ -24,7 +24,7 @@ html:not(.js-motion) .scroll-progress { display: none; }
 }
 .page-curtain::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
-  background: var(--gold-500, #C05621);
+  background: rgba(255,255,255,.45);
 }
 html:not(.js-motion) .page-curtain { display: none; }
 
@@ -56,26 +56,14 @@ html.js-motion [data-wordlit] .mw { opacity: .16; }
 
 /* --- Image wipe reveals (reference pattern: clip-path + 90ms stagger) ---
    The clip starts as a 1px sliver; the observer adds .in as the image
-   enters. Inside a pinned gallery the clip is killed so items can
-   never hide while the strip scrolls. */
+   enters. */
 html.js-motion .wipe {
   clip-path: inset(0 0 calc(100% - 1px) 0 round var(--radius, 12px));
   transition: clip-path 1.35s cubic-bezier(.77, 0, .18, 1) var(--stagger, 0ms);
   will-change: clip-path;
 }
 html.js-motion .wipe.in { clip-path: inset(0 0 0 0 round var(--radius, 12px)); }
-html.js-motion .hscroll-on .g-item.wipe { clip-path: none; transition: none; }
 html.js-motion .plx-img { will-change: transform; }
-
-/* --- Gallery pinned-strip progress + counter --- */
-html.js-motion .gal-meta {
-  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
-  display: none; align-items: center; gap: 14px; z-index: 5; pointer-events: none;
-}
-html.js-motion .hscroll-on .gal-meta { display: flex; }
-.gal-count { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.gal-bar { width: 140px; height: 2px; background: rgba(128, 140, 160, .35); border-radius: 2px; overflow: hidden; }
-.gal-bar i { display: block; height: 100%; width: 0; background: var(--gold-500, #C05621); }
 
 /* --- Text-roll buttons (label rolls up on hover) --- */
 html.js-motion .btn-roll { overflow: hidden; }
@@ -95,7 +83,7 @@ html.js-motion .spot::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit;
   pointer-events: none; opacity: 0; transition: opacity .35s ease;
   background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in srgb, var(--gold-500, #C05621) 13%, transparent), transparent 65%);
+    color-mix(in srgb, #ffffff 22%, transparent), transparent 65%);
 }
 html.js-motion .spot:hover::after { opacity: 1; }
 
@@ -103,15 +91,6 @@ html.js-motion .spot:hover::after { opacity: 1; }
    while counting (animation-vocabulary: tabular numbers for tickers).
    Static rule, not motion-gated — the count-up runs in all modes. --- */
 .stat-band-num { font-variant-numeric: tabular-nums; }
-
-/* --- Gallery pinned horizontal scroll (desktop only) --- */
-@media (min-width: 1024px) {
-  html.js-motion .hscroll-on { overflow: hidden; position: relative; }
-  html.js-motion .hscroll-on .gallery-grid {
-    display: flex; flex-wrap: nowrap; gap: 16px; width: max-content;
-  }
-  html.js-motion .hscroll-on .g-item { flex: 0 0 400px; width: 400px; }
-}
 
 /* --- Reduced motion: belt & braces (JS already gates everything) --- */
 @media (prefers-reduced-motion: reduce) {

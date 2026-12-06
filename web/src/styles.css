@@ -1,15 +1,19 @@
 /* The Brighton College of Razzar Swabi — design system.
-   Deep navy + red-orange, modern & friendly, human-crafted. */
+   Deep navy + neutral accents (orange only in the header brand lockup), modern & friendly, human-crafted. */
 
 :root {
   --navy-950: #0a1c33;
   --navy-900: #0f2745;
   --navy-800: #14335a;
   --navy-700: #1b4172;
-  --gold-500: #C05621;
-  --gold-400: #DD6B20;
-  --gold-100: #FDEBDD;
-  --gold-deep: #7B341E;
+  /* Brand lockup ONLY: the slogan orange. Nothing else uses orange. */
+  --brand-orange: #C05621;
+  --gold-500: var(--navy-900);
+  --gold-400: var(--navy-700);
+  --gold-100: #eef2f7;
+  --gold-deep: var(--navy-900);
+  --gold-700: var(--navy-900);
+  --gold-200: #dbe4ef;
   --ink: #1e2a3a;
   --prose: #33415a;
   --muted: #5b6b80;
@@ -39,8 +43,12 @@
 
 /* ---------- Dark mode: deep-navy "night" theme, designed not inverted ---------- */
 [data-theme="dark"] {
-  --gold-100: #2E1A0C;
-  --gold-deep: #DD6B20;
+  --gold-500: #eef3fa;
+  --gold-400: #eef3fa;
+  --gold-100: #1b3a5f;
+  --gold-deep: #eef3fa;
+  --gold-700: #eef3fa;
+  --gold-200: #2a4a6b;
   --ink: #e9eff8;
   --prose: #c3d0e4;
   --muted: #9db1cb;
@@ -82,8 +90,8 @@ body {
 }
 h1, h2, h3, h4 { font-family: var(--font-display); color: var(--heading); line-height: 1.25; margin: 0 0 0.6em; }
 a { color: var(--link); }
-/* iOS/macOS: visible keyboard focus + soft gold tap flash (no layout change) */
-a, button { -webkit-tap-highlight-color: rgba(192,86,33,.25); }
+/* iOS/macOS: visible keyboard focus + soft tap flash (no layout change) */
+a, button { -webkit-tap-highlight-color: rgba(15,39,69,.18); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 2px; border-radius: 6px; }
 img { max-width: 100%; }
 
@@ -93,7 +101,7 @@ img { max-width: 100%; }
 
 .eyebrow {
   display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--gold-500); margin-bottom: 10px;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
 }
 .lead { font-size: 18px; color: var(--muted); max-width: 680px; }
 
@@ -105,8 +113,15 @@ img { max-width: 100%; }
   font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer;
   border: 2px solid transparent; transition: background-color .15s ease, color .15s ease, border-color .15s ease;
 }
-.btn-gold { background: var(--gold-500); color: #231a02; }
-.btn-gold:hover { background: #9C4218; }
+.btn-gold { background: var(--navy-900); color: #fff; }
+.btn-gold:hover { background: var(--navy-700); }
+[data-theme="dark"] .btn-gold { background: #fff; color: var(--navy-950); }
+[data-theme="dark"] .btn-gold:hover { background: #dbe4ef; }
+/* Header CTA is an <a> inside .nav: .nav a (0,1,1) beats .btn-gold (0,1,0),
+   so the nav button needs its own rule or its text stays --ink (unreadable
+   on the navy button in light mode). */
+.nav a.btn-gold { color: #fff; }
+[data-theme="dark"] .nav a.btn-gold { color: var(--navy-950); }
 .btn-navy { background: var(--navy-900); color: #fff; }
 .btn-navy:hover { background: var(--navy-700); }
 .btn-outline { border-color: var(--heading); color: var(--heading); background: transparent; }
@@ -132,14 +147,14 @@ img { max-width: 100%; }
   width: 44px; height: 44px; border-radius: 12px; flex: none;
   background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
   display: flex; align-items: center; justify-content: center;
-  color: var(--gold-400); font-family: var(--font-display); font-weight: 800; font-size: 20px;
+  color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 20px;
 }
 /* Header brand: logo emblem + slogan + Urdu motto underneath.
    No college name text in the header (owner's order, 4 Dec 2026) —
    the old pic-style wordmark lockup (THE badge + big Brighton +
    COLLEGE + Razzar Swabi) was removed with the name. */
 .brand-text { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.15; min-width: 0; }
-.brand-tagline { font-size: 10.5px; font-weight: 600; color: var(--gold-500); letter-spacing: 1px;
+.brand-tagline { font-size: 10.5px; font-weight: 600; color: var(--brand-orange); letter-spacing: 1px;
   text-transform: uppercase; margin-top: 0; white-space: nowrap; }
 .brand-motto { font-family: var(--font-urdu), var(--font-body); font-size: 14px; line-height: 1.9;
   color: #a31621; text-align: center; margin-top: -2px; }
@@ -166,21 +181,21 @@ img { max-width: 100%; }
 /* ---------- Hero ---------- */
 .hero {
   background:
-    radial-gradient(1100px 420px at 85% -60px, rgba(192,86,33,.22), transparent 60%),
+    radial-gradient(1100px 420px at 85% -60px, rgba(255,255,255,.08), transparent 60%),
     linear-gradient(160deg, var(--navy-950) 0%, var(--navy-800) 70%, var(--navy-700) 100%);
   color: #fff; padding: 88px 0 96px; position: relative; overflow: hidden;
 }
 .hero h1 { color: #fff; font-size: clamp(34px, 5.4vw, 58px); margin-bottom: 14px; }
-.hero h1 .gold { color: var(--gold-400); }
+.hero h1 .gold { color: #fff; }
 .hero p { color: #c8d4e6; font-size: 18px; max-width: 620px; margin: 0 0 28px; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero-badges { display: flex; gap: 26px; margin-top: 44px; flex-wrap: wrap; }
 .hero-badge { display: flex; align-items: center; gap: 10px; color: #dbe4f2; font-size: 14.5px; }
-.hero-badge .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold-400); flex: none; }
+.hero-badge .dot { width: 10px; height: 10px; border-radius: 50%; background: #fff; flex: none; }
 
 /* ---------- Notice ticker ---------- */
 .ticker {
-  background: var(--gold-500); color: #231a02; overflow: hidden; white-space: nowrap;
+  background: var(--navy-950); color: #fff; overflow: hidden; white-space: nowrap;
   font-weight: 600; font-size: 14px; padding: 10px 0;
   animation: ticker-in .55s ease both;
 }
@@ -203,7 +218,7 @@ img { max-width: 100%; }
   padding: 26px; transition: border-color .15s ease;
   overflow-wrap: break-word;
 }
-/* Gold-tinted highlight card (e.g. "continue learning") — theme-aware */
+/* Neutral highlight card (e.g. "continue learning") — theme-aware */
 .card-gold {
   margin-bottom: 26px; border-color: var(--gold-400) !important;
   background: linear-gradient(120deg, var(--gold-100), var(--card));
@@ -227,7 +242,7 @@ img { max-width: 100%; }
 /* ---------- Page hero (inner pages) ----------
    Flat navy, editorial: hairline gold rule, no gradient wash. */
 .page-hero { background: var(--navy-950); color: #fff; padding: 56px 0 52px;
-  border-bottom: 3px solid var(--gold-500); }
+  border-bottom: 3px solid rgba(255,255,255,.25); }
 .page-hero h1 { color: #fff; font-size: clamp(28px, 4vw, 42px); margin-bottom: 8px;
   letter-spacing: -0.01em; }
 .page-hero p { color: #c8d4e6; margin: 0; max-width: 640px; }
@@ -246,7 +261,7 @@ img { max-width: 100%; }
   background: var(--card); color: var(--ink);
 }
 .field input:focus, .field select:focus, .field textarea:focus {
-  outline: none; border-color: var(--gold-500); box-shadow: 0 0 0 3px rgba(192,86,33,.18);
+  outline: none; border-color: var(--gold-500); box-shadow: 0 0 0 3px rgba(100,120,150,.25);
 }
 .form-note { font-size: 13px; color: var(--muted); }
 
@@ -290,7 +305,7 @@ a.list-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
   display: flex; align-items: center; gap: 10px; padding: 12px 16px;
   background: var(--navy-950); color: #fff; font-size: 14px; font-weight: 600;
 }
-.video-frame .vf-head .play { color: var(--gold-400); font-size: 18px; }
+.video-frame .vf-head .play { color: #fff; font-size: 18px; }
 .video-frame iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #000; }
 .video-frame video { display: block; width: 100%; aspect-ratio: 16/9; border: 0; background: #000; }
 /* PDF / Word preview — tall portrait frame so pages read on a phone
@@ -343,15 +358,15 @@ a.list-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--navy-950); color: #b9c6da; padding: 56px 0 0; margin-top: 40px;
-  border-top: 3px solid var(--gold-500); }
+  border-top: 3px solid rgba(255,255,255,.25); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 40px; }
 .footer-links li { overflow-wrap: anywhere; }
 .site-footer h4 { color: #fff; font-size: 16px; margin-bottom: 14px; font-family: var(--font-body); font-weight: 700; }
 .site-footer a { color: #b9c6da; text-decoration: none; font-size: 14.5px; }
-.site-footer a:hover { color: var(--gold-400); }
+.site-footer a:hover { color: #fff; }
 .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
 .footer-brand { font-family: var(--font-brand); color: #fff; font-size: 22px; font-weight: 800; margin-bottom: 8px; }
-.footer-brand span { color: var(--gold-400); }
+.footer-brand span { color: #fff; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding: 18px 0 max(18px, env(safe-area-inset-bottom)); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
 /* ---------- WhatsApp: footer only, low prominence (owner's order).
@@ -365,7 +380,7 @@ a.list-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
 .prose { max-width: 760px; }
 .prose p { margin: 0 0 16px; color: var(--prose); }
-/* Editorial pull-quote: plain text on white with a red-orange rule —
+/* Editorial pull-quote: plain text on white with a neutral rule —
    no tinted box (the tinted box is AI slop). */
 .quote-box {
   border-inline-start: 3px solid var(--gold-500);
@@ -436,14 +451,14 @@ html[dir="rtl"] .quote-box { padding: 4px 22px 4px 0; }
 .avatar-circle {
   width: 72px; height: 72px; border-radius: 50%;
   background: var(--navy-900);
-  color: #DD6B20; font-weight: 800; font-size: 30px;
+  color: #fff; font-weight: 800; font-size: 30px;
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 12px; font-family: var(--font-display);
 }
 .avatar-photo {
   width: 72px; height: 72px; border-radius: 50%;
   object-fit: cover; object-position: top center;
-  border: 2px solid #DD6B20; margin-bottom: 12px;
+  border: 2px solid var(--heading); margin-bottom: 12px;
   background: var(--navy-100);
 }
 /* House badges */
@@ -524,7 +539,7 @@ body[data-college]:not([data-college="brighton"]) {
   background: linear-gradient(135deg, #0e2240 0%, #1a3a66 100%);
   color: #f3e9cf;
 }
-.thumb-fallback .tf-icon { color: var(--gold-400, #DD6B20); opacity: .9; display: flex; }
+.thumb-fallback .tf-icon { color: #fff; opacity: .9; display: flex; }
 .thumb-fallback .tf-title {
   font-family: var(--font-body); font-weight: 600; font-size: 17px; line-height: 1.35;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;

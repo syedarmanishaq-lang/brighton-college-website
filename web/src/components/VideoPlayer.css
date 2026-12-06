@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE BRIGHTON COLLEGE — VideoPlayer styles.
-   Deep navy #0A1B33 + red-orange #C05621, dark player chrome, human-crafted.
+   Deep navy #0A1B33, neutral white accents, dark player chrome, human-crafted.
    Uses CSS logical properties so RTL (Urdu) pages flow correctly —
    EXCEPT the timeline, which is intentionally pinned to LTR (dir="ltr"
    is set on .bcp-seekrow in the component).
@@ -10,8 +10,8 @@
   --bcp-navy: #0a1b33;
   --bcp-navy-deep: #060f1f;
   --bcp-navy-soft: #12294a;
-  --bcp-gold: #C05621;
-  --bcp-gold-bright: #DD6B20;
+  --bcp-gold: #e8eef5;
+  --bcp-gold-bright: #ffffff;
   --bcp-ink: #eef2f9;
   --bcp-muted: #9fb0c7;
   --bcp-track: rgba(255, 255, 255, 0.22);
@@ -390,7 +390,7 @@
   cursor: pointer;
 }
 .bcp-menu-item:hover { background: rgba(255, 255, 255, 0.08); }
-.bcp-menu-item.bcp-active { color: var(--bcp-gold-bright); background: rgba(192, 86, 33, 0.12); }
+.bcp-menu-item.bcp-active { color: var(--bcp-gold-bright); background: rgba(255, 255, 255, 0.10); }
 
 /* shortcut help */
 .bcp-help {

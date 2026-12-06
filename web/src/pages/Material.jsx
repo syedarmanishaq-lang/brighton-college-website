@@ -182,7 +182,7 @@ export default function Material() {
           </div>
           <CuratedList items={curated} />
 
-          <div className="card" style={{ marginTop: 8, background: 'var(--navy-950)', border: 'none', borderTop: '3px solid var(--gold-500)' }}>
+          <div className="card" style={{ marginTop: 8, background: 'var(--navy-950)', border: 'none', borderTop: '3px solid var(--line)' }}>
             <span className="tag">Video Courses</span>
             <h3 style={{ color: '#fff', marginTop: 8 }}>Full Video Course Library</h3>
             <p style={{ color: '#c8d4e6' }}>

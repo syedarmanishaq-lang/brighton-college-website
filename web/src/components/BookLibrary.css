@@ -31,7 +31,7 @@
 .lib-search input:focus {
   outline: none;
   border-color: var(--gold-500);
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+  box-shadow: 0 0 0 3px rgba(100,120,150,.25);
 }
 
 /* Filter groups */
@@ -120,8 +120,8 @@
   position: absolute;
   top: 12px;
   inset-inline-end: 12px;
-  background: var(--gold-500);
-  color: #231a02;
+  background: var(--navy-900);
+  color: #fff;
   font-size: 12px;
   font-weight: 800;
   padding: 4px 10px;
@@ -285,3 +285,5 @@
 }
 .hub-card:hover { transform: translateY(-3px); }
 .hub-card .btn { margin-top: auto; align-self: flex-start; }
+
+[data-theme="dark"] .book-class-tag { background: #fff; color: var(--navy-950); }

@@ -34,7 +34,7 @@ export default function Programs() {
             ))}
           </div>
 
-          <div className="card" style={{ marginTop: 30, background: 'var(--navy-950)', border: 'none', borderTop: '3px solid var(--gold-500)' }}>
+          <div className="card" style={{ marginTop: 30, background: 'var(--navy-950)', border: 'none', borderTop: '3px solid var(--line)' }}>
             <h3 style={{ color: '#fff' }}>Not sure which program fits you?</h3>
             <p style={{ color: '#c8d4e6' }}>
               Visit the college office at Kalu Khan, Swabi, Razzar — our counsellors will guide

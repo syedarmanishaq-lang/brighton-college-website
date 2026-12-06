@@ -97,7 +97,7 @@ export default function StoryPage() {
                       <div className="news-card-body">
                         <h3>{rl.title}</h3>
                         <p className="muted sm">{rl.excerpt}</p>
-                        <span className="sm" style={{ color: 'var(--gold)', fontWeight: 700 }}>
+                        <span className="sm" style={{ color: 'var(--heading)', fontWeight: 700 }}>
                           {t.common.readMore} →
                         </span>
                       </div>

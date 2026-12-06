@@ -240,7 +240,7 @@ export default function Gallery() {
         </div>
       </section>
 
-      <section className="section" data-hscroll>
+      <section className="section">
         <div className="container">
           <h2 style={{ marginBottom: 6 }}>{t.pages.gallery.allPhotos}</h2>
           <p className="muted" style={{ marginBottom: 22 }}>
