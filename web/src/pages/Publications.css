@@ -16,7 +16,7 @@
 .pub-cover-fallback span { font-size: 72px; }
 .pub-card-body { padding: 18px 20px 20px; }
 .pub-card-body h3 { margin: 0 0 6px; font-size: 19px; }
-.pub-meta { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--navy-900); }
+.pub-meta { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--heading); }
 .pub-desc { margin: 0 0 14px; color: var(--muted); line-height: 1.6; }
 .pub-btn { display: inline-block; text-decoration: none; }
 
@@ -29,7 +29,7 @@
 /* Year-wise listing — one year heading, then that year's issues. */
 .pub-year { margin-top: 26px; }
 .pub-year:first-of-type { margin-top: 22px; }
-.pub-year-head { margin: 0 0 4px; font-size: 22px; color: var(--navy-900); }
+.pub-year-head { margin: 0 0 4px; font-size: 22px; color: var(--heading); }
 .pub-year .pub-grid { margin-top: 14px; }
 
 @keyframes pubFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }

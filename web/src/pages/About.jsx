@@ -105,7 +105,7 @@ export default function About() {
                 The Brighton College of Razzar Swabi stands as a place where change can be felt by the
                 community, where every student is nurtured as a torchbearer for a better tomorrow."
               </div>
-              <p style={{ fontWeight: 700, color: 'var(--navy-900)', margin: '14px 0 2px' }}>{site.principalName}</p>
+              <p style={{ fontWeight: 700, color: 'var(--heading)', margin: '14px 0 2px' }}>{site.principalName}</p>
               <p className="form-note">{site.principalTitle} — Principal</p>
             </div>
             <div>
@@ -116,7 +116,7 @@ export default function About() {
                 students to achieve their full potential. We're dedicated to shaping future
                 leaders, entrepreneurs, and citizens who will make a positive impact."
               </div>
-              <p style={{ fontWeight: 700, color: 'var(--navy-900)', margin: '14px 0 2px' }}>{site.coordinatorName}</p>
+              <p style={{ fontWeight: 700, color: 'var(--heading)', margin: '14px 0 2px' }}>{site.coordinatorName}</p>
               <p className="form-note">{site.coordinatorTitle} — Academic Coordinator</p>
             </div>
           </div>
@@ -159,7 +159,7 @@ export default function About() {
                 {h.logo && <img src={h.logo} alt={`${h.name} badge`} style={{ width: 160, height: 160, objectFit: 'cover', borderRadius: 12, marginBottom: 12 }} />}
                 <span className="house-badge" style={{ background: HOUSE_COLORS[h.name] }}>{h.color}</span>
                 <h3>{h.name}</h3>
-                <p style={{ fontWeight: 600, color: 'var(--navy-800)' }}>{h.motto}</p>
+                <p style={{ fontWeight: 600, color: 'var(--heading)' }}>{h.motto}</p>
                 {h.desc
                   ? <p style={{ margin: 0 }}>{h.desc}</p>
                   : <p className="form-note" style={{ margin: 0 }}>{h.namedAfter}</p>}

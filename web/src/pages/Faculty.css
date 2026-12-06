@@ -15,8 +15,8 @@
 .fac-photo-fallback { display: flex; align-items: center; justify-content: center; background: var(--navy-900); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 84px; }
 .fac-card-body { padding: 18px 20px 20px; }
 .fac-card-body h3 { margin: 0 0 6px; font-size: 19px; }
-.fac-subject { margin: 8px 0 0; font-weight: 600; color: var(--navy-900); }
-.fac-more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--navy-900); text-decoration: underline; text-underline-offset: 3px; }
+.fac-subject { margin: 8px 0 0; font-weight: 600; color: var(--heading); }
+.fac-more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--heading); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Featured principal — wide card, photo left, details right. */
 .fac-featured { padding: 0; overflow: hidden; margin-bottom: 8px; }
