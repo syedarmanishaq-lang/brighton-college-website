@@ -72,7 +72,9 @@ const FB_MEDIA = [
 
 /* HD Gallery — all photos from the college official Facebook page.
    Old blurry prospectus crops REMOVED (see hidden_files/gallery-blurry-removed.md). */
-const DEFAULT_GALLERY = [
+/* The 5 HD gallery photos (R2). Exported for the homepage gallery strip,
+   which shows these same photos — one source of truth, no second copy. */
+export const DEFAULT_GALLERY = [
   { id: 'hd-campus', image_url: R2_PHOTO('campus').thumb, full: R2_PHOTO('campus').full, caption: 'Campus' },
   { id: 'hd-principal', image_url: R2_PHOTO('principal').thumb, full: R2_PHOTO('principal').full, caption: 'Principal — Mr. Fayoun Khan' },
   { id: 'hd-teacher-1', image_url: R2_PHOTO('teacher-1').thumb, full: R2_PHOTO('teacher-1').full, caption: 'Welcome Party 2026' },

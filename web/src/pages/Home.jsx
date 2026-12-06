@@ -2,7 +2,9 @@
    Proof-headline hero + animated stats band + programs + principal +
    editorial newsroom + events + admissions CTA. */
 import React, { useEffect, useRef, useState } from 'react';
-import { fetchTickerNotices, fetchNews, backendReady } from '../lib/supabase.js';
+import { fetchTickerNotices, fetchNews, fetchToppers, backendReady } from '../lib/supabase.js';
+import { DEFAULT_GALLERY } from './Gallery.jsx';
+import './HomeShowcase.css';
 import { PROGRAMS } from '../data/college.js';
 import { useCollege, useSite } from '../college/CollegeContext.jsx';
 import { LLink, useLang } from '../i18n/LangContext.jsx';
@@ -102,6 +104,67 @@ function fmtDate(iso) {
   catch { return ''; }
 }
 
+/* Toppers showcase data — the SAME Supabase `toppers` table the Toppers
+   page reads (fetchToppers), cached 5 minutes like News. No second copy
+   of the facts: names, marks and achievements all come from the rows. */
+function useToppers() {
+  const key = 'toppers:home';
+  const [rows, setRows] = useState(() => cacheFresh(key, NEWS_TTL_MS) || null);
+  useEffect(() => {
+    if (!backendReady()) { setRows([]); return; }
+    const cached = cacheFresh(key, NEWS_TTL_MS);
+    if (cached) { setRows(cached); return; } // fresh cache: no re-fetch
+    let alive = true;
+    fetchToppers()
+      .then((r) => { if (!alive) return; const list = r || []; setRows(list); cacheSet(key, list); })
+      .catch(() => { if (alive) setRows([]); });
+    return () => { alive = false; };
+  }, []);
+  return rows;
+}
+
+/* Showcase card media: the topper's own photo (same photo_url the
+   Toppers page uses); a play badge when the row has a video, which
+   plays on the Toppers page the card links to. No photo → initials. */
+function TopperShowMedia({ t }) {
+  if (t.photo_url) {
+    return (
+      <span className="topper-show-media">
+        <img src={t.photo_url} alt={t.name} loading="lazy" decoding="async" />
+        {t.video_url && <span className="topper-show-play" aria-hidden="true">▶</span>}
+      </span>
+    );
+  }
+  const ini = String(t.name || '').split(/\s+/).filter(Boolean).slice(0, 2)
+    .map((w) => w[0].toUpperCase()).join('') || '🏆';
+  return (
+    <span className="topper-show-media">
+      <span className="topper-show-fallback" aria-hidden="true">{ini}</span>
+    </span>
+  );
+}
+
+/* Score chips — the same field logic as the Toppers page: marks +
+   label, secondary_text (number + label, or a plain subject), and
+   position. A row with no year shows no year — never guessed. */
+function TopperShowScores({ t }) {
+  const m = String(t.secondary_text || '').match(/(\d[\d,]*)/);
+  const secNum = m ? parseInt(m[1].replace(/,/g, ''), 10) : null;
+  const secLabel = t.secondary_text ? t.secondary_text.replace(/[\d,]+$/, '').trim() : '';
+  const chips = [];
+  if (t.marks) chips.push({ v: t.marks, l: t.marks_label || 'Score' });
+  if (t.secondary_text) chips.push({ v: secNum !== null ? secNum : t.secondary_text, l: secNum !== null ? (secLabel || 'Marks') : 'Subject' });
+  if (t.position) chips.push({ v: t.position, l: 'Position' });
+  if (!chips.length) return null;
+  return (
+    <div className="topper-show-scores">
+      {chips.map((c, i) => (
+        <div className="ts-chip" key={i}><b>{c.v}</b><span>{c.l}</span></div>
+      ))}
+    </div>
+  );
+}
+
 function NewsCard({ n, featured }) {
   const { t } = useLang();
   const img = n.image_url || n.cover_url;
@@ -152,6 +215,8 @@ export default function Home() {
   const site = useSite();
   const tickerItems = useTicker();
   const { items: news, loading: newsLoading } = useNews(4);
+  const toppers = useToppers();
+  const showToppers = (toppers || []).slice(0, 2);
   /* Honest admissions state: live pinned notices win; otherwise the
      fallback reflects the admin's admissions_open switch (default CLOSED). */
   const admissionsOpen = useAdmissionsOpen();
@@ -270,6 +335,34 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ---------- Toppers showcase — same rows as the Toppers page ---------- */}
+      {showToppers.length > 0 && (
+        <section className="section" data-reveal>
+          <div className="container">
+            <div className="sec-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', flexWrap: 'wrap', gap: 16 }}>
+              <div>
+                <span className="eyebrow">{lang === 'ur' ? 'ہال آف فیم' : 'Hall of Fame'}</span>
+                <h2>{t.pages.toppers.title}</h2>
+                <p className="lead">{t.pages.toppers.subtitle}</p>
+              </div>
+              <LLink className="btn btn-outline" to="/toppers">{lang === 'ur' ? 'تمام ٹاپرز دیکھیں' : 'View all toppers'}</LLink>
+            </div>
+            <div className="topper-show-grid" data-reveal-stagger>
+              {showToppers.map((tp) => (
+                <LLink className="card topper-show-card" to="/toppers" key={tp.id}>
+                  <TopperShowMedia t={tp} />
+                  <div className="topper-show-body">
+                    <span className="topper-show-badge">{tp.achievement || tp.category}</span>
+                    <h3>{tp.name}</h3>
+                    <TopperShowScores t={tp} />
+                  </div>
+                </LLink>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ---------- Newsroom (R9) ---------- */}
       <section className="section" data-reveal>
         <div className="container">
@@ -334,6 +427,28 @@ export default function Home() {
               <h3>{lang === 'ur' ? 'گیلری' : 'Gallery'}</h3>
               <p>{lang === 'ur' ? 'کالج کی تصاویر اور ویڈیوز۔' : 'Photos & videos from college life.'}</p>
             </LLink>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Gallery strip — the same 5 R2 photos as the Gallery page ---------- */}
+      <section className="section" data-reveal>
+        <div className="container">
+          <div className="sec-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', flexWrap: 'wrap', gap: 16 }}>
+            <div>
+              <span className="eyebrow">{lang === 'ur' ? 'کیمپس کی جھلکیاں' : 'Campus Life'}</span>
+              <h2>{t.pages.gallery.title}</h2>
+              <p className="lead">{lang === 'ur' ? 'کالج کی زندگی کی جھلکیاں — کیمپس کی تصاویر۔' : 'Moments from college life — campus photos.'}</p>
+            </div>
+            <LLink className="btn btn-outline" to="/gallery">{lang === 'ur' ? 'گیلری دیکھیں' : 'View gallery'}</LLink>
+          </div>
+          <div className="home-strip" data-reveal-stagger>
+            {DEFAULT_GALLERY.map((g) => (
+              <LLink className="home-strip-item" to="/gallery" key={g.id}>
+                <img src={g.image_url} alt={g.caption} loading="lazy" decoding="async" />
+                <div className="home-strip-cap">{g.caption}</div>
+              </LLink>
+            ))}
           </div>
         </div>
       </section>
