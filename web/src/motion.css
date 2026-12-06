@@ -44,7 +44,7 @@ html.js-motion .hero-v2::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, rgba(10, 28, 51, .80), rgba(10, 28, 51, .74) 55%, rgba(10, 28, 51, .84));
 }
-@keyframes kb-zoom { from { transform: scale(1); } to { transform: scale(1.12); } }
+@keyframes kb-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
 
 /* --- Word spans (hero title words, scroll-lit quote words) --- */
 html.js-motion .hero-v2-title .hw { display: inline-block; will-change: transform, opacity; }

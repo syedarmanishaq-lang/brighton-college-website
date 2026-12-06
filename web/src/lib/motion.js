@@ -111,11 +111,11 @@ function setupHero() {
   const proof = hero.querySelector('.hero-v2-proof');
   const actions = hero.querySelectorAll('.hero-v2-actions .btn');
   const facts = hero.querySelectorAll('.hero-v2-fact');
-  if (eyebrow) heroTl.from(eyebrow, { y: 14, autoAlpha: 0, duration: 0.6 }, 0.05);
-  if (words.length) heroTl.from(words, { y: 26, autoAlpha: 0, duration: 0.7, stagger: 0.05 }, 0.12);
-  if (proof) heroTl.from(proof, { y: 16, autoAlpha: 0, duration: 0.6 }, 0.35);
-  if (actions.length) heroTl.from(actions, { y: 16, autoAlpha: 0, duration: 0.5, stagger: 0.08 }, 0.45);
-  if (facts.length) heroTl.from(facts, { y: 12, autoAlpha: 0, duration: 0.5, stagger: 0.07 }, 0.55);
+  if (eyebrow) heroTl.from(eyebrow, { y: 10, autoAlpha: 0, duration: 0.9 }, 0.05);
+  if (words.length) heroTl.from(words, { y: 14, autoAlpha: 0, duration: 0.9, stagger: 0.04 }, 0.12);
+  if (proof) heroTl.from(proof, { y: 12, autoAlpha: 0, duration: 0.9 }, 0.35);
+  if (actions.length) heroTl.from(actions, { y: 12, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.45);
+  if (facts.length) heroTl.from(facts, { y: 10, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.55);
 }
 
 /* ---------- Scroll reveals ---------- */
@@ -123,7 +123,7 @@ function setupReveals(main) {
   main.querySelectorAll('[data-reveal]:not([data-rv-done])').forEach((el) => {
     el.setAttribute('data-rv-done', '');
     gsap.from(el, {
-      y: 26, autoAlpha: 0, duration: 0.9, ease: 'power3.out',
+      y: 14, autoAlpha: 0, duration: 1.0, ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 88%', once: true },
     });
   });
@@ -133,7 +133,7 @@ function setupReveals(main) {
     if (!kids.length) return; // empty for now (async) — retry on the next scan
     group.setAttribute('data-rv-done', '');
     gsap.from(kids, {
-      y: 24, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.08,
+      y: 14, autoAlpha: 0, duration: 0.9, ease: 'power3.out', stagger: 0.06,
       scrollTrigger: { trigger: group, start: 'top 88%', once: true },
     });
   });
@@ -199,7 +199,7 @@ function onMagMove(e) {
 function onMagLeave(e) {
   const btn = e.currentTarget;
   magState.delete(btn); // quickTo rebuilt on next enter; elastic return runs instead
-  gsap.to(btn, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)', overwrite: 'auto' });
+  gsap.to(btn, { x: 0, y: 0, duration: 0.9, ease: 'power3.out', overwrite: 'auto' });
   gsap.to(btn, { scale: 1, duration: 0.3, ease: 'power3.out', overwrite: 'auto' });
 }
 function onMagDown(e) {

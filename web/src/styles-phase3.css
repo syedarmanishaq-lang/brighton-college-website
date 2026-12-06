@@ -2,7 +2,7 @@
 /* ============================================================
    PHASE 3 REDESIGN — world-class college standard (R1–R10)
    Palette: navy #0A1B33 + red-orange #C05621, single accent discipline.
-   Typography: Fraunces (display serif) / Inter (body) /
+   Typography: Inter for all text (plain sans, no serif) /
    Noto Nastaliq Urdu (Urdu). Logical properties for RTL.
    ============================================================ */
 
@@ -11,7 +11,7 @@
   --gold: #C05621;
   --gold-soft: #FDEBDD;
   --cream: #F7F5F0;
-  --font-display: 'Fraunces', 'Playfair Display', Georgia, serif;
+  --font-display: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
 }
 
@@ -69,7 +69,7 @@ html[dir="rtl"] .flip-rtl { display: inline-block; transform: scaleX(-1); }
    Campus photo as a full-bleed background (Principal's order, 3 Dec 2026
    — like other college sites, e.g. King Edward's): the gallery's campus
    aerial from R2, under a dark navy overlay so the white headline stays
-   readable. Fraunces at full voice, single gold rule below. */
+   readable. Plain Inter, single gold rule below. */
 .hero-v2 {
   position: relative;
   display: flex; align-items: center; overflow: hidden;
@@ -99,7 +99,7 @@ html[dir="rtl"] .flip-rtl { display: inline-block; transform: scaleX(-1); }
   color: #fff; margin: 0 0 18px; max-width: 14ch;
   text-wrap: balance;
 }
-.hero-v2-title .it { font-style: italic; font-weight: 500; color: var(--gold-400); }
+.hero-v2-title .it { font-style: normal; font-weight: 700; color: var(--gold-400); }
 .hero-v2-proof {
   font-size: clamp(1rem, 2vw, 1.2rem); color: #a9bcd8; margin: 0 0 30px;
   max-width: 56ch; line-height: 1.7;
@@ -158,7 +158,7 @@ h3 svg, h4 svg, .alert svg { vertical-align: -3px; margin-inline-end: 6px; }
   border-radius: 12px; border: 1px solid var(--line);
 }
 .story-hero figcaption {
-  font-family: var(--font-display); font-style: italic; font-size: 14.5px;
+  font-family: var(--font-display); font-size: 14.5px;
   color: var(--muted); margin-top: 10px; padding-inline-start: 14px;
   border-inline-start: 2px solid var(--gold-500);
 }
@@ -253,7 +253,7 @@ a.stat-band-item:hover .stat-band-num { color: #fff; }
 .principal-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 .principal-quote {
   font-family: var(--font-display); font-size: clamp(1.25rem, 2.6vw, 1.7rem);
-  font-style: italic; color: var(--heading); line-height: 1.5; margin: 0 0 18px;
+  color: var(--heading); line-height: 1.5; margin: 0 0 18px;
   letter-spacing: -0.01em;
 }
 .principal-name { font-weight: 700; color: var(--heading); }
