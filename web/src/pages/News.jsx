@@ -84,7 +84,7 @@ export default function News() {
   return (
     <>
       <Seo page="news" />
-      <section className="page-hero">
+      <section className="page-hero" data-reveal>
         <div className="container">
           <div className="crumbs"><LLink to="/">{t.common.backHome}</LLink> / {t.pages.news.crumbs}</div>
           <h1>{t.pages.news.title}</h1>
@@ -92,7 +92,7 @@ export default function News() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" data-reveal>
         <div className="container">
           <div className="filters" role="tablist" aria-label="Filter by section">
             {secTabs.map((s) => (
@@ -115,7 +115,7 @@ export default function News() {
               <p>The college office will publish news, date sheets and announcements here.</p>
             </div>
           ) : (
-            <div className="news-grid">
+            <div className="news-grid" data-reveal-stagger>
               {cat === 'All' && shown.length > 2 && <NewsCard n={shown[0]} featured />}
               {(cat === 'All' && shown.length > 2 ? shown.slice(1) : shown).map((n) => (
                 <NewsCard key={n.id} n={n} />

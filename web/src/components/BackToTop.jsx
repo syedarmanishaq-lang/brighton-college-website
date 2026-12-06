@@ -16,7 +16,13 @@ export default function BackToTop() {
   return (
     <button
       className={'to-top' + (show ? ' show' : '')}
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => {
+        // With Lenis active, a native smooth scrollTo fights the
+        // smoother — route through Lenis instead (desktop only).
+        const l = window.__lenis;
+        if (l) l.scrollTo(0);
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      }}
       aria-label={lang === 'ur' ? 'اوپر جائیں' : 'Back to top'}
       tabIndex={show ? 0 : -1}
     >↑</button>

@@ -108,7 +108,7 @@ export default function Faculty() {
   return (
     <>
       <Seo page="faculty" />
-      <section className="page-hero">
+      <section className="page-hero" data-reveal>
         <div className="container">
           <div className="crumbs"><LLink to="/">{t.common.backHome}</LLink> / {t.pages.faculty.crumbs}</div>
           <h1>{t.pages.faculty.title}</h1>
@@ -122,7 +122,7 @@ export default function Faculty() {
       {rows === null ? (
         <section className="section"><div className="container"><div className="loading">Loading…</div></div></section>
       ) : rows.length === 0 ? (
-        <section className="section">
+        <section className="section" data-reveal>
           <div className="container" style={{ maxWidth: 720 }}>
             <div className="card fac-empty">
               <div className="fac-empty-mark" aria-hidden>🎓</div>
@@ -133,7 +133,7 @@ export default function Faculty() {
           </div>
         </section>
       ) : (
-        <section className="section">
+        <section className="section" data-reveal>
           <div className="container">
             <span className="eyebrow">Teaching Staff</span>
             <h2>Meet Your Teachers</h2>

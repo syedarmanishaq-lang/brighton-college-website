@@ -29,7 +29,7 @@ export default function About() {
   return (
     <>
       <Seo page="about" />
-      <section className="page-hero">
+      <section className="page-hero" data-reveal>
         <div className="container">
           <div className="crumbs"><LLink to="/">{t.common.backHome}</LLink> / {t.pages.about.crumbs}</div>
           <h1>{t.pages.about.title}</h1>
@@ -37,7 +37,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" data-reveal>
         <div className="container">
           <span className="eyebrow">About Us</span>
           <h2>A Place Where Learning Inspires Action</h2>
@@ -59,7 +59,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="grid grid-3" style={{ marginTop: 30 }}>
+          <div className="grid grid-3" data-reveal-stagger style={{ marginTop: 30 }}>
             <div className="card">
               <span className="eyebrow">Our Founding</span>
               <p style={{ marginBottom: 0 }}>
@@ -92,7 +92,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section-soft">
+      <section className="section section-soft" data-reveal>
         <div className="container">
           <div className="two-col">
             <div>
@@ -123,11 +123,11 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" data-reveal>
         <div className="container">
           <span className="eyebrow">Why Should You Be at the Brighton?</span>
           <h2>Because You Deserve More Than Marks</h2>
-          <div className="grid grid-3" style={{ marginTop: 26 }}>
+          <div className="grid grid-3" data-reveal-stagger style={{ marginTop: 26 }}>
             {WHY.map((w) => (
               <div className="card" key={w.t}><h3>{w.t}</h3><p>{w.d}</p></div>
             ))}
@@ -135,12 +135,12 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section-soft">
+      <section className="section section-soft" data-reveal>
         <div className="container">
           <span className="eyebrow">Campus Facilities</span>
           <h2>Everything a Student Needs, Under One Roof</h2>
           <p className="lead">From smart classrooms to the computer lab — the campus is built for learning, in every sense.</p>
-          <div className="grid grid-4" style={{ marginTop: 26 }}>
+          <div className="grid grid-4" data-reveal-stagger style={{ marginTop: 26 }}>
             {FACILITIES.map((f) => (
               <div className="card" key={f.t}><h3 style={{ fontSize: 17 }}>{f.t}</h3><p>{f.d}</p></div>
             ))}
@@ -148,7 +148,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section-soft">
+      <section className="section section-soft" data-reveal>
         <div className="container">
           <span className="eyebrow">House System</span>
           <h2>Four Houses, One Family</h2>

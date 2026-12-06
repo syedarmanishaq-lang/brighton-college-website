@@ -232,7 +232,7 @@ export default function Gallery() {
   return (
     <>
       <Seo page="gallery" />
-      <section className="page-hero">
+      <section className="page-hero" data-reveal>
         <div className="container">
           <div className="crumbs"><LLink to="/">{t.common.backHome}</LLink> / {t.pages.gallery.crumbs}</div>
           <h1>{t.pages.gallery.title}</h1>
@@ -240,7 +240,7 @@ export default function Gallery() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" data-hscroll>
         <div className="container">
           <h2 style={{ marginBottom: 6 }}>{t.pages.gallery.allPhotos}</h2>
           <p className="muted" style={{ marginBottom: 22 }}>

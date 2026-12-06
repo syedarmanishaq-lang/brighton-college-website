@@ -212,7 +212,7 @@ export default function Home() {
       </div>
 
       {/* ---------- Stats band (R3) ---------- */}
-      <section className="stats-band" aria-label="College at a glance">
+      <section className="stats-band" data-reveal aria-label="College at a glance">
         <div className="container stats-band-grid">
           {stats.map((s) => (
             <LLink className="stat-band-item" to={s.to} key={s.label}>
@@ -224,14 +224,14 @@ export default function Home() {
       </section>
 
       {/* ---------- Programs ---------- */}
-      <section className="section">
+      <section className="section" data-reveal>
         <div className="container">
           <div className="sec-head">
             <span className="eyebrow">{t.homePrograms.eyebrow}</span>
             <h2>{t.homePrograms.title}</h2>
             <p className="lead">{t.homePrograms.lead}</p>
           </div>
-          <div className="grid grid-3">
+          <div className="grid grid-3" data-reveal-stagger>
             {PROGRAMS.map((p) => (
               <LLink className="prog-card" to="/programs" key={p.slug}>
                 <div className="prog-card-top">
@@ -250,7 +250,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Principal's welcome (R10) ---------- */}
-      <section className="section section-soft">
+      <section className="section section-soft" data-reveal>
         <div className="container">
           <div className="principal">
             <div className="principal-photo">
@@ -270,7 +270,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Newsroom (R9) ---------- */}
-      <section className="section">
+      <section className="section" data-reveal>
         <div className="container">
           <div className="sec-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', flexWrap: 'wrap', gap: 16 }}>
             <div>
@@ -289,7 +289,7 @@ export default function Home() {
               <p>{t.homeNews.emptyText}</p>
             </div>
           ) : (
-            <div className="news-grid">
+            <div className="news-grid" data-reveal-stagger>
               {newsOnly.slice(0, 1).map((n) => <NewsCard key={n.id} n={n} featured />)}
               {newsOnly.slice(1, 4).map((n) => <NewsCard key={n.id} n={n} />)}
             </div>
@@ -298,7 +298,7 @@ export default function Home() {
       </section>
 
       {/* ---------- Study resources — internal links to hub pages ---------- */}
-      <section className="section section-soft" aria-label="Study resources">
+      <section className="section section-soft" data-reveal aria-label="Study resources">
         <div className="container">
           <div className="sec-head">
             <span className="eyebrow">{lang === 'ur' ? 'مفت تعلیمی وسائل' : 'Free Study Resources'}</span>
@@ -307,7 +307,7 @@ export default function Home() {
               ? 'مفت ویڈیو کورسز، درسی کتب، پاسٹ پیپرز، ہفتہ وار ٹیسٹ کے نتائج اور گیلری — سب ایک جگہ۔'
               : 'Free video courses, textbooks, past papers, weekly test results and the photo gallery — all in one place.'}</p>
           </div>
-          <div className="grid grid-auto">
+          <div className="grid grid-auto" data-reveal-stagger>
             <LLink className="card" to="/courses">
               <div aria-hidden style={{ color: 'var(--gold-400)', marginBottom: 10 }}><IVideo size={30} /></div>
               <h3>{lang === 'ur' ? 'ویڈیو کورسز' : 'Video Courses'}</h3>
@@ -339,13 +339,13 @@ export default function Home() {
 
       {/* ---------- Events (R9) — only when the office publishes events ---------- */}
       {events.length > 0 && (
-        <section className="section section-soft" style={{ paddingTop: 56 }}>
+        <section className="section section-soft" data-reveal style={{ paddingTop: 56 }}>
           <div className="container">
             <div className="sec-head">
               <span className="eyebrow">{t.events.eyebrow}</span>
               <h2>{t.events.title}</h2>
             </div>
-            <div className="grid grid-3">
+            <div className="grid grid-3" data-reveal-stagger>
               {events.map((n) => <EventCard key={n.id} n={n} />)}
             </div>
           </div>
@@ -353,7 +353,7 @@ export default function Home() {
       )}
 
       {/* ---------- Admissions CTA → visit the campus (owner's order) ---------- */}
-      <section className="cta-visit">
+      <section className="cta-visit" data-reveal>
         <div className="container" style={{ textAlign: 'center' }}>
           <span className="eyebrow" style={{ color: '#DD6B20' }}>{t.hero.eyebrow}</span>
           <h2 style={{ color: '#fff' }}>{admissionsOpen ? st.openTitle : st.closedTitle}</h2>

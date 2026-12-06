@@ -9,7 +9,7 @@ export default function Programs() {
   return (
     <>
       <Seo page="programs" extra={programSchemas()} />
-      <section className="page-hero">
+      <section className="page-hero" data-reveal>
         <div className="container">
           <div className="crumbs"><LLink to="/">{t.common.backHome}</LLink> / {t.pages.programs.crumbs}</div>
           <h1>{t.pages.programs.title}</h1>
@@ -17,9 +17,9 @@ export default function Programs() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section" data-reveal>
         <div className="container">
-          <div className="grid grid-2">
+          <div className="grid grid-2" data-reveal-stagger>
             {PROGRAMS.map((p) => (
               <div className="card" key={p.slug}>
                 <span className="tag">{p.classes.join(' • ')}</span>{' '}

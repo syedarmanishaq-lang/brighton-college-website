@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useParams } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import BackToTop from './components/BackToTop.jsx';
+import MotionManager from './components/MotionManager.jsx'; /* motion upgrade (preview) */
 /* Route-level code splitting: only Home ships in the first bundle.
    Every other page loads as its own chunk when the user navigates to
    it. Before this, the first load downloaded ALL 20 pages (~412KB JS,
@@ -95,6 +96,9 @@ function OfflineBar() {
 function SiteChrome() {
   return (
     <>
+      <div className="scroll-progress" aria-hidden="true" />
+      <div className="page-curtain" aria-hidden="true" />
+      <MotionManager />
       <OfflineBar />
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
