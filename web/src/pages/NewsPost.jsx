@@ -7,7 +7,6 @@ import { fetchNews, fetchNewsById, backendReady } from '../lib/supabase.js';
 import { isRealCollegeId } from '../lib/settings.js';
 import Seo from '../seo/Seo.jsx';
 import { ISearch } from '../components/icons.jsx';
-import AdSlot from '../components/AdSlot.jsx';
 
 export default function NewsPost() {
   const { t, lang } = useLang();
@@ -65,7 +64,6 @@ export default function NewsPost() {
                   <img src={post.image_url} alt={post.title}
                     style={{ width: '100%', height: 'auto', objectFit: 'contain', background: 'var(--navy-900)', border: '1px solid var(--line)', borderRadius: 12, marginBottom: 22, display: 'block' }} />
                 )}
-                <AdSlot id="news-article" format="incontent" />
                 {(post.body || '').split('\n').map((para, i) => <p key={i}>{para}</p>)}
                 <div style={{ marginTop: 30 }}><LLink className="btn btn-outline" to="/news">← All News</LLink></div>
                 {more.length > 0 && (

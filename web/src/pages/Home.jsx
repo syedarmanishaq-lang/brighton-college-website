@@ -10,7 +10,6 @@ import Seo from '../seo/Seo.jsx';
 import { personSchemas, eventSchema } from '../seo/schema.js';
 import Countdown from '../components/Countdown.jsx';
 import { IMegaphone, ICheck, IBook, IVideo, IDoc, ICap, IImage } from '../components/icons.jsx';
-import AdSlot from '../components/AdSlot.jsx';
 import { useAdmissionsOpen, isRealCollegeId } from '../lib/settings.js';
 
 /* Animated count-up numeral (R3). Respects prefers-reduced-motion. */
@@ -180,7 +179,6 @@ export default function Home() {
   return (
     <>
       <Seo page="home" extra={seoExtra} />
-      <AdSlot id="home-top" format="leaderboard" />
       {/* ---------- HERO (R2): full-viewport, proof headline ---------- */}
       <section className="hero-v2" aria-label={site.name}>
         <div className="container hero-v2-inner">

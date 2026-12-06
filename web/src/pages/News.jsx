@@ -10,7 +10,6 @@ import { cacheFresh, cacheSet } from '../lib/cache.js';
 import { NEWS_CATEGORIES } from '../data/college.js';
 import Seo from '../seo/Seo.jsx';
 import { IBook } from '../components/icons.jsx';
-import AdSlot from '../components/AdSlot.jsx';
 
 /* Public reads cache: 5 minutes (same pattern as Home). Repeat visits
    render instantly from the last saved list; a fresh fetch runs only
@@ -107,7 +106,6 @@ export default function News() {
                 onClick={() => setCat(c)} aria-pressed={cat === c}>{c}</button>
             ))}
           </div>
-          <AdSlot id="news-list" format="incontent" />
           {loading ? (
             <div className="loading">{t.common.loading}</div>
           ) : shown.length === 0 ? (

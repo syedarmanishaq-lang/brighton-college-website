@@ -2,7 +2,6 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Routes, Route, Navigate, useParams } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
-import AdSlot from './components/AdSlot.jsx';
 import BackToTop from './components/BackToTop.jsx';
 /* Route-level code splitting: only Home ships in the first bundle.
    Every other page loads as its own chunk when the user navigates to
@@ -131,7 +130,6 @@ function SiteChrome() {
         </Routes>
         </Suspense>
       </main>
-      <div className="container"><AdSlot id="above-footer" format="leaderboard" /></div>
       <Footer />
       <BackToTop />
     </>

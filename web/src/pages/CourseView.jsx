@@ -8,8 +8,6 @@ import { LLink, useLang } from '../i18n/LangContext.jsx';
 import { useCollege, useSite } from '../college/CollegeContext.jsx';
 
 import VideoPlayer from '../components/VideoPlayer.jsx';
-import AdSlot from '../components/AdSlot.jsx';
-import MonetagVignette from '../components/MonetagVignette.jsx';
 import { isRealCollegeId } from '../lib/settings.js';
 import { getCourseProgress, markLessonWatched } from '../lib/progress.js';
 import { fetchCourseById, fetchCourses, backendReady } from '../lib/supabase.js';
@@ -189,11 +187,7 @@ export default function CourseView() {
   }
 
   function onPlay(v) {
-    /* Watch ad is the Monetag Vignette on this page (MonetagVignette:
-       ONE ad per video per session — a different lesson shows a NEW
-       ad, no 10-minute wait (user's order 24 Nov 21:01); re-tapping
-       the same lesson never re-gates. Gated by the admin
-       rewarded-ads switch) — so videos play at once here.
+    /* No ads on the college site (owner order 6 Dec 2026) — videos play at once here.
        The old placeholder 5s gate is gone: no fake wait. */
     playVideo(v);
   }
@@ -309,9 +303,6 @@ export default function CourseView() {
               </div>
             ) : (
               <div className="course-layout">
-                {(rootVideos.length > 0 || folders.length > 0) && (
-                  <MonetagVignette videoId={watch?.id} />
-                )}
                 <div>
                   {/* ---------- Custom video player (R5) ---------- */}
                   {watch && (
@@ -474,7 +465,6 @@ export default function CourseView() {
                       </ul>
                     </div>
                   </div>
-                  <AdSlot id="course-sidebar" format="box" />
                 </aside>
               </div>
             )}

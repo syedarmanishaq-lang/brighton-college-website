@@ -1,9 +1,8 @@
 /* Site settings — admin-editable global switches (Supabase site_settings
    table, per college), with a localStorage fallback so the public site
    always shows an honest state even when the backend is offline.
-   Keys: 'admissions_open' ('true'/'false', default false = CLOSED),
-         'show_ads' ('true'/'false', default true),
-         'rewarded_ads' ('true'/'false', default true). */
+   Keys: 'admissions_open' ('true'/'false', default false = CLOSED).
+   (No ads on the college site — ad switches removed by owner order 6 Dec 2026.) */
 import { useState, useEffect } from 'react';
 import { backendReady, sba } from './supabase.js';
 import { useCollege } from '../college/CollegeContext.jsx';
@@ -22,19 +21,19 @@ export const isRealCollegeId = (id) => !!id && id !== PLACEHOLDER_COLLEGE_ID;
 /* In-memory dedupe for single-key reads: every component that asks for
    the same (college, key) shares ONE in-flight request, and a value
    fetched within the last 60s is reused without a new request. Before
-   this, each AdSlot / status hook fired its own query — and re-fired
+   this, each status hook fired its own query — and re-fired
    every time the college object changed identity — so a page load made
-   3-4 identical show_ads requests plus 2 admissions_open ones. */
+   several identical admissions_open requests. */
 const inflight = new Map(); /* `${collegeId}:${key}` -> Promise<string> */
 const freshCache = new Map(); /* `${collegeId}:${key}` -> { at, value } */
 const SETTING_TTL_MS = 60 * 1000;
 
 /* The public keys every public page reads (admissions banner,
-   ad slots, rewarded pre-roll, result class list). They used to cost
+   result class list). They used to cost
    separate Supabase requests per page load; one bulk query returns
    them all at once. Shared single-flight + 60s cache, same as
    single-key reads. */
-const SWITCH_KEYS = ['admissions_open', 'show_ads', 'rewarded_ads', 'result_sections'];
+const SWITCH_KEYS = ['admissions_open', 'result_sections'];
 const bulkInflight = new Map(); /* collegeId -> Promise<object|null> */
 const bulkFresh = new Map(); /* collegeId -> { at, values } */
 
@@ -80,10 +79,9 @@ export function saveLocalSetting(key, value) {
 /* Read one setting from Supabase; falls back to the local value (or def)
    when the backend is offline or the row is missing. Identical concurrent
    reads share one request (see inflight cache above); a placeholder
-   college id never hits the network at all. The three public switch keys
-   (admissions_open / show_ads / rewarded_ads) are read through ONE bulk
-   request — see getSettingsBulk — so a page load fires 1 settings query
-   instead of 3. */
+   college id never hits the network at all. The public switch keys
+   are read through ONE bulk request — see getSettingsBulk — so a page load
+   fires 1 settings query. */
 export async function getSetting(collegeId, key, def) {
   if (!backendReady() || !isRealCollegeId(collegeId)) return localSetting(key, def);
   const ck = collegeId + ':' + key;
@@ -269,12 +267,3 @@ export async function setInfoSettings(collegeId, values) {
   }
 }
 
-/* Whether ad slots should render. Default = true. */
-export function useShowAds() {
-  return useSiteSetting('show_ads', 'true') === 'true';
-}
-
-/* Whether rewarded pre-roll ads gate course videos. Default = true. */
-export function useRewardedAds() {
-  return useSiteSetting('rewarded_ads', 'true') === 'true';
-}
