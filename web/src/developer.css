@@ -143,10 +143,20 @@
 }
 .dev-service-card {
   background: var(--card); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 26px 26px 24px;
+  border-radius: var(--radius); overflow: hidden;
   box-shadow: 0 1px 2px rgba(10, 28, 51, .04);
   will-change: transform;
 }
+/* Each card's own photo: 16/10 crop at the top, image scaled 1.15
+   by GSAP (parallax drift + hover zoom) inside the overflow-hidden
+   frame so the drift never shows a gap. Title + text sit below the
+   photo on the card background, so they stay readable in both themes. */
+.dev-service-photo {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+  background: linear-gradient(135deg, #16294a, #0a1c33);
+}
+.dev-service-photo img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+.dev-service-body { padding: 22px 26px 24px; }
 .dev-service-card h3 { font-size: 19px; margin: 16px 0 6px; }
 .dev-service-card p { margin: 0; color: var(--muted); line-height: 1.7; font-size: 15px; }
 .dev-service-icon {

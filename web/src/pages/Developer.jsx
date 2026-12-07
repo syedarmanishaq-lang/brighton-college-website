@@ -4,7 +4,8 @@
    drifting code-glyph layer, 3D-extruded Inter headline (layered
    text-shadow depth + scroll tilt), layered parallax at three speeds,
    every section with its own developer photo (R2, lazy below the fold),
-   page-wide 3D depth — restrained, premium, never gimmicky. */
+   every service card with its own photo (R2, lazy, parallax + hover
+   zoom), page-wide 3D depth — restrained, premium, never gimmicky. */
 import React from 'react';
 import { LLink } from '../i18n/LangContext.jsx';
 import Seo from '../seo/Seo.jsx';
@@ -16,14 +17,14 @@ const EMAIL = 'contact.astfamily@gmail.com';
 const R2 = 'https://pub-657f762b08ff455cb0cff1c7f48b2217.r2.dev/developer';
 
 const SERVICES = [
-  ['Full website development', 'Complete websites — frontend and backend, built from design to launch.', IGlobe],
-  ['Android apps', 'Android apps (APK / AAB) and Play Store publishing.', IPhone],
-  ['Software development', 'Custom software built for your needs.', ICode],
-  ['Frontend development', 'Modern, responsive, mobile-friendly design.', ILayout],
-  ['Backend development', 'Databases, APIs and admin panels.', IServer],
-  ['E-commerce and business websites', 'Online stores and business websites that load fast and rank well.', ICart],
-  ['SEO and Google indexing', 'Search optimisation so customers in the UK, USA, Canada and beyond can find you.', ISearch],
-  ['And much more', 'Have something else in mind? Get in touch and ask.', IPlus],
+  ['Full website development', 'Complete websites — frontend and backend, built from design to launch.', IGlobe, 'website'],
+  ['Android apps', 'Android apps (APK / AAB) and Play Store publishing.', IPhone, 'android'],
+  ['Software development', 'Custom software built for your needs.', ICode, 'software'],
+  ['Frontend development', 'Modern, responsive, mobile-friendly design.', ILayout, 'frontend'],
+  ['Backend development', 'Databases, APIs and admin panels.', IServer, 'backend'],
+  ['E-commerce and business websites', 'Online stores and business websites that load fast and rank well.', ICart, 'ecommerce'],
+  ['SEO and Google indexing', 'Search optimisation so customers in the UK, USA, Canada and beyond can find you.', ISearch, 'seo'],
+  ['And much more', 'Have something else in mind? Get in touch and ask.', IPlus, 'more'],
 ];
 
 const FACTS = [
@@ -101,11 +102,16 @@ export default function Developer() {
             <img src={`${R2}/code-services.jpg`} alt="" loading="lazy" />
           </figure>
           <div className="dev-services-grid" data-reveal-stagger>
-            {SERVICES.map(([h, p, Icon]) => (
+            {SERVICES.map(([h, p, Icon, photo]) => (
               <article key={h} className="dev-service-card">
-                <span className="dev-service-icon" aria-hidden="true"><Icon size={24} /></span>
-                <h3>{h}</h3>
-                <p>{p}</p>
+                <div className="dev-service-photo" aria-hidden="true">
+                  <img src={`${R2}/service-${photo}.jpg`} alt="" loading="lazy" />
+                </div>
+                <div className="dev-service-body">
+                  <span className="dev-service-icon" aria-hidden="true"><Icon size={24} /></span>
+                  <h3>{h}</h3>
+                  <p>{p}</p>
+                </div>
               </article>
             ))}
           </div>

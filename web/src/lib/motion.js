@@ -328,7 +328,7 @@ function setupWipes(main) {
    One idea per image: the wrapper wipes, the image drifts — never
    both on the same element. */
 function setupParallax(main) {
-  main.querySelectorAll('.principal-photo img, .news-card-img img, .dev-intro-fig img, .dev-services-fig img').forEach((img) => {
+  main.querySelectorAll('.principal-photo img, .news-card-img img, .dev-intro-fig img, .dev-services-fig img, .dev-service-photo img').forEach((img) => {
     if (img.dataset.plxDone) return;
     img.dataset.plxDone = '1';
     img.classList.add('plx-img');
@@ -398,9 +398,11 @@ function setupCardLift(main) {
 }
 
 /* ---------- Developer service cards + intro photo: 3D tilt + lift (fine pointer only) ----------
-   Pointer-driven 3D tilt (rotateX/rotateY, max 4deg — restrained, the
+   Pointer-driven 3D tilt (rotateX/rotateY, max 5deg — restrained, the
    card stays readable) with a -4px lift, driven by quickTo so the
    pointer can move freely without spawning a tween per mousemove.
+   The card's photo zooms gently on hover (scale 1.15 to 1.26) while
+   the card tilts — photo and card move as one object.
    The rect is read once per hover (mouseenter), not per mousemove.
    Only after the card's entrance reveal finished, so a hover can
    never interrupt (and strand) the reveal tween. Reduced motion
@@ -412,6 +414,7 @@ function setupDevTilt(main) {
     if (el.dataset.tiltDone) return;
     el.dataset.tiltDone = '1';
     gsap.set(el, { transformPerspective: 800 });
+    const photo = el.querySelector('.dev-service-photo img');
     const st = {
       rxTo: gsap.quickTo(el, 'rotationX', { duration: 0.4, ease: 'power3.out' }),
       ryTo: gsap.quickTo(el, 'rotationY', { duration: 0.4, ease: 'power3.out' }),
@@ -422,6 +425,7 @@ function setupDevTilt(main) {
       if (!el.dataset.revealed) return;
       st.rect = el.getBoundingClientRect();
       gsap.to(el, { y: -4, duration: 0.3, ease: 'power3.out', overwrite: 'auto' });
+      if (photo) gsap.to(photo, { scale: 1.26, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
     });
     el.addEventListener('mousemove', (e) => {
       if (!el.dataset.revealed) return;
@@ -429,12 +433,13 @@ function setupDevTilt(main) {
       const r = st.rect;
       const px = (e.clientX - r.left) / r.width - 0.5;
       const py = (e.clientY - r.top) / r.height - 0.5;
-      st.ryTo(px * 8);
-      st.rxTo(-py * 8);
+      st.ryTo(px * 10);
+      st.rxTo(-py * 10);
     });
     el.addEventListener('mouseleave', () => {
       st.rxTo(0);
       st.ryTo(0);
+      if (photo) gsap.to(photo, { scale: 1.15, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
       gsap.to(el, { y: 0, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
     });
   });
@@ -494,7 +499,7 @@ function setupDevSections(main) {
     grid.dataset.dpDone = '1';
     gsap.fromTo(grid, { yPercent: 4 }, { yPercent: -4, ease: 'none',
       scrollTrigger: { trigger: grid, start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.from(grid.children, { rotationX: 5, transformPerspective: 800, duration: 0.9, ease: 'power3.out', stagger: 0.09,
+    gsap.from(grid.children, { rotationX: 7, transformPerspective: 800, duration: 1.0, ease: 'power3.out', stagger: 0.11,
       scrollTrigger: { trigger: grid, start: 'top 88%', once: true } });
     grid.querySelectorAll('.dev-service-icon').forEach((icon) => {
       gsap.fromTo(icon, { y: -4 }, { y: 4, ease: 'none',
