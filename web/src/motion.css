@@ -50,6 +50,8 @@ html.js-motion .hero-v2::after {
 /* --- Word spans (hero title words, scroll-lit quote words) --- */
 html.js-motion .hero-v2-title .hw { display: inline-block; will-change: transform, opacity; }
 html.js-motion .hero-v2-proof .hw { display: inline-block; will-change: transform, opacity; }
+html.js-motion .dev-hero-title .hw { display: inline-block; will-change: transform, opacity; }
+html.js-motion .dev-hero-proof .hw { display: inline-block; will-change: transform, opacity; }
 html.js-motion .principal-quote .mw,
 html.js-motion .quote-box .mw,
 html.js-motion [data-wordlit] .mw { opacity: .16; }
