@@ -32,6 +32,11 @@ export const IBook = (p) => <Svg {...p}><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v1
 export const ICap = (p) => <Svg {...p}><path d="M2 9.5L12 5l10 4.5L12 14z" /><path d="M6.5 11.5V16c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.5" /><path d="M21.5 9.5V15" /></Svg>;
 export const IChevron = (p) => <Svg {...p}><path d="M6 9.5l6 6 6-6" /></Svg>;
 export const ISearch = (p) => <Svg {...p}><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></Svg>;
+export const ICode = (p) => <Svg {...p}><path d="M8 6l-5 6 5 6" /><path d="M16 6l5 6-5 6" /><path d="M13.5 4l-3 16" /></Svg>;
+export const ILayout = (p) => <Svg {...p}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9.5h18" /><path d="M9.5 9.5V20" /></Svg>;
+export const IServer = (p) => <Svg {...p}><rect x="3" y="4" width="18" height="7" rx="2" /><rect x="3" y="13" width="18" height="7" rx="2" /><path d="M7 7.5h.01M7 16.5h.01" /></Svg>;
+export const ICart = (p) => <Svg {...p}><path d="M3 4h2.5l2.2 11.5a2 2 0 0 0 2 1.5h8.3a2 2 0 0 0 2-1.6L21.5 8H6" /><circle cx="10" cy="20.5" r="1.4" /><circle cx="17.5" cy="20.5" r="1.4" /></Svg>;
+export const IPlus = (p) => <Svg {...p}><path d="M12 5v14M5 12h14" /></Svg>;
 export const ICal = (p) => <Svg {...p}><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 9.5h17M8 3v4M16 3v4" /></Svg>;
 export const IWhats = (p) => (
   <Svg {...p}>

@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import './styles.css';
 import './styles-phase3.css';
+import './developer.css'; /* developer page (preview): photo hero, 3D headline, services grid */
 import './motion.css'; /* motion upgrade (preview): loads last so it wins ties */
 
 /* PWA: register the service worker in production builds only.

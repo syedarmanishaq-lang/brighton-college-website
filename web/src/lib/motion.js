@@ -29,6 +29,7 @@ let heroTl = null;
 let firstNav = true;
 let wipeObserver = null;
 let heroBgZoom = null;
+let devHeroBgZoom = null;
 
 const DESKTOP = () =>
   typeof window !== 'undefined' &&
@@ -95,29 +96,59 @@ function unwrapWords(el, cls) {
   delete el.dataset.split;
 }
 
-/* ---------- Hero intro (Home only, runs once per page view) ---------- */
+/* ---------- Hero intro (Home + Developer, runs once per page view) ----------
+   Choreography (one entrance per hero, cast before timing):
+   - Lead: the title words — first, furthest, staggered 40–50ms (a wave,
+     not a metronome: word stagger 0.05, proof 0.03, facts 0.06).
+   - Support: eyebrow, proof, actions, facts — overlap the lead, smaller
+     moves, same power3.out family, so the hero reads as one gesture.
+   - Decoration: crumbs + glow orbs — fade only, no movement.
+   The dev title words add a 3D flip-up (rotationX -35, perspective 700)
+   so the extruded headline arrives with depth; the home title keeps
+   its settled 14px rise. */
 function setupHero() {
-  const hero = document.querySelector('.hero-v2');
-  if (!hero) return;
   const key = `${window.location.pathname}|${document.documentElement.lang}`;
   if (heroDoneFor === key) return;
+  const hero = document.querySelector('.hero-v2');
+  const dev = document.querySelector('.dev-hero');
+  if (!hero && !dev) return;
   heroDoneFor = key;
-  const title = hero.querySelector('.hero-v2-title');
-  splitWords(title, 'hw');
-  const words = hero.querySelectorAll('.hero-v2-title .hw');
-  const proof = hero.querySelector('.hero-v2-proof');
-  if (proof) splitWords(proof, 'hw');
-  const proofWords = hero.querySelectorAll('.hero-v2-proof .hw');
   if (heroTl) heroTl.kill();
   heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  const eyebrow = hero.querySelector('.hero-v2-eyebrow');
-  const actions = hero.querySelectorAll('.hero-v2-actions .btn');
-  const facts = hero.querySelectorAll('.hero-v2-fact');
-  if (eyebrow) heroTl.from(eyebrow, { y: 10, autoAlpha: 0, duration: 0.9 }, 0.05);
-  if (words.length) heroTl.from(words, { y: 14, autoAlpha: 0, duration: 0.9, stagger: 0.04 }, 0.12);
-  if (proofWords.length) heroTl.from(proofWords, { y: 10, autoAlpha: 0, duration: 0.8, stagger: 0.03 }, 0.35);
-  if (actions.length) heroTl.from(actions, { y: 12, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.45);
-  if (facts.length) heroTl.from(facts, { y: 10, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.55);
+  if (hero) {
+    const title = hero.querySelector('.hero-v2-title');
+    splitWords(title, 'hw');
+    const words = hero.querySelectorAll('.hero-v2-title .hw');
+    const proof = hero.querySelector('.hero-v2-proof');
+    if (proof) splitWords(proof, 'hw');
+    const proofWords = hero.querySelectorAll('.hero-v2-proof .hw');
+    const eyebrow = hero.querySelector('.hero-v2-eyebrow');
+    const actions = hero.querySelectorAll('.hero-v2-actions .btn');
+    const facts = hero.querySelectorAll('.hero-v2-fact');
+    if (eyebrow) heroTl.from(eyebrow, { y: 10, autoAlpha: 0, duration: 0.9 }, 0.05);
+    if (words.length) heroTl.from(words, { y: 14, autoAlpha: 0, duration: 0.9, stagger: 0.04 }, 0.12);
+    if (proofWords.length) heroTl.from(proofWords, { y: 10, autoAlpha: 0, duration: 0.8, stagger: 0.03 }, 0.35);
+    if (actions.length) heroTl.from(actions, { y: 12, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.45);
+    if (facts.length) heroTl.from(facts, { y: 10, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.55);
+  }
+  if (dev) {
+    const crumbs = dev.querySelector('.crumbs');
+    const eyebrow = dev.querySelector('.dev-hero-eyebrow');
+    const title = dev.querySelector('.dev-hero-title');
+    splitWords(title, 'hw');
+    const words = dev.querySelectorAll('.dev-hero-title .hw');
+    const proof = dev.querySelector('.dev-hero-proof');
+    if (proof) splitWords(proof, 'hw');
+    const proofWords = dev.querySelectorAll('.dev-hero-proof .hw');
+    const actions = dev.querySelectorAll('.dev-hero-actions .btn');
+    const facts = dev.querySelectorAll('.dev-hero-fact');
+    if (crumbs) heroTl.from(crumbs, { y: 8, autoAlpha: 0, duration: 0.7 }, 0.05);
+    if (eyebrow) heroTl.from(eyebrow, { y: 10, autoAlpha: 0, duration: 0.9 }, 0.08);
+    if (words.length) heroTl.from(words, { y: 16, rotationX: -35, autoAlpha: 0, duration: 0.9, stagger: 0.05, transformPerspective: 700 }, 0.14);
+    if (proofWords.length) heroTl.from(proofWords, { y: 10, autoAlpha: 0, duration: 0.8, stagger: 0.03 }, 0.38);
+    if (actions.length) heroTl.from(actions, { y: 12, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.48);
+    if (facts.length) heroTl.from(facts, { y: 10, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.58);
+  }
 }
 
 /* ---------- Scroll reveals (restrained but visible) ----------
@@ -221,7 +252,7 @@ function onMagUp(e) {
 function setupCtas() {
   if (!FINE_POINTER()) return;
   document.querySelectorAll(
-    '.hero-v2-actions .btn, .cta-visit .btn, .nav-cta, .top-cta .btn',
+    '.hero-v2-actions .btn, .cta-visit .btn, .nav-cta, .top-cta .btn, .dev-hero-actions .btn, .dev-contact-actions .btn',
   ).forEach((btn) => {
     if (btn.dataset.ctaDone) return;
     btn.dataset.ctaDone = '1';
@@ -251,7 +282,7 @@ function setupCtas() {
 function setupSpotlight(main) {
   if (!FINE_POINTER()) return;
   main.querySelectorAll(
-    '.prog-card, .news-card, .event-card, .card, .g-item, .stat-band-item, .visit-card',
+    '.prog-card, .news-card, .event-card, .card, .g-item, .stat-band-item, .visit-card, .dev-service-card, .dev-contact',
   ).forEach((el) => el.classList.add('spot'));
   if (!document.documentElement.dataset.spotBound) {
     document.documentElement.dataset.spotBound = '1';
@@ -310,13 +341,39 @@ function setupParallax(main) {
 /* ---------- Hero background: slow zoom + scroll parallax ----------
    Real element (not a pseudo) so GSAP can drive it: a 12s breathing
    zoom (scale 1.10 to 1.03) plus a scrubbed 10% drift as the hero
-   scrolls away. The layer is inset -20% so the drift never shows a gap. */
+   scrolls away. The layer is inset -20% so the drift never shows a gap.
+   Developer hero: same zoom + drift on the photo, plus two more
+   parallax layers at different speeds — the glow orbs drift with the
+   scroll (orb A down, orb B up) and idle-float sideways, while the
+   hero content rises and the 3D headline tilts away (rotationX -10,
+   perspective 900) as the hero scrolls off. Three speeds, one scroll. */
 function setupHeroBg() {
   const hero = document.querySelector('.hero-v2');
   const bg = hero && hero.querySelector('.hero-bg');
-  if (!bg || heroBgZoom) return;
-  heroBgZoom = gsap.fromTo(bg, { scale: 1.1 }, { scale: 1.03, duration: 12, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-  gsap.to(bg, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+  if (bg && !heroBgZoom) {
+    heroBgZoom = gsap.fromTo(bg, { scale: 1.1 }, { scale: 1.03, duration: 12, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to(bg, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+  }
+  const dev = document.querySelector('.dev-hero');
+  const devBg = dev && dev.querySelector('.dev-hero-bg');
+  if (devBg && !devHeroBgZoom) {
+    devHeroBgZoom = gsap.fromTo(devBg, { scale: 1.1 }, { scale: 1.03, duration: 12, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to(devBg, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: dev, start: 'top top', end: 'bottom top', scrub: true } });
+    const inner = dev.querySelector('.dev-hero-inner');
+    if (inner) gsap.to(inner, { yPercent: -8, ease: 'none', scrollTrigger: { trigger: dev, start: 'top top', end: 'bottom top', scrub: true } });
+    const title = dev.querySelector('.dev-hero-title');
+    if (title) gsap.to(title, { rotationX: -10, yPercent: -14, transformPerspective: 900, ease: 'none', scrollTrigger: { trigger: dev, start: 'top top', end: 'bottom top', scrub: true } });
+    const orbA = dev.querySelector('.dev-orb-a');
+    const orbB = dev.querySelector('.dev-orb-b');
+    if (orbA) {
+      gsap.to(orbA, { y: 60, ease: 'none', scrollTrigger: { trigger: dev, start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.to(orbA, { x: 24, duration: 9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    }
+    if (orbB) {
+      gsap.to(orbB, { y: -50, ease: 'none', scrollTrigger: { trigger: dev, start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.to(orbB, { x: -20, duration: 11, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    }
+  }
 }
 
 /* ---------- Card hover lift (fine pointer only, gentle) ----------
@@ -336,6 +393,49 @@ function setupCardLift(main) {
     el.addEventListener('mouseleave', () => {
       if (!el.dataset.revealed) return;
       gsap.to(el, { y: 0, duration: 0.4, ease: 'power3.out', overwrite: 'auto' });
+    });
+  });
+}
+
+/* ---------- Developer service cards: 3D tilt + lift (fine pointer only) ----------
+   Pointer-driven 3D tilt (rotateX/rotateY, max 4deg — restrained, the
+   card stays readable) with a -4px lift, driven by quickTo so the
+   pointer can move freely without spawning a tween per mousemove.
+   The rect is read once per hover (mouseenter), not per mousemove.
+   Only after the card's entrance reveal finished, so a hover can
+   never interrupt (and strand) the reveal tween. Reduced motion
+   never reaches here (setupPage is gated). */
+const tiltState = new WeakMap();
+function setupDevTilt(main) {
+  if (!FINE_POINTER()) return;
+  main.querySelectorAll('.dev-service-card').forEach((el) => {
+    if (el.dataset.tiltDone) return;
+    el.dataset.tiltDone = '1';
+    gsap.set(el, { transformPerspective: 800 });
+    const st = {
+      rxTo: gsap.quickTo(el, 'rotationX', { duration: 0.4, ease: 'power3.out' }),
+      ryTo: gsap.quickTo(el, 'rotationY', { duration: 0.4, ease: 'power3.out' }),
+      rect: null,
+    };
+    tiltState.set(el, st);
+    el.addEventListener('mouseenter', () => {
+      if (!el.dataset.revealed) return;
+      st.rect = el.getBoundingClientRect();
+      gsap.to(el, { y: -4, duration: 0.3, ease: 'power3.out', overwrite: 'auto' });
+    });
+    el.addEventListener('mousemove', (e) => {
+      if (!el.dataset.revealed) return;
+      if (!st.rect) st.rect = el.getBoundingClientRect(); // hover began mid-reveal: rect was never read
+      const r = st.rect;
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      st.ryTo(px * 8);
+      st.rxTo(-py * 8);
+    });
+    el.addEventListener('mouseleave', () => {
+      st.rxTo(0);
+      st.ryTo(0);
+      gsap.to(el, { y: 0, duration: 0.5, ease: 'power3.out', overwrite: 'auto' });
     });
   });
 }
@@ -366,6 +466,7 @@ export function setupPage() {
   setupCtas();
   setupSpotlight(main);
   setupCardLift(main);
+  setupDevTilt(main);
   if (ScrollTrigger.getAll().length !== before) ScrollTrigger.refresh();
 }
 
@@ -387,7 +488,10 @@ export function onRouteChange() {
   if (firstNav) { firstNav = false; return; } // first mount: no curtain, no scroll jump
   if (heroTl) heroTl.kill();
   if (heroBgZoom) { heroBgZoom.kill(); heroBgZoom = null; }
+  if (devHeroBgZoom) { devHeroBgZoom.kill(); devHeroBgZoom = null; }
+  gsap.killTweensOf('.dev-orb-a, .dev-orb-b');
   gsap.set('.hero-bg', { clearProps: 'transform' });
+  gsap.set('.dev-hero-bg, .dev-hero-inner, .dev-hero-title, .dev-orb-a, .dev-orb-b', { clearProps: 'transform' });
   gsap.set('.plx-img', { clearProps: 'transform' });
   ScrollTrigger.getAll().forEach((t) => { if (!t.vars || t.vars.id !== 'progress') t.kill(); });
   heroDoneFor = '';
@@ -408,10 +512,13 @@ function onReducedChange() {
     gsap.set('[data-reveal], [data-reveal-stagger] > *', { clearProps: 'all' });
     gsap.set('.btn-roll, .gallery-grid', { clearProps: 'transform' });
     if (heroBgZoom) { heroBgZoom.kill(); heroBgZoom = null; }
+    if (devHeroBgZoom) { devHeroBgZoom.kill(); devHeroBgZoom = null; }
+    gsap.killTweensOf('.dev-orb-a, .dev-orb-b');
     gsap.set('.hero-bg, .plx-img', { clearProps: 'transform' });
+    gsap.set('.dev-hero-bg, .dev-hero-inner, .dev-hero-title, .dev-orb-a, .dev-orb-b', { clearProps: 'transform' });
     document.querySelectorAll('.plx-img').forEach((img) => { delete img.dataset.plxDone; });
     document.querySelectorAll('.wipe').forEach((el) => { el.classList.remove('wipe', 'in'); delete el.dataset.wipeDone; });
-    document.querySelectorAll('.hero-v2-title, .hero-v2-proof, .principal-quote, .quote-box, [data-wordlit]').forEach((el) => {
+    document.querySelectorAll('.hero-v2-title, .hero-v2-proof, .dev-hero-title, .dev-hero-proof, .principal-quote, .quote-box, [data-wordlit]').forEach((el) => {
       unwrapWords(el, 'hw');
       unwrapWords(el, 'mw');
       delete el.dataset.qwDone;

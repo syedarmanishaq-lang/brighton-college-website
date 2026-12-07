@@ -1,0 +1,137 @@
+/* ---------- Developer page (preview/developer-page) ----------
+   Photo-first hero: the real campus photo from R2 (same file as the
+   home hero) under a dark navy gradient, so the white headline stays
+   readable in both themes. 3D-extruded Inter headline (layered
+   text-shadow depth, whole headline — never one coloured word), three
+   parallax layers (photo / glow orbs / content) at different speeds.
+   Tokens only from styles.css; Inter only; burnt orange #C05621 as a
+   small accent (eyebrow rule, service icons). Nothing is hidden by
+   CSS — GSAP sets reveal initial states at runtime, so with no JS
+   (or reduced motion) the page is exactly as before. */
+
+/* --- Hero --- */
+.dev-hero {
+  position: relative; overflow: hidden;
+  background: var(--navy-950); color: #fff;
+  border-bottom: 3px solid rgba(255,255,255,.25);
+}
+/* Real photo layer (GSAP: slow breathing zoom + scroll parallax).
+   inset -20% so the drift never shows a gap. */
+.dev-hero-bg {
+  position: absolute; inset: -20% 0; z-index: 0;
+  background: url('https://pub-657f762b08ff455cb0cff1c7f48b2217.r2.dev/gallery/campus.jpg') center / cover no-repeat;
+  will-change: transform;
+}
+/* Dark gradient so white text stays readable over the photo. */
+.dev-hero-shade {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 28, 51, .82), rgba(10, 28, 51, .74) 55%, rgba(10, 28, 51, .86));
+}
+/* Soft glow orbs: the mid parallax layer, drifting slowly (GSAP).
+   Static soft blobs without JS — never empty, never loud. */
+.dev-orb { position: absolute; z-index: 1; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+.dev-orb-a { width: 420px; height: 420px; right: -80px; top: -120px; background: rgba(27, 65, 114, .55); }
+.dev-orb-b { width: 320px; height: 320px; left: -100px; bottom: -140px; background: rgba(192, 86, 33, .26); }
+
+.dev-hero-inner { position: relative; z-index: 2; padding: 88px 20px 92px; }
+.dev-hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: #9db1cb; margin-bottom: 22px;
+}
+.dev-hero-eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--brand-orange); }
+/* 3D extrusion: layered depth falling down-right, fading into the
+   photo — Inter only, whole headline, no coloured word. Static CSS
+   depth (not animation), so it reads in reduced motion too. */
+.dev-hero-title {
+  font-weight: 600;
+  font-size: clamp(2.6rem, 7.2vw, 5rem); line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: #fff; margin: 0 0 18px; max-width: 14ch;
+  text-wrap: balance;
+  text-shadow:
+    0 1px 0 rgba(6, 17, 32, .85),
+    0 2px 0 rgba(6, 17, 32, .75),
+    0 3px 0 rgba(6, 17, 32, .60),
+    0 4px 0 rgba(6, 17, 32, .45),
+    0 6px 0 rgba(6, 17, 32, .30),
+    0 8px 0 rgba(6, 17, 32, .18),
+    0 14px 28px rgba(0, 0, 0, .45);
+}
+.dev-hero-proof {
+  font-size: clamp(1rem, 2vw, 1.2rem); color: #a9bcd8; margin: 0 0 30px;
+  max-width: 56ch; line-height: 1.7;
+}
+.dev-hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+.dev-hero-actions .btn svg { flex: none; }
+.dev-hero-facts {
+  display: flex; gap: 12px 30px; flex-wrap: wrap;
+  border-top: 1px solid rgba(255,255,255,.14); padding-top: 22px;
+}
+.dev-hero-fact { display: inline-flex; align-items: center; gap: 10px; color: #c8d4e6; font-size: 14.5px; }
+.dev-hero-fact .tick {
+  width: 22px; height: 22px; border-radius: 50%; flex: none;
+  background: rgba(255,255,255,.12); border: 1.5px solid rgba(255,255,255,.65);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fff;
+}
+
+/* --- Intro lead: scroll-lit line (data-wordlit, site motion system) --- */
+.dev-intro-lead {
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.6;
+  color: var(--heading); font-weight: 500; margin-bottom: 16px;
+}
+.dev-intro-lead strong { font-weight: 800; }
+
+/* --- Services grid --- */
+.dev-services-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 18px; margin-top: 28px;
+}
+.dev-service-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 26px 26px 24px;
+  box-shadow: 0 1px 2px rgba(10, 28, 51, .04);
+  will-change: transform;
+}
+.dev-service-card h3 { font-size: 19px; margin: 16px 0 6px; }
+.dev-service-card p { margin: 0; color: var(--muted); line-height: 1.7; font-size: 15px; }
+.dev-service-icon {
+  display: inline-flex; width: 44px; height: 44px; border-radius: 12px;
+  align-items: center; justify-content: center;
+  color: var(--brand-orange);
+  background: color-mix(in srgb, var(--brand-orange) 10%, transparent);
+}
+.dev-service-icon svg { width: 24px; height: 24px; }
+[data-theme="dark"] .dev-service-icon { color: #dd6b20; }
+@media (hover: hover) and (pointer: fine) {
+  .dev-service-card { transition: border-color .25s ease, box-shadow .25s ease; }
+  .dev-service-card:hover { border-color: var(--gold-200); box-shadow: var(--shadow); }
+}
+
+/* --- Contact band: navy, full-bleed, one clear action --- */
+.dev-contact {
+  background: var(--navy-950); color: #c8d4e6;
+  padding: 72px 0; border-top: 3px solid rgba(255,255,255,.35);
+}
+.dev-contact h2 { color: #fff; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -0.015em; margin-bottom: 10px; }
+.dev-contact p { margin: 0 0 26px; font-size: 17px; line-height: 1.7; }
+.dev-contact .dev-email {
+  color: #fff; font-weight: 700; overflow-wrap: break-word;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.dev-contact .dev-email:hover { color: #dbe4ef; }
+.dev-contact-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.dev-contact-actions .btn svg { flex: none; }
+
+/* --- Mobile --- */
+@media (max-width: 720px) {
+  .dev-hero-inner { padding: 60px 20px 68px; }
+  .dev-hero-facts { gap: 10px 20px; }
+  .dev-hero-actions .btn { width: 100%; text-align: center; }
+  .dev-services-grid { grid-template-columns: 1fr; }
+  .dev-orb-a { width: 260px; height: 260px; }
+  .dev-orb-b { width: 200px; height: 200px; }
+  .dev-contact { padding: 56px 0; }
+  .dev-contact-actions .btn { width: 100%; text-align: center; }
+}
