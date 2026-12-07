@@ -328,7 +328,7 @@ function setupWipes(main) {
    One idea per image: the wrapper wipes, the image drifts — never
    both on the same element. */
 function setupParallax(main) {
-  main.querySelectorAll('.principal-photo img, .news-card-img img').forEach((img) => {
+  main.querySelectorAll('.principal-photo img, .news-card-img img, .dev-intro-fig img, .dev-services-fig img').forEach((img) => {
     if (img.dataset.plxDone) return;
     img.dataset.plxDone = '1';
     img.classList.add('plx-img');
@@ -397,7 +397,7 @@ function setupCardLift(main) {
   });
 }
 
-/* ---------- Developer service cards: 3D tilt + lift (fine pointer only) ----------
+/* ---------- Developer service cards + intro photo: 3D tilt + lift (fine pointer only) ----------
    Pointer-driven 3D tilt (rotateX/rotateY, max 4deg — restrained, the
    card stays readable) with a -4px lift, driven by quickTo so the
    pointer can move freely without spawning a tween per mousemove.
@@ -408,7 +408,7 @@ function setupCardLift(main) {
 const tiltState = new WeakMap();
 function setupDevTilt(main) {
   if (!FINE_POINTER()) return;
-  main.querySelectorAll('.dev-service-card').forEach((el) => {
+  main.querySelectorAll('.dev-service-card, .dev-intro-fig').forEach((el) => {
     if (el.dataset.tiltDone) return;
     el.dataset.tiltDone = '1';
     gsap.set(el, { transformPerspective: 800 });
@@ -440,6 +440,97 @@ function setupDevTilt(main) {
   });
 }
 
+/* ---------- Developer hero: animated code-glyph layer ----------
+   Five faint monospace columns drifting slowly at different speeds
+   (yoyo) with a slow opacity breathe, plus a scroll parallax at its
+   own speed between the photo and the content. No green, no falling
+   rain — restrained, premium. Reduced motion never reaches here. */
+function setupDevCodeLayer() {
+  const layer = document.querySelector('.dev-code-layer');
+  if (!layer || layer.dataset.codeDone) return;
+  layer.dataset.codeDone = '1';
+  layer.querySelectorAll('.dev-code-col').forEach((col, i) => {
+    gsap.to(col, { y: (i % 2 ? -34 : 34), duration: 14 + i * 3, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    gsap.to(col, { opacity: 0.55, duration: 6 + i, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  });
+  gsap.to(layer, { yPercent: -6, ease: 'none',
+    scrollTrigger: { trigger: '.dev-hero', start: 'top top', end: 'bottom top', scrub: true } });
+}
+
+/* ---------- Developer page: page-wide depth + scroll motion ----------
+   Every section carries its own layer of the same choreography, so
+   no part of the page feels dead while scrolling — but everything
+   stays restrained (one idea per section, transform/opacity only):
+   - Intro: the text drifts slower than the photo (parallax); the
+     photo parallaxes on scroll, tilts on hover, and settles in with
+     a whisper of rotationX.
+   - Services: the wide image parallaxes; the grid drifts at its own
+     speed; icons drift against their cards; cards settle in with a
+     whisper of rotationX (3D entrance, once).
+   - Contact: children stagger in with the same 3D settle; the bg
+     photo, glow and orbs parallax at three speeds.
+   Reduced motion never reaches here (setupPage is gated). */
+function setupDevSections(main) {
+  const introText = main.querySelector('.dev-intro-text');
+  if (introText && !introText.dataset.dpDone) {
+    introText.dataset.dpDone = '1';
+    gsap.fromTo(introText, { yPercent: 3 }, { yPercent: -3, ease: 'none',
+      scrollTrigger: { trigger: '.dev-intro', start: 'top bottom', end: 'bottom top', scrub: true } });
+  }
+  const introFig = main.querySelector('.dev-intro-fig');
+  if (introFig && !introFig.dataset.settleDone) {
+    introFig.dataset.settleDone = '1';
+    gsap.from(introFig, { rotationX: 5, transformPerspective: 900, duration: 0.9, ease: 'power3.out',
+      scrollTrigger: { trigger: introFig, start: 'top 88%', once: true } });
+  }
+  const svcFig = main.querySelector('.dev-services-fig');
+  if (svcFig && !svcFig.dataset.settleDone) {
+    svcFig.dataset.settleDone = '1';
+    gsap.from(svcFig, { rotationX: 5, transformPerspective: 900, duration: 0.9, ease: 'power3.out',
+      scrollTrigger: { trigger: svcFig, start: 'top 88%', once: true } });
+  }
+  const grid = main.querySelector('.dev-services-grid');
+  if (grid && !grid.dataset.dpDone) {
+    grid.dataset.dpDone = '1';
+    gsap.fromTo(grid, { yPercent: 4 }, { yPercent: -4, ease: 'none',
+      scrollTrigger: { trigger: grid, start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from(grid.children, { rotationX: 5, transformPerspective: 800, duration: 0.9, ease: 'power3.out', stagger: 0.09,
+      scrollTrigger: { trigger: grid, start: 'top 88%', once: true } });
+    grid.querySelectorAll('.dev-service-icon').forEach((icon) => {
+      gsap.fromTo(icon, { y: -4 }, { y: 4, ease: 'none',
+        scrollTrigger: { trigger: icon.closest('.dev-service-card'), start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+  }
+  const contact = main.querySelector('.dev-contact');
+  if (contact && !contact.dataset.dpDone) {
+    contact.dataset.dpDone = '1';
+    const bg = contact.querySelector('.dev-contact-bg');
+    if (bg) gsap.fromTo(bg, { yPercent: -8 }, { yPercent: 8, ease: 'none',
+      scrollTrigger: { trigger: contact, start: 'top bottom', end: 'bottom top', scrub: true } });
+    const glow = contact.querySelector('.dev-contact-glow');
+    if (glow) {
+      gsap.to(glow, { y: 40, ease: 'none',
+        scrollTrigger: { trigger: contact, start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.to(glow, { x: 30, duration: 10, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    }
+    const orbA = contact.querySelector('.dev-contact-orb-a');
+    const orbB = contact.querySelector('.dev-contact-orb-b');
+    if (orbA) {
+      gsap.to(orbA, { y: 50, ease: 'none',
+        scrollTrigger: { trigger: contact, start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.to(orbA, { x: 20, duration: 9, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    }
+    if (orbB) {
+      gsap.to(orbB, { y: -40, ease: 'none',
+        scrollTrigger: { trigger: contact, start: 'top bottom', end: 'bottom top', scrub: true } });
+      gsap.to(orbB, { x: -18, duration: 11, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    }
+    const kids = contact.querySelectorAll('.dev-contact-inner > *');
+    if (kids.length) gsap.from(kids, { rotationX: 5, transformPerspective: 800, duration: 0.9, ease: 'power3.out', stagger: 0.09,
+      scrollTrigger: { trigger: contact, start: 'top 85%', once: true } });
+  }
+}
+
 /* ---------- Gallery: NO pinned horizontal scroll (owner order, 6 Dec 2026) ----------
    The desktop pinned strip is removed entirely — the owner did not like
    the one-line gallery on laptop. The gallery is a normal multi-row
@@ -463,6 +554,8 @@ export function setupPage() {
   setupWipes(main);
   setupParallax(main);
   setupHeroBg();
+  setupDevCodeLayer();
+  setupDevSections(main);
   setupCtas();
   setupSpotlight(main);
   setupCardLift(main);
@@ -489,9 +582,9 @@ export function onRouteChange() {
   if (heroTl) heroTl.kill();
   if (heroBgZoom) { heroBgZoom.kill(); heroBgZoom = null; }
   if (devHeroBgZoom) { devHeroBgZoom.kill(); devHeroBgZoom = null; }
-  gsap.killTweensOf('.dev-orb-a, .dev-orb-b');
+  gsap.killTweensOf('.dev-orb-a, .dev-orb-b, .dev-code-col, .dev-code-layer, .dev-contact-orb-a, .dev-contact-orb-b, .dev-contact-glow');
   gsap.set('.hero-bg', { clearProps: 'transform' });
-  gsap.set('.dev-hero-bg, .dev-hero-inner, .dev-hero-title, .dev-orb-a, .dev-orb-b', { clearProps: 'transform' });
+  gsap.set('.dev-hero-bg, .dev-hero-inner, .dev-hero-title, .dev-orb-a, .dev-orb-b, .dev-code-layer, .dev-code-col, .dev-contact-bg, .dev-contact-glow, .dev-contact-orb-a, .dev-contact-orb-b, .dev-services-grid, .dev-service-card, .dev-service-icon, .dev-intro-text, .dev-intro-fig, .dev-services-fig, .dev-contact-inner > *', { clearProps: 'transform' });
   gsap.set('.plx-img', { clearProps: 'transform' });
   ScrollTrigger.getAll().forEach((t) => { if (!t.vars || t.vars.id !== 'progress') t.kill(); });
   heroDoneFor = '';
@@ -513,9 +606,9 @@ function onReducedChange() {
     gsap.set('.btn-roll, .gallery-grid', { clearProps: 'transform' });
     if (heroBgZoom) { heroBgZoom.kill(); heroBgZoom = null; }
     if (devHeroBgZoom) { devHeroBgZoom.kill(); devHeroBgZoom = null; }
-    gsap.killTweensOf('.dev-orb-a, .dev-orb-b');
+    gsap.killTweensOf('.dev-orb-a, .dev-orb-b, .dev-code-col, .dev-code-layer, .dev-contact-orb-a, .dev-contact-orb-b, .dev-contact-glow');
     gsap.set('.hero-bg, .plx-img', { clearProps: 'transform' });
-    gsap.set('.dev-hero-bg, .dev-hero-inner, .dev-hero-title, .dev-orb-a, .dev-orb-b', { clearProps: 'transform' });
+    gsap.set('.dev-hero-bg, .dev-hero-inner, .dev-hero-title, .dev-orb-a, .dev-orb-b, .dev-code-layer, .dev-code-col, .dev-contact-bg, .dev-contact-glow, .dev-contact-orb-a, .dev-contact-orb-b, .dev-services-grid, .dev-service-card, .dev-service-icon, .dev-intro-text, .dev-intro-fig, .dev-services-fig, .dev-contact-inner > *', { clearProps: 'transform' });
     document.querySelectorAll('.plx-img').forEach((img) => { delete img.dataset.plxDone; });
     document.querySelectorAll('.wipe').forEach((el) => { el.classList.remove('wipe', 'in'); delete el.dataset.wipeDone; });
     document.querySelectorAll('.hero-v2-title, .hero-v2-proof, .dev-hero-title, .dev-hero-proof, .principal-quote, .quote-box, [data-wordlit]').forEach((el) => {

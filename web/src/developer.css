@@ -1,13 +1,17 @@
 /* ---------- Developer page (preview/developer-page) ----------
-   Photo-first hero: the real campus photo from R2 (same file as the
-   home hero) under a dark navy gradient, so the white headline stays
-   readable in both themes. 3D-extruded Inter headline (layered
-   text-shadow depth, whole headline — never one coloured word), three
-   parallax layers (photo / glow orbs / content) at different speeds.
-   Tokens only from styles.css; Inter only; burnt orange #C05621 as a
-   small accent (eyebrow rule, service icons). Nothing is hidden by
-   CSS — GSAP sets reveal initial states at runtime, so with no JS
-   (or reduced motion) the page is exactly as before. */
+   Code-photo hero: a real photo of code on a laptop screen from R2
+   under a dark navy gradient, plus a faint drifting code-glyph layer,
+   so the white headline stays readable in both themes. 3D-extruded
+   Inter headline (layered text-shadow depth, whole headline — never
+   one coloured word), three parallax layers (photo / code glyphs +
+   glow orbs / content) at different speeds. Every section has its
+   own developer photo (R2, lazy below the fold). Page-wide 3D depth:
+   layered parallax, 3D-settle entrances, tilt on images and cards —
+   restrained, premium. Tokens only from styles.css; Inter only; burnt
+   orange #C05621 as a small accent (eyebrow rule, service icons).
+   Nothing is hidden by CSS — GSAP sets reveal initial states at
+   runtime, so with no JS (or reduced motion) the page is exactly
+   as before. */
 
 /* --- Hero --- */
 .dev-hero {
@@ -19,13 +23,32 @@
    inset -20% so the drift never shows a gap. */
 .dev-hero-bg {
   position: absolute; inset: -20% 0; z-index: 0;
-  background: url('https://pub-657f762b08ff455cb0cff1c7f48b2217.r2.dev/gallery/campus.jpg') center / cover no-repeat;
+  background: url('https://pub-657f762b08ff455cb0cff1c7f48b2217.r2.dev/developer/code-hero.jpg') center / cover no-repeat;
   will-change: transform;
 }
 /* Dark gradient so white text stays readable over the photo. */
 .dev-hero-shade {
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, rgba(10, 28, 51, .82), rgba(10, 28, 51, .74) 55%, rgba(10, 28, 51, .86));
+}
+/* Faint code-glyph layer: monospace tokens drifting slowly at their
+   own parallax speed between the photo and the content. Low opacity,
+   no green, no falling rain — premium, not flashy. */
+.dev-code-layer {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  overflow: hidden; display: flex; justify-content: space-around;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  will-change: transform;
+}
+.dev-code-col {
+  display: flex; flex-direction: column; gap: 26px; padding-top: 36px;
+  color: rgba(180, 205, 235, .13); font-size: 13px; white-space: nowrap;
+  will-change: transform, opacity;
+}
+.dev-code-col:nth-child(even) { color: rgba(221, 107, 32, .11); }
+@media (max-width: 720px) {
+  .dev-code-col:nth-child(n+4) { display: none; }
+  .dev-code-col { font-size: 12px; gap: 22px; }
 }
 /* Soft glow orbs: the mid parallax layer, drifting slowly (GSAP).
    Static soft blobs without JS — never empty, never loud. */
@@ -64,6 +87,11 @@
 }
 .dev-hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
 .dev-hero-actions .btn svg { flex: none; }
+/* Button depth: a layered extruded shadow so CTAs read as raised,
+   premium objects — static depth, never fighting the magnetic JS. */
+.dev-hero-actions .btn, .dev-contact-actions .btn {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .35) inset, 0 2px 0 rgba(0, 0, 0, .28), 0 12px 26px rgba(0, 0, 0, .38);
+}
 .dev-hero-facts {
   display: flex; gap: 12px 30px; flex-wrap: wrap;
   border-top: 1px solid rgba(255,255,255,.14); padding-top: 22px;
@@ -76,12 +104,37 @@
   color: #fff;
 }
 
+/* --- Intro: text + workspace photo, two columns on desktop --- */
+.dev-intro-grid {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px;
+  align-items: center; max-width: 1080px;
+}
+.dev-intro-fig {
+  margin: 0; border-radius: var(--radius); overflow: hidden;
+  position: relative; aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #16294a, #0a1c33);
+  box-shadow: 0 18px 40px rgba(10, 28, 51, .18);
+  will-change: transform;
+}
+.dev-intro-fig img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
+
 /* --- Intro lead: scroll-lit line (data-wordlit, site motion system) --- */
 .dev-intro-lead {
   font-size: clamp(1.25rem, 2.6vw, 1.6rem); line-height: 1.6;
   color: var(--heading); font-weight: 500; margin-bottom: 16px;
 }
 .dev-intro-lead strong { font-weight: 800; }
+
+/* --- Services: wide code visual above the grid --- */
+.dev-services { padding-top: 0; }
+.dev-services-fig {
+  margin: 0 0 28px; border-radius: var(--radius); overflow: hidden;
+  position: relative; aspect-ratio: 21 / 9;
+  background: linear-gradient(135deg, #16294a, #0a1c33);
+  box-shadow: 0 18px 40px rgba(10, 28, 51, .18);
+  will-change: transform;
+}
+.dev-services-fig img { width: 100%; height: 100%; object-fit: cover; display: block; will-change: transform; }
 
 /* --- Services grid --- */
 .dev-services-grid {
@@ -106,14 +159,38 @@
 [data-theme="dark"] .dev-service-icon { color: #dd6b20; }
 @media (hover: hover) and (pointer: fine) {
   .dev-service-card { transition: border-color .25s ease, box-shadow .25s ease; }
-  .dev-service-card:hover { border-color: var(--gold-200); box-shadow: var(--shadow); }
+  .dev-service-card:hover {
+    border-color: var(--gold-200);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 0 18px 34px rgba(10, 28, 51, .16);
+  }
 }
 
-/* --- Contact band: navy, full-bleed, one clear action --- */
+/* --- Contact band: navy, full-bleed, one clear action ---
+   Dark code photo under a heavy navy gradient, with a drifting glow
+   and orbs at their own parallax speeds — the text stays readable. */
 .dev-contact {
+  position: relative; overflow: hidden;
   background: var(--navy-950); color: #c8d4e6;
   padding: 72px 0; border-top: 3px solid rgba(255,255,255,.35);
 }
+.dev-contact-bg {
+  position: absolute; inset: -12% 0; width: 100%; height: 124%;
+  object-fit: cover; opacity: .30; will-change: transform;
+}
+.dev-contact-shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10, 28, 51, .88), rgba(10, 28, 51, .82) 50%, rgba(10, 28, 51, .90));
+}
+.dev-contact-glow {
+  position: absolute; width: 560px; height: 560px; right: -140px; top: -180px;
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(27, 65, 114, .55), transparent 65%);
+  filter: blur(40px); will-change: transform;
+}
+.dev-contact-orb { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; will-change: transform; }
+.dev-contact-orb-a { width: 300px; height: 300px; left: -90px; bottom: -120px; background: rgba(192, 86, 33, .22); }
+.dev-contact-orb-b { width: 220px; height: 220px; right: 12%; top: -100px; background: rgba(27, 65, 114, .5); }
+.dev-contact-inner { position: relative; z-index: 2; }
 .dev-contact h2 { color: #fff; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -0.015em; margin-bottom: 10px; }
 .dev-contact p { margin: 0 0 26px; font-size: 17px; line-height: 1.7; }
 .dev-contact .dev-email {
@@ -129,6 +206,9 @@
   .dev-hero-inner { padding: 60px 20px 68px; }
   .dev-hero-facts { gap: 10px 20px; }
   .dev-hero-actions .btn { width: 100%; text-align: center; }
+  .dev-intro-grid { grid-template-columns: 1fr; gap: 28px; }
+  .dev-intro-fig { aspect-ratio: 16 / 10; }
+  .dev-services-fig { aspect-ratio: 16 / 9; }
   .dev-services-grid { grid-template-columns: 1fr; }
   .dev-orb-a { width: 260px; height: 260px; }
   .dev-orb-b { width: 200px; height: 200px; }
