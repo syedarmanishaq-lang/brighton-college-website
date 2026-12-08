@@ -20,6 +20,8 @@
 
 /* Featured principal — wide card, photo left, details right. */
 .fac-featured { padding: 0; overflow: hidden; margin-bottom: 8px; }
+.fac-list { display: grid; gap: 22px; margin-top: 26px; }
+.fac-list .fac-featured { margin-bottom: 0; }
 .fac-featured-btn { display: grid; grid-template-columns: 300px 1fr; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: inherit; }
 @media (max-width: 640px) { .fac-featured-btn { grid-template-columns: 1fr; } }
 .fac-featured .fac-photo { height: 100%; min-height: 300px; }
@@ -30,8 +32,11 @@
 
 /* Full-profile modal — the Gallery lightbox backdrop with a white card. */
 .fac-modal { position: relative; width: min(620px, 94vw); max-height: 88vh; overflow-y: auto; background: #fff; border-radius: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.5); text-align: left; cursor: default; }
-.fac-modal .fac-photo { height: 340px; border-radius: 0; box-shadow: none; max-height: none; max-width: none; }
-.fac-modal .fac-photo-fallback { font-size: 110px; }
+/* Modal photo shows the WHOLE photo on laptop (was 340px cover-cropped, so a
+   portrait photo showed only its top half on desktop while mobile showed
+   nearly all of it). Contain + height cap = full photo, centred. */
+.fac-modal .fac-photo { width: auto; max-width: 100%; height: auto; max-height: 62vh; margin: 0 auto; object-fit: contain; background: var(--navy-900); border-radius: 0; box-shadow: none; }
+.fac-modal .fac-photo-fallback { font-size: 110px; height: 340px; }
 .fac-modal-body { padding: 22px 26px 28px; }
 .fac-modal-body h2 { margin: 0 0 6px; font-size: 26px; }
 .fac-modal-body .tag { margin-bottom: 0; }

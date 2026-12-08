@@ -89,16 +89,20 @@ export default function Faculty() {
   const principal = (rows || []).find((r) => /principal/i.test(r.role || '')) || null;
   const rest = (rows || []).filter((r) => r !== principal);
 
-  const renderCard = (f, i) => (
-    <article key={f.id} className="card fac-card" style={{ animationDelay: `${(i % 3) * 90}ms` }}>
-      <button type="button" className="fac-card-btn" onClick={() => setSelected(f)}
+  /* Every teacher renders in the SAME featured style as the principal
+     (photo left, role badge, 26px name, qualifications, subject) — the old
+     small grid card (19px name) made other teachers look different. */
+  const renderTeacher = (f) => (
+    <article key={f.id} className="card fac-featured">
+      <button type="button" className="fac-featured-btn" onClick={() => setSelected(f)}
         aria-label={`View full profile: ${f.name}`}>
         <FacPhoto f={f} />
-        <div className="fac-card-body">
+        <div className="fac-featured-body">
+          <span className="fac-badge">{f.role || 'Teacher'}</span>
           <h3>{f.name}</h3>
-          {f.role && <p className="tag">{f.role}</p>}
-          {f.qualifications && <p className="form-note" style={{ margin: 0 }}>{f.qualifications}</p>}
+          {f.qualifications && <p className="form-note">{f.qualifications}</p>}
           {f.subject && <p className="fac-subject">{f.subject}</p>}
+          {f.bio && <p className="fac-bio">{f.bio}</p>}
           <span className="fac-more">View full profile →</span>
         </div>
       </button>
@@ -142,24 +146,9 @@ export default function Faculty() {
               through 11th and 12th, test by test. Tap any teacher to see their full profile.
             </p>
 
-            {principal && (
-              <article className="card fac-featured">
-                <button type="button" className="fac-featured-btn" onClick={() => setSelected(principal)}
-                  aria-label={`View full profile: ${principal.name}`}>
-                  <FacPhoto f={principal} />
-                  <div className="fac-featured-body">
-                    <span className="fac-badge">Principal</span>
-                    <h3>{principal.name}</h3>
-                    {principal.qualifications && <p className="form-note">{principal.qualifications}</p>}
-                    {principal.bio && <p className="fac-bio">{principal.bio}</p>}
-                    <span className="fac-more">View full profile →</span>
-                  </div>
-                </button>
-              </article>
-            )}
-
-            <div className="fac-grid" style={{ marginTop: 26 }}>
-              {rest.map(renderCard)}
+            <div className="fac-list">
+              {principal && renderTeacher(principal)}
+              {rest.map(renderTeacher)}
             </div>
 
             <div className="card" style={{ marginTop: 30 }}>
