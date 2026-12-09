@@ -59,6 +59,11 @@ export default function About() {
             </p>
           </div>
 
+          <figure style={{ margin: '26px 0 0' }}>
+            <img src="/images/campus-courtyard.jpg" alt="The Brighton College campus courtyard — classrooms around a green lawn" style={{ display: 'block', width: '100%', borderRadius: 16 }} loading="lazy" decoding="async" />
+            <figcaption className="form-note" style={{ marginTop: 10 }}>Our campus courtyard in Kalu Khan.</figcaption>
+          </figure>
+
           <div className="grid grid-3" data-reveal-stagger style={{ marginTop: 30 }}>
             <div className="card">
               <span className="eyebrow">Our Founding</span>
