@@ -60,7 +60,7 @@ export default function Header() {
         <LLink className="brand" to="/" onClick={() => setOpen(false)} aria-label={site.name}>
           {college && college.logo_url
             ? <img className="brand-logo" src={college.logo_url} alt={site.shortName} />
-            : <img className="brand-mark-img" src="/logo-crest-small.png" alt="The Brighton College of Razzar Swabi crest" width="88" height="88" />}
+            : <img className="brand-mark-img" src="/logo-crest-small.png?v=2" alt="The Brighton College of Razzar Swabi crest" width="88" height="88" />}
           {/* MCM-style brand stack (owner's order, 4 Dec 2026): big emblem
               on top, slogan directly underneath it, then the Urdu motto.
               No college name text in the header. The name stays
