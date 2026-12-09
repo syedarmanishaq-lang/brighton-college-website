@@ -56,8 +56,8 @@ export const COUNTDOWN = {
 export const SITE_URL = 'https://brightoniankpk.com';
 
 export const SITE = {
-  name: 'The Brighton College of Razzar Swabi',
-  shortName: 'The Brighton College of Razzar Swabi',
+  name: 'The Brighton College Razzar Swabi',
+  shortName: 'The Brighton College Razzar Swabi',
   tagline: 'Brighten Your Future in Brighton',
   motto: 'Realizing dreams through the light of knowledge',
   mottoUrdu: 'تعاقبِ اجالوں کا', // Urdu motto line under the logo (from the college letterhead)
