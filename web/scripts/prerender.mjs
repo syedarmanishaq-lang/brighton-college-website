@@ -69,7 +69,7 @@ const LANGS = ['en', 'ur'];
 const COLLEGE = 'brighton';
 const BASE = SITE_URL.replace(/\/$/, '');
 const SITE_NAME = 'The Brighton College of Razzar Swabi';
-const KEYWORDS = 'The Brighton College of Razzar Swabi, Swabi college, intermediate Swabi, 11th 12th Swabi, pre-medical, pre-engineering, Mardan board, admissions Swabi';
+const KEYWORDS = 'The Brighton College of Razzar Swabi, best college in Swabi, college in Kalu Khan, intermediate Swabi, 11th 12th Swabi, pre-medical, pre-engineering, Mardan board, FSc admission Swabi';
 
 // The generic shell title in web/index.html — if a prerendered page
 // still carries it, the Seo data lookup failed and the page is broken.
@@ -138,7 +138,8 @@ function headFor(route, lang) {
     crumbs.push({ '@type': 'ListItem', position: 2, name: title.split('|')[0].trim(), item: url });
   }
   const faq = page === 'admissions';
-  return { title, desc, url, urlEn, urlUr, ogImage, crumbs, faq, lang };
+  const keywords = (SEO_PAGES[page] && SEO_PAGES[page].keywords) || KEYWORDS;
+  return { title, desc, keywords, url, urlEn, urlUr, ogImage, crumbs, faq, lang };
 }
 
 function replaceOrThrow(html, re, replacement, what) {
@@ -147,7 +148,7 @@ function replaceOrThrow(html, re, replacement, what) {
 }
 
 function renderRoute(shell, route, lang) {
-  const { title, desc, url, urlEn, urlUr, ogImage, crumbs, faq } = headFor(route, lang);
+  const { title, desc, keywords, url, urlEn, urlUr, ogImage, crumbs, faq } = headFor(route, lang);
   const h1 = h1For(route, lang);
   if (!title || title === GENERIC_TITLE) throw new Error(`${route} (${lang}): no per-page title`);
   if (!desc) throw new Error(`${route} (${lang}): no description`);
@@ -171,7 +172,7 @@ function renderRoute(shell, route, lang) {
     `<meta property="og:image:alt" content="${esc(title)}" />`, 'og:image:alt');
 
   const extraHead = [
-    `<meta name="keywords" content="${esc(KEYWORDS)}" />`,
+    `<meta name="keywords" content="${esc(keywords)}" />`,
     '<meta property="og:type" content="website" />',
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta property="og:locale" content="${lang === 'ur' ? 'ur_PK' : 'en_US'}" />`,

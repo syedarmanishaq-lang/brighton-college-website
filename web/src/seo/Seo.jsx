@@ -89,7 +89,7 @@ export default function Seo({ page = 'home', article = null, faq = false, pathOv
 
     document.title = title;
     upsertMeta('name', 'description', desc);
-    upsertMeta('name', 'keywords', 'The Brighton College of Razzar Swabi, Swabi college, intermediate Swabi, 11th 12th Swabi, pre-medical, pre-engineering, Mardan board, admissions Swabi');
+    upsertMeta('name', 'keywords', (SEO_PAGES[page] && SEO_PAGES[page].keywords) || 'The Brighton College of Razzar Swabi, best college in Swabi, college in Kalu Khan, intermediate Swabi, 11th 12th Swabi, pre-medical, pre-engineering, Mardan board, FSc admission Swabi');
     upsertMeta('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1');
     // Open Graph
     upsertMeta('property', 'og:site_name', SITE_NAME);

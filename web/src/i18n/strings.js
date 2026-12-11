@@ -28,7 +28,7 @@ export const STRINGS = {
       titleA: 'Tested every week.',
       titleB: 'Proven',
       titleC: 'every month.',
-      proof: 'The Brighton College of Razzar Swabi system — weekly tests and monthly results for 11th & 12th, boys and girls, affiliated with the Mardan Board.',
+      proof: 'The Brighton College of Razzar Swabi — a leading intermediate college in Kalu Khan, Swabi, with weekly tests and monthly results for 11th & 12th, boys and girls, affiliated with the Mardan Board.',
       fact1: '11th & 12th — Boys & Girls',
       fact2: 'Weekly Tests & Monthly Results',
       fact3: 'Mardan Board Affiliated',
