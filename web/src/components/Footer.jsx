@@ -82,18 +82,9 @@ export default function Footer() {
           <span>{t.footer.policies}: <LLink to="/privacy">{t.footer.privacy}</LLink> · <LLink to="/terms">{t.footer.terms}</LLink> · <LLink to="/terms#safety">{t.footer.safeguarding}</LLink></span>
         </div>
 
-        <nav aria-label="Our Network" style={{ marginTop: 16, paddingTop: 12, borderTop: '1px solid rgba(128,128,128,.3)', fontSize: 13, textAlign: 'center' }}>
-          <span style={{ display: 'block', marginBottom: 6, fontSize: 11, letterSpacing: '.08em', textTransform: 'uppercase', opacity: .7 }}>Our Network</span>
-          <a href="https://armanishaq.online" target="_blank" rel="noreferrer" style={{ margin: '0 10px', opacity: .85 }}>Arman Ishaq</a>
-          <a href="https://ast-movies.vercel.app" target="_blank" rel="noreferrer" style={{ margin: '0 10px', opacity: .85 }}>TAKO</a>
-          <a href="https://ast-pdfqr-studio.vercel.app" target="_blank" rel="noreferrer" style={{ margin: '0 10px', opacity: .85 }}>AST PDF &amp; QR Studio</a>
-          <a href="https://ast-novels.vercel.app" target="_blank" rel="noreferrer" style={{ margin: '0 10px', opacity: .85 }}>AST Novels</a>
-          <a href="https://ast-deen.vercel.app" target="_blank" rel="noreferrer" style={{ margin: '0 10px', opacity: .85 }}>AST Deen</a>
-          <a href="https://organizedecore.pages.dev" target="_blank" rel="noreferrer" style={{ margin: '0 10px', opacity: .85 }}>OrganizeDecore</a>
-        </nav>
 
         <div className="footer-bottom">
-          <span>© {year} <span className="brand-lock-ltr">{site.name}</span>. {t.footer.rights} · <a href="https://armanishaq.online" target="_blank" rel="noreferrer">By Arman Ishaq</a></span>
+          <span>© {year} <span className="brand-lock-ltr">{site.name}</span>. {t.footer.rights}</span>
           <span>{t.hero.eyebrow} — KPK</span>
         </div>
       </div>
