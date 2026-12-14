@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- Theme before first paint: no white flash in dark mode.
+         Reads saved choice, else prefers-color-scheme. -->
+    <script>
+    (function(){try{var t=localStorage.getItem('bcp_theme');
+      if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}
+      document.documentElement.dataset.theme=t;}catch(e){}})();
+    </script>
+    <!-- PWA install: catch beforeinstallprompt EARLY, in <head>.
+         On slow phones the JS bundle (and the React install button)
+         loads seconds after the page, and Chrome can fire
+         beforeinstallprompt BEFORE the button's listener exists — the
+         event is then lost and the button can only show help text.
+         This tiny script holds the event on window until the button
+         reads it. -->
+    <script>
+    (function(){try{
+      window.__deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', function(e){
+        e.preventDefault();
+        window.__deferredPrompt = e;
+      });
+      window.addEventListener('appinstalled', function(){
+        window.__deferredPrompt = null;
+      });
+    }catch(e){}})();
+    </script>
+    <style>html{background:#ffffff}html[data-theme="dark"]{background:#0a1526}</style>
+    <title>The Brighton College of Razzar Swabi — Best College in Swabi (Kalu Khan)</title>
+    <meta name="description" content="The Brighton College of Razzar Swabi, Kalu Khan — a leading FSc college in Swabi. 11th & 12th boys & girls: Pre-Medical, Pre-Engineering, Computer Science." />
+    <link rel="canonical" href="https://brightoniankpk.com/" />
+    <meta name="msvalidate.01" content="F2969077234F776E236E4236ACB43F17" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta property="og:site_name" content="The Brighton College of Razzar Swabi" />
+    <meta property="og:title" content="The Brighton College of Razzar Swabi — Best College in Swabi (Kalu Khan)" />
+    <meta property="og:description" content="A leading FSc college in Kalu Khan, Swabi — 11th & 12th for boys & girls. Pre-Medical, Pre-Engineering, Computer Science. Weekly tests, Mardan Board." />
+    <meta property="og:image" content="https://brightoniankpk.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Brighton College of Razzar Swabi" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@brightoncollege" />
+    <meta name="theme-color" content="#0A1B33" />
+    <!-- Favicon order matters: Google Search does NOT support SVG favicons,
+         so the raster PNG crest comes FIRST (browsers take the first match
+         they support); the SVG "B" is kept last as a fallback only. -->
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Speed: warm the connections the first data fetches need, so the
+         first Supabase / Drive round-trip starts sooner. -->
+    <link rel="preconnect" href="https://vhmqofxciisnrxrzbovq.supabase.co" crossorigin />
+    <link rel="preconnect" href="https://www.googleapis.com" />
+    <link rel="preconnect" href="https://drive.google.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollegeOrUniversity",
+      "name": "THE BRIGHTON COLLEGE",
+      "alternateName": "The Brighton College of Razzar Swabi",
+      "slogan": "Brighten Your Future in Brighton",
+      "url": "https://brightoniankpk.com/",
+      "logo": "https://brightoniankpk.com/logo-crest.png",
+      "email": "infothebrightoncollege@gmail.com",
+      "foundingDate": "2023-05-01",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Main Mardan Swabi Road, Near Police Station, Kalu Khan, Swabi, Razzar",
+        "addressLocality": "Swabi",
+        "addressRegion": "Khyber Pakhtunkhwa",
+        "addressCountry": "PK"
+      },
+      "telephone": ["+92-317-9609048", "+92-314-9649602"]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "The Brighton College of Razzar Swabi",
+      "url": "https://brightoniankpk.com/",
+      "inLanguage": ["en", "en-US", "en-GB", "ur"]
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
