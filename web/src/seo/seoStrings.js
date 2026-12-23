@@ -17,7 +17,7 @@ export const SEO_PAGES = {
   about: {
     keywords: 'Brighton College Swabi, college in Kalu Khan, BISE Mardan affiliated college Swabi, intermediate college Razzar Swabi, Brighton College result',
     en: {
-      title: 'About the College in Kalu Khan, Swabi | The Brighton College of Razzar Swabi',
+      title: 'About Brighton College Kalu Khan, Razzar Swabi',
       desc: 'The Brighton College of Razzar Swabi, Kalu Khan — founded 2023, BISE Mardan affiliated college for 11th & 12th boys & girls. Mission, houses & facilities.',
     },
     ur: {
@@ -28,7 +28,7 @@ export const SEO_PAGES = {
   programs: {
     keywords: 'pre medical college Swabi, FSc pre medical admission, pre engineering college Swabi, ICS admission, computer science admission after matric, general science FSc, intermediate programs Swabi',
     en: {
-      title: 'Pre-Medical, Pre-Engineering & Computer Science (ICS) in Swabi | The Brighton College of Razzar Swabi',
+      title: 'FSc Pre-Medical, Pre-Engineering & ICS in Swabi | Brighton College',
       desc: 'Pre-medical, pre-engineering & computer science (ICS) college in Swabi — FSc 11th & 12th for boys & girls after matric. Mardan Board affiliated.',
     },
     ur: {
@@ -39,7 +39,7 @@ export const SEO_PAGES = {
   admissions: {
     keywords: 'FSc admission Swabi, 1st year admission Swabi college, admission after matric, college admission Swabi 2027, talent test college Swabi, scholarship test FSc admission, college fee FSc Swabi, fee installments, girls college Swabi FSc, MDCAT coaching Swabi, coaching classes 11th 12th Swabi',
     en: {
-      title: 'Admissions — FSc Admission in Swabi, Talent Test & Scholarships | The Brighton College of Razzar Swabi',
+      title: 'FSc Admission in Swabi — Talent Test & Scholarships | Brighton College',
       desc: '1st year FSc admission in Swabi — boys & girls, separate girls section. Fee in 5 easy installments, talent test scholarships & MDCAT coaching. Visit the campus.',
     },
     ur: {
@@ -61,7 +61,7 @@ export const SEO_PAGES = {
   courses: {
     keywords: 'free video courses 11th 12th, FSc video lectures Urdu, computer science course Swabi, MDCAT notes MCQs',
     en: {
-      title: 'Free Video Courses for 11th & 12th — English & Urdu | The Brighton College of Razzar Swabi',
+      title: 'Free FSc Video Courses 11th & 12th | Brighton College Swabi',
       desc: 'Free video courses in English & Urdu for FSc students in Swabi and beyond — computer science, cyber security and more, with our own video player.',
     },
     ur: {
@@ -83,7 +83,7 @@ export const SEO_PAGES = {
   results: {
     keywords: 'college test results Swabi, weekly test results, monthly results 11th 12th, Brighton College results',
     en: {
-      title: 'Weekly Test & Monthly Results — 11th & 12th | The Brighton College of Razzar Swabi',
+      title: 'Weekly Test & Monthly Results 11th 12th | Brighton College',
       desc: 'Weekly test and monthly exam results for 11th & 12th at The Brighton College of Razzar Swabi, Kalu Khan. Search by class, section and test type.',
     },
     ur: {
@@ -94,7 +94,7 @@ export const SEO_PAGES = {
   material: {
     keywords: 'FSc past papers BISE Mardan, 11th class notes KPK board, 12th class notes, FSc study material Swabi',
     en: {
-      title: 'Study Material — 11th & 12th Notes, Past Papers & Books | The Brighton College of Razzar Swabi',
+      title: 'FSc Study Material — Notes & Past Papers | Brighton College',
       desc: 'Free FSc study material: 11th & 12th notes, BISE Mardan past papers, textbooks and MCQ practice for Pre-Medical, Pre-Engineering & Computer Science students.',
     },
     ur: {
@@ -105,8 +105,8 @@ export const SEO_PAGES = {
   books: {
     keywords: '11th 12th textbooks PDF, KPK board books PDF, Mardan board textbooks, FSc books download',
     en: {
-      title: 'Free 11th & 12th Textbooks (PDF) — All Boards | The Brighton College of Razzar Swabi',
-      desc: 'Download free official textbooks for 11th & 12th class — KPK (Mardan Board), Punjab, Federal, Sindh & Balochistan. Physics, Chemistry, Biology, Maths, English, Urdu, Computer Science & more.',
+      title: 'Free 11th 12th Textbooks PDF All Boards | Brighton College',
+      desc: 'Free official 11th & 12th textbooks PDF — KPK Mardan Board, Punjab, Federal, Sindh, Balochistan. All FSc subjects.',
     },
     ur: {
       title: 'گیارہویں اور بارہویں کی مفت درسی کتب (پی ڈی ایف) — تمام بورڈز | دی برائٹن کالج آف رزار سوابی',
@@ -127,7 +127,7 @@ export const SEO_PAGES = {
   mcqs: {
     keywords: 'MCQ practice 11th 12th, MDCAT MCQs practice, chapter wise MCQs KPK board, FSc MCQ bank',
     en: {
-      title: 'MCQ Bank — 11th & 12th Chapter-wise Practice | The Brighton College of Razzar Swabi',
+      title: 'FSc MCQ Bank Chapter-wise 11th 12th | Brighton College Swabi',
       desc: 'Chapter-wise MCQ practice for 11th & 12th class students — Physics, Chemistry, Biology, Maths, English and Computer Science. Mardan Board pattern.',
     },
     ur: {
@@ -149,7 +149,7 @@ export const SEO_PAGES = {
   gallery: {
     keywords: 'Brighton College Swabi campus photos, college campus Kalu Khan, student life Swabi',
     en: {
-      title: 'Campus Gallery — College in Kalu Khan, Swabi | The Brighton College of Razzar Swabi',
+      title: 'Campus Gallery Kalu Khan Swabi | Brighton College Razzar',
       desc: 'Campus photos of The Brighton College of Razzar Swabi, Kalu Khan — classrooms, science & computer labs, library, sports gala, awards and student life in Swabi.',
     },
     ur: {
@@ -182,18 +182,18 @@ export const SEO_PAGES = {
   toppers: {
     keywords: 'college toppers Swabi, MDCAT topper Swabi, Mardan board position holders, BISE Mardan 3rd position computer science, Brighton College toppers',
     en: {
-      title: 'College Toppers — MDCAT & BISE Mardan Position Holders | The Brighton College of Razzar Swabi',
+      title: 'College Toppers MDCAT & BISE Mardan | Brighton College Swabi',
       desc: 'Swabi college toppers — MDCAT qualifier Munazza Hamid (171 marks) & BISE Mardan 3rd position Aroosa Gul, The Brighton College of Razzar Swabi.',
     },
     ur: {
-      title: 'College Toppers — MDCAT & BISE Mardan Position Holders | The Brighton College of Razzar Swabi',
+      title: 'College Toppers MDCAT & BISE Mardan | Brighton College Swabi',
       desc: 'Swabi college toppers — MDCAT qualifier Munazza Hamid (171 marks) & BISE Mardan 3rd position Aroosa Gul, The Brighton College of Razzar Swabi.',
     },
   },
   publications: {
     keywords: 'Brighton College prospectus, college magazine Swabi, college newsletter Razzar Swabi',
     en: {
-      title: 'Publications & Prospectus — Newsletter, Magazine | The Brighton College of Razzar Swabi',
+      title: 'Publications & Prospectus | Brighton College Razzar Swabi',
       desc: 'Brighton College prospectus, newsletter and magazine — official publications of The Brighton College of Razzar Swabi, Kalu Khan. View the latest issues.',
     },
     ur: {
@@ -226,7 +226,7 @@ export const SEO_PAGES = {
   contact: {
     keywords: 'college on Mardan Swabi Road, Brighton College contact, college near Kalu Khan, Brighton College phone number',
     en: {
-      title: 'Contact — College on Mardan Swabi Road, Kalu Khan | The Brighton College of Razzar Swabi',
+      title: 'Contact Brighton College Kalu Khan, Mardan Swabi Road',
       desc: 'Contact The Brighton College of Razzar Swabi, Main Mardan Swabi Road, Near Police Station, Kalu Khan, Swabi, Razzar. Phones 0317-9609048, 0314-9649602. WhatsApp available.',
     },
     ur: {
