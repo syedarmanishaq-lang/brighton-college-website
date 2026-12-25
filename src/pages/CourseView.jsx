@@ -243,7 +243,8 @@ export default function CourseView() {
       provider: {
         '@type': 'CollegeOrUniversity',
         name: 'The Brighton College of Razzar Swabi',
-        sameAs: 'https://brightoniankpk.com/',
+        '@id': 'https://brightoniankpk.com/#college',
+        url: 'https://brightoniankpk.com/brighton/en/',
       },
     };
     if (effectiveThumb) co.image = [effectiveThumb];
