@@ -64,7 +64,7 @@ export const SITE = {
   address: 'Main Mardan Swabi Road, Near Police Station, Kalu Khan, Swabi, Razzar',
   phone: '0317-9609048 / 0314-9649602',
   email: 'infothebrightoncollege@gmail.com',
-  website: 'www.thebrightoncollege.org',
+  website: 'brightoniankpk.com',
   founded: '1st May 2023',
   board: 'Board of Intermediate & Secondary Education, Mardan',
   principalName: 'Mr. Fayoun Khan',
