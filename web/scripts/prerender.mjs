@@ -118,21 +118,21 @@ function headFor(route, lang) {
   const s = (SEO_PAGES[page] && SEO_PAGES[page][lang]) || SEO_PAGES.home[lang] || SEO_PAGES.home.en;
   let title = s.title;
   let desc = s.desc;
-  let path = `/${COLLEGE}/${lang}${route}`;
+  let path = `/${COLLEGE}/${lang}${route}/`;
   if (isStory) {
     const slug = route.slice('/gallery/'.length);
     const story = STORIES.find((x) => x.slug === slug);
-    title = `${story[lang].title} | ${SITE_NAME}`;
+    title = `${story[lang].title} | Brighton College Swabi`;
     desc = story[lang].excerpt;
   }
-  const pathEn = `/${COLLEGE}/en${route}`;
-  const pathUr = `/${COLLEGE}/ur${route}`;
+  const pathEn = `/${COLLEGE}/en${route}/`;
+  const pathUr = `/${COLLEGE}/ur${route}/`;
   const url = BASE + path;
   const urlEn = BASE + pathEn;
   const urlUr = BASE + pathUr;
   const ogImage = BASE + '/og-image.jpg';
   const crumbs = [
-    { '@type': 'ListItem', position: 1, name: lang === 'ur' ? 'ہوم' : 'Home', item: BASE + `/${COLLEGE}/${lang}` },
+    { '@type': 'ListItem', position: 1, name: lang === 'ur' ? 'ہوم' : 'Home', item: BASE + `/${COLLEGE}/${lang}/` },
   ];
   if (page !== 'home') {
     crumbs.push({ '@type': 'ListItem', position: 2, name: title.split('|')[0].trim(), item: url });
@@ -170,18 +170,21 @@ function renderRoute(shell, route, lang) {
   html = replaceOrThrow(html,
     /<meta property="og:image:alt" content="[^"]*" \/>/,
     `<meta property="og:image:alt" content="${esc(title)}" />`, 'og:image:alt');
+  html = replaceOrThrow(html,
+    /<meta name="keywords" content="[^"]*" \/>/,
+    `<meta name="keywords" content="${esc(keywords)}" />`, 'keywords');
+  html = replaceOrThrow(html,
+    /<meta name="twitter:title" content="[^"]*" \/>/,
+    `<meta name="twitter:title" content="${esc(title)}" />`, 'twitter:title');
+  html = replaceOrThrow(html,
+    /<meta name="twitter:description" content="[^"]*" \/>/,
+    `<meta name="twitter:description" content="${esc(desc)}" />`, 'twitter:description');
 
   const extraHead = [
-    `<meta name="keywords" content="${esc(keywords)}" />`,
-    '<meta property="og:type" content="website" />',
     `<meta property="og:url" content="${esc(url)}" />`,
     `<meta property="og:locale" content="${lang === 'ur' ? 'ur_PK' : 'en_US'}" />`,
     `<meta property="og:locale:alternate" content="${lang === 'ur' ? 'en_US' : 'en_GB'}" />`,
     `<meta property="og:locale:alternate" content="${lang === 'ur' ? 'en_GB' : 'ur_PK'}" />`,
-    '<meta name="twitter:card" content="summary_large_image" />',
-    `<meta name="twitter:title" content="${esc(title)}" />`,
-    `<meta name="twitter:description" content="${esc(desc)}" />`,
-    `<meta name="twitter:image" content="${esc(ogImage)}" />`,
     // Canonical: each language version canonicals to ITSELF (same fix as
     // Seo.jsx — translations are not duplicates; hreflang links alternates).
     `<link rel="canonical" href="${esc(url)}" />`,
@@ -190,6 +193,7 @@ function renderRoute(shell, route, lang) {
     `<link rel="alternate" hreflang="en-GB" href="${esc(urlEn)}" />`,
     `<link rel="alternate" hreflang="ur" href="${esc(urlUr)}" />`,
     `<link rel="alternate" hreflang="x-default" href="${esc(urlEn)}" />`,
+    `<script type="application/ld+json" data-seo="webpage">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage', url, name: title, description: desc, inLanguage: lang, isPartOf: { '@id': BASE + '/#website' }, about: { '@id': BASE + '/#college' } })}</script>`,
     `<script type="application/ld+json" data-seo="breadcrumbs">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs })}</script>`,
   ];
   if (faq) {
@@ -204,7 +208,19 @@ function renderRoute(shell, route, lang) {
   if (!html.includes('</head>')) throw new Error('shell has no </head>');
   html = html.replace('</head>', `${extraHead.join('\n    ')}\n  </head>`);
   if (!html.includes('<div id="root"></div>')) throw new Error('shell has no empty #root div');
-  html = html.replace('<div id="root"></div>', `<div id="root"><h1>${h1}</h1></div>`);
+  // Static internal links + description for crawlers that do not run JS
+  // (React replaces #root children on boot, so visitors see the real app).
+  const nav = STRINGS[lang].nav;
+  const links = [
+    ['', nav.home], ['/about', nav.about], ['/programs', nav.programs],
+    ['/admissions', lang === 'ur' ? 'داخلے' : 'Admissions'], ['/faculty', nav.faculty],
+    ['/courses', nav.courses], ['/material', nav.material], ['/books', nav.books],
+    ['/past-papers', nav.pastPapers], ['/mcqs', nav.mcqs], ['/notes', nav.notes],
+    ['/results', nav.results], ['/news', nav.news], ['/gallery', nav.gallery],
+    ['/publications', nav.publications], ['/contact', nav.contact],
+  ].map(([r, label]) => `<a href="/${COLLEGE}/${lang}${r}/">${esc(label)}</a>`).join(' ');
+  html = html.replace('<div id="root"></div>',
+    `<div id="root"><h1>${h1}</h1><p>${esc(desc)}</p><nav>${links}</nav></div>`);
   return { html, title, h1Text };
 }
 
