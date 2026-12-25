@@ -80,12 +80,17 @@ export default function Seo({ page = 'home', article = null, faq = false, pathOv
     const base = SITE_URL.replace(/\/$/, '');
     const ogImageFinal = ogImage || (article && article.image) || (base + '/og-image.jpg');
     const articlePath = article && article.id ? `/${collegeSlug}/${lang}/news/${article.id}` : null;
-    const path = pathOverride || articlePath || `/${collegeSlug}/${lang}${page === 'home' ? '' : '/' + page}`;
+    const rawPath = pathOverride || articlePath || `/${collegeSlug}/${lang}${page === 'home' ? '' : '/' + page}`;
+    // Static/prerendered routes are served with a trailing slash (the
+    // no-slash form 308-redirects), so canonical/OG/hreflang use the slash
+    // form. Data-driven course/news detail routes are SPA-served without.
+    const slash = (p) => (/\/(courses|news)\/[^/]+$/.test(p) || p.endsWith('/') ? p : p + '/');
+    const path = slash(rawPath);
     const url = base + path;
     // hreflang alternates: swap the language segment of the canonical path
     const swapLang = (p, to) => p.replace(new RegExp(`^/${collegeSlug}/(en|ur)(?=/|$)`), `/${collegeSlug}/${to}`);
-    const urlEn = pathOverride ? base + swapLang(path, 'en') : base + `/${collegeSlug}/en${page === 'home' ? '' : '/' + page}`;
-    const urlUr = pathOverride ? base + swapLang(path, 'ur') : base + `/${collegeSlug}/ur${page === 'home' ? '' : '/' + page}`;
+    const urlEn = pathOverride ? base + swapLang(path, 'en') : base + `/${collegeSlug}/en${page === 'home' ? '' : '/' + page}/`;
+    const urlUr = pathOverride ? base + swapLang(path, 'ur') : base + `/${collegeSlug}/ur${page === 'home' ? '' : '/' + page}/`;
 
     document.title = title;
     upsertMeta('name', 'description', desc);
@@ -131,12 +136,17 @@ export default function Seo({ page = 'home', article = null, faq = false, pathOv
 
     // JSON-LD: BreadcrumbList
     const crumbs = [
-      { '@type': 'ListItem', position: 1, name: lang === 'ur' ? 'ہوم' : 'Home', item: base + `/${collegeSlug}/${lang}` },
+      { '@type': 'ListItem', position: 1, name: lang === 'ur' ? 'ہوم' : 'Home', item: base + `/${collegeSlug}/${lang}/` },
     ];
     if (page !== 'home') {
       crumbs.push({ '@type': 'ListItem', position: 2, name: title.split('|')[0].trim(), item: url });
     }
     setJsonLd('breadcrumbs', { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs });
+    setJsonLd('webpage', {
+      '@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage',
+      url, name: title, description: desc, inLanguage: lang,
+      isPartOf: { '@id': base + '/#website' }, about: { '@id': base + '/#college' },
+    });
 
     // JSON-LD: FAQPage (admissions)
     if (faq) {
