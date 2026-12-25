@@ -6,7 +6,7 @@ export const SEO_PAGES = {
   home: {
     keywords: 'best college in Swabi, college in Kalu Khan, best FSc college in Swabi, college in Razzar Swabi, private college in Swabi, Brighton College Swabi, intermediate college Swabi, 11th 12th college Swabi, Mardan Board college',
     en: {
-      title: 'The Brighton College of Razzar Swabi — Best College in Swabi (Kalu Khan)',
+      title: 'The Brighton College of Razzar Swabi | Best College in Swabi',
       desc: 'The Brighton College of Razzar Swabi, Kalu Khan — a leading FSc college in Swabi. 11th & 12th boys & girls: Pre-Medical, Pre-Engineering, Computer Science.',
     },
     ur: {
@@ -116,8 +116,8 @@ export const SEO_PAGES = {
   'past-papers': {
     keywords: 'BISE Mardan past papers, 11th past papers solved, 12th past papers PDF, FSc past papers KPK',
     en: {
-      title: '11th & 12th Past Papers (Solved PDF) | The Brighton College of Razzar Swabi',
-      desc: 'Free solved past papers for 11th & 12th class — all boards (KPK Mardan, Punjab, Federal, Sindh, Balochistan). Practice MCQs and board-pattern questions before exams.',
+      title: '11th & 12th Past Papers (Solved PDF) | Brighton College',
+      desc: 'Free solved past papers for 11th & 12th — all boards (KPK Mardan, Punjab, Federal, Sindh, Balochistan). Practice MCQs before board exams.',
     },
     ur: {
       title: 'گیارہویں اور بارہویں کے پاسٹ پیپرز (حل شدہ) | دی برائٹن کالج آف رزار سوابی',
@@ -138,7 +138,7 @@ export const SEO_PAGES = {
   notes: {
     keywords: '11th class notes physics chemistry biology, key notes FSc, KPK board notes, 12th class guides',
     en: {
-      title: 'Key Notes & Guides — 11th & 12th | The Brighton College of Razzar Swabi',
+      title: 'Key Notes & Guides 11th & 12th | Brighton College Swabi',
       desc: 'Free chapter-wise key notes and guides for 11th & 12th class — all subjects, all boards. Short, exam-focused revision notes.',
     },
     ur: {
@@ -227,7 +227,7 @@ export const SEO_PAGES = {
     keywords: 'college on Mardan Swabi Road, Brighton College contact, college near Kalu Khan, Brighton College phone number',
     en: {
       title: 'Contact Brighton College Kalu Khan, Mardan Swabi Road',
-      desc: 'Contact The Brighton College of Razzar Swabi, Main Mardan Swabi Road, Near Police Station, Kalu Khan, Swabi, Razzar. Phones 0317-9609048, 0314-9649602. WhatsApp available.',
+      desc: 'Contact The Brighton College of Razzar Swabi, Main Mardan Swabi Road, Kalu Khan, Swabi. Phones 0317-9609048, 0314-9649602. WhatsApp available.',
     },
     ur: {
       title: 'رابطہ کریں | دی برائٹن کالج آف رزار سوابی',
