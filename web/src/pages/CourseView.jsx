@@ -243,7 +243,8 @@ export default function CourseView() {
       provider: {
         '@type': 'CollegeOrUniversity',
         name: 'The Brighton College of Razzar Swabi',
-        sameAs: 'https://brightoniankpk.com/',
+        '@id': 'https://brightoniankpk.com/#college',
+        url: 'https://brightoniankpk.com/brighton/en/',
       },
     };
     if (effectiveThumb) co.image = [effectiveThumb];
@@ -255,7 +256,7 @@ export default function CourseView() {
     <>
       <Seo page="courses"
         pathOverride={college ? `/${college.slug}/${lang}/courses/${id}` : null}
-        seoTitle={course ? `${course.title} | The Brighton College of Razzar Swabi` : null}
+        seoTitle={course ? `${course.title} | Brighton College Swabi` : null}
         seoDesc={course && course.description ? course.description.slice(0, 160) : null}
         ogImage={effectiveThumb}
         extra={allSeoExtra.length ? allSeoExtra : null}
