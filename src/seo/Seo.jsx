@@ -142,6 +142,11 @@ export default function Seo({ page = 'home', article = null, faq = false, pathOv
       crumbs.push({ '@type': 'ListItem', position: 2, name: title.split('|')[0].trim(), item: url });
     }
     setJsonLd('breadcrumbs', { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs });
+    setJsonLd('webpage', {
+      '@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage',
+      url, name: title, description: desc, inLanguage: lang,
+      isPartOf: { '@id': base + '/#website' }, about: { '@id': base + '/#college' },
+    });
 
     // JSON-LD: FAQPage (admissions)
     if (faq) {
