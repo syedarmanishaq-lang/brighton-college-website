@@ -3,7 +3,7 @@
 import { SITE } from '../config.js';
 import { PROGRAMS } from '../data/college.js';
 
-const ORG = { '@type': 'CollegeOrUniversity', name: 'THE BRIGHTON COLLEGE' };
+const ORG = { '@type': ['CollegeOrUniversity', 'EducationalOrganization'], '@id': 'https://brightoniankpk.com/#college', name: 'The Brighton College of Razzar Swabi' };
 
 export function personSchemas() {
   return [
@@ -29,7 +29,7 @@ export function programSchemas() {
     '@type': 'EducationalOccupationalProgram',
     name: `${p.name} — Intermediate (11th & 12th)`,
     description: p.desc,
-    provider: { ...ORG, url: 'https://www.thebrightoncollege.org/' },
+    provider: { ...ORG, url: 'https://brightoniankpk.com/brighton/en/' },
     hasCourse: (p.subjects || []).map((s) => ({ '@type': 'Course', name: s })),
     educationalLevel: 'Intermediate',
     timeToComplete: 'P2Y',
