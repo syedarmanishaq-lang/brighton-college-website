@@ -28,7 +28,8 @@ const STORY_SLUGS = [
   'computer-lab', 'library', 'smart-classrooms', 'campus-events',
 ];
 
-function urlEntry(loc, priority = '0.8', changefreq = 'weekly', trailingSlash = true) {
+const BUILD_DATE = new Date().toISOString().slice(0, 10);
+function urlEntry(loc, priority = '0.8', changefreq = 'weekly', trailingSlash = true, lastmod = BUILD_DATE) {
   // Static routes are prerendered directories: the no-slash URL 308-redirects
   // to the slash URL, so the sitemap/canonical form is WITH the slash.
   // Course detail pages are SPA routes served directly without a slash.
@@ -40,6 +41,7 @@ function urlEntry(loc, priority = '0.8', changefreq = 'weekly', trailingSlash = 
     <xhtml:link rel="alternate" hreflang="en" href="${en}"/>
     <xhtml:link rel="alternate" hreflang="ur" href="${ur}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>
+    ${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`;
@@ -52,17 +54,18 @@ async function main() {
     return m ? m[1] : '';
   };
   const courseIds = new Set();
+  const courseDates = new Map(); // id -> YYYY-MM-DD (real created/modified date)
 
   // 1) Supabase admin-published courses
   try {
     const url = get('SUPABASE_URL'), key = get('SUPABASE_ANON_KEY');
     const live = /BACKEND_LIVE\s*=\s*true/.test(cfg);
     if (url && key && live) {
-      const r = await fetch(`${url}/rest/v1/courses?select=id&published=eq.true&limit=500`, {
+      const r = await fetch(`${url}/rest/v1/courses?select=id,created_at&published=eq.true&limit=500`, {
         headers: { apikey: key, Authorization: `Bearer ${key}` },
       });
       if (r.ok) {
-        for (const c of await r.json()) if (c.id) courseIds.add(String(c.id));
+        for (const c of await r.json()) if (c.id) { courseIds.add(String(c.id)); if (c.created_at) courseDates.set(String(c.id), String(c.created_at).slice(0, 10)); }
       }
     }
   } catch (e) {
@@ -77,7 +80,7 @@ async function main() {
       let pageToken = '';
       for (let page = 0; page < 20; page++) {
         const u = 'https://www.googleapis.com/drive/v3/files?q=' + q +
-          '&fields=nextPageToken,files(id,mimeType)' +
+          '&fields=nextPageToken,files(id,mimeType,modifiedTime)' +
           '&orderBy=name&pageSize=100' +
           (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : '') +
           '&key=' + encodeURIComponent(apiKey);
@@ -85,7 +88,7 @@ async function main() {
         if (!r.ok) throw new Error('Drive ' + r.status);
         const j = await r.json();
         for (const f of (j.files || []))
-          if (f.mimeType === FOLDER_MIME && f.id) courseIds.add(String(f.id));
+          if (f.mimeType === FOLDER_MIME && f.id) { courseIds.add(String(f.id)); if (f.modifiedTime) courseDates.set(String(f.id), String(f.modifiedTime).slice(0, 10)); }
         pageToken = j.nextPageToken || '';
         if (!pageToken) break;
       }
@@ -99,7 +102,7 @@ async function main() {
   entries.push(urlEntry('', '1.0', 'daily'));
   for (const r of STATIC_ROUTES.slice(1)) entries.push(urlEntry(r));
   for (const slug of STORY_SLUGS) entries.push(urlEntry(`/gallery/${slug}`, '0.7'));
-  for (const id of ids) entries.push(urlEntry(`/courses/${id}`, '0.8', 'weekly', false));
+  for (const id of ids) entries.push(urlEntry(`/courses/${id}`, '0.8', 'weekly', false, courseDates.get(id) || null));
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
