@@ -11,7 +11,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://brightoniankpk.com/brighton/en/gallery</loc>
+    <loc>https://brightoniankpk.com/brighton/en/gallery/</loc>
     <video:video>
       <video:thumbnail_loc>https://pub-657f762b08ff455cb0cff1c7f48b2217.r2.dev/gallery/teacher-1-thumb.webp</video:thumbnail_loc>
       <video:title>Welcome Party 2026 — Highlights</video:title>
@@ -56,7 +56,7 @@
     </video:video>
   </url>
   <url>
-    <loc>https://brightoniankpk.com/brighton/en/toppers</loc>
+    <loc>https://brightoniankpk.com/brighton/en/toppers/</loc>
     <video:video>
       <video:thumbnail_loc>https://pub-657f762b08ff455cb0cff1c7f48b2217.r2.dev/toppers/munazza-hamid.jpg</video:thumbnail_loc>
       <video:title>Munazza Hamid — MDCAT 2026 Qualifier</video:title>
