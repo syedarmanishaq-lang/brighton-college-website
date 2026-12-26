@@ -4,10 +4,10 @@
 
 export const SEO_PAGES = {
   home: {
-    keywords: 'best college in Swabi, college in Kalu Khan, best FSc college in Swabi, college in Razzar Swabi, private college in Swabi, Brighton College Swabi, intermediate college Swabi, 11th 12th college Swabi, Mardan Board college',
+    keywords: 'best college in Swabi, FSc college Kalu Khan Razzar, Brighton College Swabi, college in Kalu Khan, best FSc college in Swabi, college in Razzar Swabi, private college in Swabi, Brighton College Swabi, intermediate college Swabi, 11th 12th college Swabi, Mardan Board college',
     en: {
-      title: 'The Brighton College of Razzar Swabi | Best College in Swabi',
-      desc: 'The Brighton College of Razzar Swabi, Kalu Khan — a leading FSc college in Swabi. 11th & 12th boys & girls: Pre-Medical, Pre-Engineering, Computer Science.',
+      title: 'Brighton College Swabi | Best FSc College in Kalu Khan',
+      desc: 'The Brighton College of Razzar Swabi — Pre-Medical, Pre-Engineering & General Science, BISE Mardan. MDCAT topper 171. Visit the College.',
     },
     ur: {
       title: 'دی برائٹن کالج آف رزار سوابی — کالو خان، صوابی، رزار',
@@ -17,7 +17,7 @@ export const SEO_PAGES = {
   about: {
     keywords: 'Brighton College Swabi, college in Kalu Khan, BISE Mardan affiliated college Swabi, intermediate college Razzar Swabi, Brighton College result',
     en: {
-      title: 'About Brighton College Kalu Khan, Razzar Swabi',
+      title: 'About Brighton College | College in Kalu Khan, Swabi',
       desc: 'The Brighton College of Razzar Swabi, Kalu Khan — founded 2023, BISE Mardan affiliated college for 11th & 12th boys & girls. Mission, houses & facilities.',
     },
     ur: {
@@ -26,7 +26,7 @@ export const SEO_PAGES = {
     },
   },
   programs: {
-    keywords: 'pre medical college Swabi, FSc pre medical admission, pre engineering college Swabi, ICS admission, computer science admission after matric, general science FSc, intermediate programs Swabi',
+    keywords: 'Pre-Medical college Swabi, Pre-Engineering college Swabi, General Science FSc Swabi, pre medical college Swabi, FSc pre medical admission, pre engineering college Swabi, ICS admission, computer science admission after matric, general science FSc, intermediate programs Swabi',
     en: {
       title: 'FSc Pre-Medical, Pre-Engineering & ICS in Swabi | Brighton College',
       desc: 'Pre-medical, pre-engineering & computer science (ICS) college in Swabi — FSc 11th & 12th for boys & girls after matric. Mardan Board affiliated.',
@@ -39,7 +39,7 @@ export const SEO_PAGES = {
   admissions: {
     keywords: 'FSc admission Swabi, 1st year admission Swabi college, admission after matric, college admission Swabi 2027, talent test college Swabi, scholarship test FSc admission, college fee FSc Swabi, fee installments, girls college Swabi FSc, MDCAT coaching Swabi, coaching classes 11th 12th Swabi',
     en: {
-      title: 'FSc Admission in Swabi — Talent Test & Scholarships | Brighton College',
+      title: 'Admissions | FSc College in Swabi — Brighton College',
       desc: '1st year FSc admission in Swabi — boys & girls, separate girls section. Fee in 5 easy installments, talent test scholarships & MDCAT coaching. Visit the campus.',
     },
     ur: {
@@ -50,7 +50,7 @@ export const SEO_PAGES = {
   faculty: {
     keywords: 'Brighton College Swabi faculty, college teachers Swabi, principal Brighton College Razzar Swabi',
     en: {
-      title: 'Faculty & Teachers | The Brighton College of Razzar Swabi, Kalu Khan',
+      title: 'Faculty | Brighton College of Razzar Swabi',
       desc: 'Meet the faculty of The Brighton College of Razzar Swabi, Kalu Khan — qualified teachers for Pre-Medical, Pre-Engineering, Computer Science & every subject.',
     },
     ur: {
@@ -180,14 +180,14 @@ export const SEO_PAGES = {
     },
   },
   toppers: {
-    keywords: 'college toppers Swabi, MDCAT topper Swabi, Mardan board position holders, BISE Mardan 3rd position computer science, Brighton College toppers',
+    keywords: 'BISE Mardan result college Swabi, MDCAT topper Swabi college, college toppers Swabi, Mardan board position holders, BISE Mardan 3rd position computer science, Brighton College toppers',
     en: {
-      title: 'College Toppers MDCAT & BISE Mardan | Brighton College Swabi',
-      desc: 'Swabi college toppers — MDCAT qualifier Munazza Hamid (171 marks) & BISE Mardan 3rd position Aroosa Gul, The Brighton College of Razzar Swabi.',
+      title: 'Toppers & Results | BISE Mardan — Brighton College Swabi',
+      desc: 'MDCAT topper Munazza Hamid (171, FSc 1129) & BISE Mardan 3rd position Aroosa Gul — The Brighton College of Razzar Swabi results.',
     },
     ur: {
-      title: 'College Toppers MDCAT & BISE Mardan | Brighton College Swabi',
-      desc: 'Swabi college toppers — MDCAT qualifier Munazza Hamid (171 marks) & BISE Mardan 3rd position Aroosa Gul, The Brighton College of Razzar Swabi.',
+      title: 'Toppers & Results | BISE Mardan — Brighton College Swabi',
+      desc: 'MDCAT topper Munazza Hamid (171, FSc 1129) & BISE Mardan 3rd position Aroosa Gul — The Brighton College of Razzar Swabi results.',
     },
   },
   publications: {
